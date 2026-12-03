@@ -1,0 +1,115 @@
+name: DATA onnx-light load/save timings
+on:
+  workflow_dispatch:
+    inputs:
+      ref:
+        description: Git ref (branch, tag or SHA) of xadupre/onnx-light to benchmark
+        required: false
+        default: main
+  schedule:
+    - cron: 23 8 * * 1
+concurrency:
+  group: ${{ github.workflow }}
+  cancel-in-progress: false
+permissions:
+  contents: read
+jobs:
+  record:
+    if: github.repository == 'xadupre/_public_data' && github.ref == 'refs/heads/main' && (github.event_name == 'schedule' || github.actor == github.repository_owner)
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - name: Checkout data repository
+        uses: actions/checkout@v7
+        with:
+          ref: main
+          path: data
+          persist-credentials: false
+      - name: Checkout onnx-light
+        uses: actions/checkout@v7
+        with:
+          repository: xadupre/onnx-light
+          ref: ${{ inputs.ref || 'main' }}
+          path: onnx-light
+          persist-credentials: false
+      - name: Set up Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+      - name: Set up CMake
+        run: |
+          python -m pip install --upgrade "cmake>=4.0"
+          cmake_bin="$(python -c 'import cmake; print(cmake.CMAKE_BIN_DIR)')"
+          echo "$cmake_bin" >> "$GITHUB_PATH"
+          export PATH="$cmake_bin:$PATH"
+          cmake --version
+      - name: Detect CPU cores
+        run: |
+          echo "CMAKE_BUILD_PARALLEL_LEVEL=$(nproc)" >> "$GITHUB_ENV"
+      - name: Install onnx-light with documentation dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install "./onnx-light[docs]" -v
+      - name: Build C++ load benchmark for onnx-light
+        working-directory: onnx-light
+        run: |
+          bash examples/load_onnx_light_time/build.sh \
+            "${PWD}/build/install-examples" \
+            "${PWD}/build/examples-lib" \
+            "${PWD}/build/examples/load_onnx_light_time"
+      - name: Build C++ save benchmark for onnx-light
+        working-directory: onnx-light
+        run: |
+          bash examples/save_onnx_light_time/build.sh \
+            "${PWD}/build/install-examples" \
+            "${PWD}/build/examples-lib" \
+            "${PWD}/build/examples/save_onnx_light_time"
+      - name: Build C++ load benchmark for ONNX
+        working-directory: onnx-light
+        run: |
+          bash examples/load_onnx_time/build.sh \
+            "${PWD}/build/install-examples" \
+            "${PWD}/build/examples-lib" \
+            "${PWD}/build/examples/load_onnx_time"
+      - name: pip freeze
+        run: pip freeze
+      - name: Run plot_onnx_time benchmark
+        env:
+          CICPP: '1'
+          MPLBACKEND: Agg
+        run: |
+          python -u onnx-light/docs/examples/proto/plot_onnx_time.py \
+            > "${RUNNER_TEMP}/plot_onnx_time.txt"
+          cat "${RUNNER_TEMP}/plot_onnx_time.txt"
+      - name: Record timing snapshot
+        run: |
+          machine="${{ runner.os }} ${{ runner.arch }} / $(lscpu | sed -n 's/^Model name:[[:space:]]*//p' | head -1)"
+          python data/scripts/record_onnx_time.py \
+            "${RUNNER_TEMP}/plot_onnx_time.txt" \
+            --output data/onnx-light/onnx_time.csv \
+            --commit "$(git -C onnx-light rev-parse HEAD)" \
+            --run-id "${{ github.run_id }}" \
+            --machine "${machine}"
+      - name: Stage data outputs
+        env:
+          DATA_PATHS: |
+            onnx-light/onnx_time.csv
+        run: |
+          python data/scripts/sync_data.py stage data "$RUNNER_TEMP/data-update" --paths "$DATA_PATHS"
+      - name: Upload data outputs
+        uses: actions/upload-artifact@v4
+        with:
+          name: data-update
+          path: ${{ runner.temp }}/data-update/
+          if-no-files-found: error
+          retention-days: 7
+  publish:
+    needs: record
+    if: github.repository == 'xadupre/_public_data' && github.ref == 'refs/heads/main' && (github.event_name == 'schedule' || github.actor == github.repository_owner)
+    uses: ./.github/workflows/publish_data.yml
+    with:
+      data-paths: |
+        onnx-light/onnx_time.csv
+      message: Update onnx-light load/save timings
+    secrets:
+      BOT_TOKEN: ${{ secrets.BOT_TOKEN }}

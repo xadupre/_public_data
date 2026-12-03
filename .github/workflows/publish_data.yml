@@ -1,0 +1,75 @@
+name: Publish data
+
+on:
+  workflow_call:
+    inputs:
+      data-paths:
+        type: string
+        required: true
+      message:
+        type: string
+        required: true
+    secrets:
+      BOT_TOKEN:
+        required: true
+
+permissions:
+  contents: read
+
+jobs:
+  publish:
+    if: >-
+      github.repository == 'xadupre/_public_data' &&
+      github.ref == 'refs/heads/main' &&
+      (github.event_name == 'schedule' || github.actor == github.repository_owner)
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout trusted publication scripts
+        uses: actions/checkout@v7
+        with:
+          ref: main
+          path: data
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Set up Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+
+      - name: Download data outputs
+        uses: actions/download-artifact@v4
+        with:
+          name: data-update
+          path: ${{ runner.temp }}/data-update
+
+      - name: Validate and apply data outputs
+        env:
+          DATA_PATHS: ${{ inputs.data-paths }}
+        run: |
+          python data/scripts/sync_data.py apply \
+            "$RUNNER_TEMP/data-update" data --paths "$DATA_PATHS"
+
+      - name: Publish as the repository owner
+        env:
+          GH_TOKEN: ${{ secrets.BOT_TOKEN }}
+          DATA_PATHS: ${{ inputs.data-paths }}
+          MESSAGE: ${{ inputs.message }}
+        run: |
+          if [[ -z "$GH_TOKEN" ]]; then
+            echo "::error::Configure BOT_TOKEN with the owner's Contents read/write token."
+            exit 1
+          fi
+          if [[ $(gh api user --jq .login) != "$GITHUB_REPOSITORY_OWNER" ]]; then
+            echo "::error::BOT_TOKEN must belong to the repository owner."
+            exit 1
+          fi
+          gh auth setup-git
+          pathspecs=()
+          while IFS= read -r path; do
+            if [[ -n "$path" ]]; then
+              pathspecs+=(":(glob)$path")
+            fi
+          done <<< "$DATA_PATHS"
+          bash data/scripts/commit_data.sh data "$MESSAGE" "${pathspecs[@]}"

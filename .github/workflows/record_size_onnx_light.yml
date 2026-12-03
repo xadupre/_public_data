@@ -1,0 +1,529 @@
+name: DATA onnx-light size and ops
+on:
+  workflow_dispatch:
+    inputs:
+      ref:
+        description: Git ref (branch, tag or SHA) of xadupre/onnx-light to build
+        required: false
+        default: main
+  schedule:
+    - cron: 17 5 * * 1
+concurrency:
+  group: ${{ github.workflow }}
+  cancel-in-progress: false
+permissions:
+  contents: read
+  actions: read
+jobs:
+  record:
+    if: github.repository == 'xadupre/_public_data' && github.ref == 'refs/heads/main' && (github.event_name == 'schedule' || github.actor == github.repository_owner)
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - name: Checkout data repository
+        uses: actions/checkout@v7
+        with:
+          ref: main
+          path: data
+          persist-credentials: false
+      - name: Checkout onnx-light
+        uses: actions/checkout@v7
+        with:
+          repository: xadupre/onnx-light
+          ref: ${{ inputs.ref || 'main' }}
+          path: onnx-light
+          persist-credentials: false
+      - name: Set up Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+      - name: Set up CMake
+        run: |
+          python -m pip install --upgrade "cmake>=4.0"
+          cmake_bin="$(python -c 'import cmake; print(cmake.CMAKE_BIN_DIR)')"
+          echo "$cmake_bin" >> "$GITHUB_PATH"
+          export PATH="$cmake_bin:$PATH"
+          cmake --version
+      - name: pip freeze
+        run: pip freeze
+      - name: Detect CPU cores
+        run: |
+          echo "CMAKE_BUILD_PARALLEL_LEVEL=$(nproc)" >> "$GITHUB_ENV"
+      - name: Install onnx-light with doc dependencies
+        working-directory: onnx-light
+        run: |
+          # ``onnx`` is required so that
+          # ``onnx_light.tools.schema_comparison.compute_schema_comparison()`` can
+          # populate the ``onnx``-side columns of the per-operator comparison
+          # table consumed by the dashboard (otherwise it would silently
+          # report empty columns for the reference package). We install the
+          # ``onnx-weekly`` build (nightly snapshot of upstream ``onnx``'s
+          # ``main`` branch) rather than the latest stable ``onnx`` release
+          # so that newly-added operators and their backend test scenarios
+          # (e.g. ``ai.onnx.preview.FlexAttention`` and its 11 ``export_*``
+          # snippets) are picked up by ``collect_snippets()`` below and
+          # reported in the per-operator comparison table - otherwise the
+          # dashboard would show ``0`` ``onnx`` backend tests for any
+          # operator that has not yet shipped in a stable ``onnx`` release.
+          # ``scikit-build-core`` is the PEP-517 build backend declared in
+          # onnx-light's ``pyproject.toml``. It must be installed alongside
+          # the rest of the toolchain so that the later
+          # ``pip wheel . --no-build-isolation`` step (used by the
+          # ``Build and record onnx-light wheel size`` step below) can find
+          # the backend - otherwise pip aborts with
+          # ``BackendUnavailable: Cannot import 'scikit_build_core.build'``
+          # and no wheel-size row is appended, leaving the chart empty.
+          python -m pip install scikit-build-core setuptools nanobind numpy ml-dtypes onnx-weekly
+          python setup.py build_ext --inplace
+      - name: ls
+        working-directory: onnx-light
+        run: ls onnx_light/onnx_py
+      - name: Record onnx_py shared library sizes
+        working-directory: onnx-light
+        run: |
+          # Record the size of every shared library produced in onnx_py/ so
+          # that the evolution of the compiled extension size can be tracked
+          # over time. The data is appended (one CSV row per .so file) to
+          # data/onnx-light/so_sizes.csv inside the data checkout
+          # so that the "Commit and push cache data" step below publishes it.
+          out_dir="${GITHUB_WORKSPACE}/data/onnx-light"
+          mkdir -p "$out_dir"
+          out="${out_dir}/so_sizes.csv"
+          if [ ! -f "$out" ]; then
+            echo "date,commit,size,name" > "$out"
+          fi
+          date_iso="$(date -u +%Y-%m-%dT%H:%M:%SZ)"
+          commit_sha="$(git rev-parse HEAD)"
+          found=0
+          # Track every shared library shipped in the onnx_py package (.so on
+          # Linux/macOS, .dylib on macOS, .pyd on Windows just in case).
+          while IFS= read -r -d '' f; do
+            size="$(wc -c < "$f")"
+            name="$(basename "$f")"
+            echo "${date_iso},${commit_sha},${size},${name}" >> "$out"
+            found=1
+            echo "Recorded ${name} (${size} bytes) at ${commit_sha}."
+          done < <(find onnx_light/onnx_py -maxdepth 2 -type f \( -name '*.so' -o -name '*.so.*' -o -name '*.dylib' -o -name '*.pyd' \) -print0)
+          if [ "$found" -eq 0 ]; then
+            echo "No shared library found under onnx_light/onnx_py/; nothing to record."
+          fi
+      - name: Build and record onnx-light wheel size
+        working-directory: onnx-light
+        run: |
+          # Build a distributable wheel from the onnx-light checkout and
+          # append one CSV row per .whl file produced to
+          # data/onnx-light/wheel_sizes.csv inside the
+          # data checkout. This is the primary source of data
+          # for the wheel-size series on
+          # dashboard/onnx-light/package-size.html: it does not depend on
+          # the upstream ``build_release.yml`` workflow (which has had no
+          # successful artifact-producing run, leaving the chart empty
+          # before this step was added). The CSV columns
+          # (date,commit,run_id,size,name) match the schema produced by
+          # scripts/record_wheel_sizes.py so the dashboard can consume rows
+          # from either source interchangeably.
+          out_dir="${GITHUB_WORKSPACE}/data/onnx-light"
+          mkdir -p "$out_dir"
+          out="${out_dir}/wheel_sizes.csv"
+          if [ ! -f "$out" ]; then
+            echo "date,commit,run_id,size,name" > "$out"
+          fi
+          wheel_dir="${GITHUB_WORKSPACE}/wheel-out"
+          rm -rf "$wheel_dir"
+          mkdir -p "$wheel_dir"
+          # ``pip wheel`` reuses the build artifacts already produced by the
+          # earlier ``setup.py build_ext --inplace`` step and writes one
+          # ``.whl`` per project to ``$wheel_dir``. ``--no-deps`` ensures we
+          # only build onnx-light itself; ``--no-build-isolation`` reuses
+          # the already-installed setuptools/nanobind/numpy/ml-dtypes
+          # toolchain rather than re-resolving them in a fresh env.
+          python -m pip wheel . \
+            --no-deps \
+            --no-build-isolation \
+            --wheel-dir "$wheel_dir"
+          date_iso="$(date -u +%Y-%m-%dT%H:%M:%SZ)"
+          commit_sha="$(git rev-parse HEAD)"
+          run_id="${GITHUB_RUN_ID:-local}"
+          found=0
+          for f in "$wheel_dir"/*.whl; do
+            [ -f "$f" ] || continue
+            size="$(wc -c < "$f")"
+            name="$(basename "$f")"
+            echo "${date_iso},${commit_sha},${run_id},${size},${name}" >> "$out"
+            found=1
+            echo "Recorded wheel ${name} (${size} bytes) at ${commit_sha}."
+          done
+          if [ "$found" -eq 0 ]; then
+            echo "No wheel was produced by 'pip wheel .'; nothing to record." >&2
+            exit 1
+          fi
+      - name: Build and record reduced onnx-light wheel size
+        working-directory: onnx-light
+        env:
+          CMAKE_ARGS: -DONNX_LIGHT_BUILD_KERNELS=OFF
+        run: |
+          # Build the reduced wheel from the onnx-light checkout and append one
+          # CSV row per .whl file produced to
+          # data/onnx-light/wheel_sizes_reduced.csv inside the
+          # xadupre.github.io checkout. It is kept in a separate file (rather
+          # than wheel_sizes.csv) because the reduced wheel shares the same file
+          # name as the full one; the dashboard plots it as a distinct
+          # "(reduced)" line. ``pip wheel`` builds in an isolated temporary
+          # directory, so the ``CMAKE_ARGS`` override here does not disturb the
+          # full build_ext --inplace artifacts produced earlier.
+          out_dir="${GITHUB_WORKSPACE}/data/onnx-light"
+          mkdir -p "$out_dir"
+          out="${out_dir}/wheel_sizes_reduced.csv"
+          if [ ! -f "$out" ]; then
+            echo "date,commit,run_id,size,name" > "$out"
+          fi
+          wheel_dir="${GITHUB_WORKSPACE}/wheel-out-reduced"
+          rm -rf "$wheel_dir"
+          mkdir -p "$wheel_dir"
+          python -m pip wheel . \
+            --no-deps \
+            --no-build-isolation \
+            --wheel-dir "$wheel_dir"
+          date_iso="$(date -u +%Y-%m-%dT%H:%M:%SZ)"
+          commit_sha="$(git rev-parse HEAD)"
+          run_id="${GITHUB_RUN_ID:-local}"
+          found=0
+          for f in "$wheel_dir"/*.whl; do
+            [ -f "$f" ] || continue
+            size="$(wc -c < "$f")"
+            name="$(basename "$f")"
+            echo "${date_iso},${commit_sha},${run_id},${size},${name}" >> "$out"
+            found=1
+            echo "Recorded reduced wheel ${name} (${size} bytes) at ${commit_sha}."
+          done
+          if [ "$found" -eq 0 ]; then
+            echo "No reduced wheel was produced by 'pip wheel .'; nothing to record." >&2
+            exit 1
+          fi
+      - name: Record wheel and shared library sizes from build_release.yml artifacts
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          # Complement the locally-built wheel and shared-library snapshots
+          # recorded above with the per-platform/per-Python sizes published by
+          # successful runs of the upstream ``build_release.yml`` workflow in
+          # xadupre/onnx-light, when any are available. A single download of
+          # each artifact feeds both series: ``.whl`` sizes are appended to
+          # data/onnx-light/wheel_sizes.csv (deduplicated by ``run_id``)
+          # and the shared libraries found inside those wheels are appended to
+          # data/onnx-light/so_sizes.csv (deduplicated by ``commit`` so
+          # that commits already snapshotted by the inline step above are not
+          # double counted). Backfilling the binary-size chart this way means
+          # it spans the same look-back window as the wheel-size chart instead
+          # of only showing history accumulated since the inline step first ran.
+          python -u "${GITHUB_WORKSPACE}/data/scripts/record_wheel_sizes.py" \
+            --cache-dir "${GITHUB_WORKSPACE}/data" \
+            --repo xadupre/onnx-light \
+            --workflow build_release.yml \
+            --months 6
+      - name: Record reduced wheel sizes from build_reduced_wheel.yml artifacts
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          # Backfill the reduced-wheel series with the per-Python sizes
+          # published by completed runs of the upstream
+          # ``build_reduced_wheel.yml`` workflow in xadupre/onnx-light (it builds
+          # the ONNX_LIGHT_BUILD_KERNELS=OFF wheel on a weekly schedule). Rows
+          # are written to data/onnx-light/wheel_sizes_reduced.csv
+          # (deduplicated by ``run_id``) so the reduced line spans the same
+          # look-back window as the full wheel. ``--skip-so`` keeps the reduced
+          # build's compiled extensions out of so_sizes.csv, whose binary-size
+          # chart tracks the released (kernels-enabled) build.
+          python -u "${GITHUB_WORKSPACE}/data/scripts/record_wheel_sizes.py" \
+            --cache-dir "${GITHUB_WORKSPACE}/data" \
+            --repo xadupre/onnx-light \
+            --workflow build_reduced_wheel.yml \
+            --wheel-csv-name wheel_sizes_reduced.csv \
+            --skip-so \
+            --months 6
+      - name: Record Python and C++ lines of code
+        run: |
+          # Count the lines of Python and C++ source code in the onnx-light
+          # checkout and append one row per language to
+          # data/onnx-light/loc.csv inside the data checkout. The
+          # "Commit and push cache data" step below publishes the new rows
+          # alongside the shared-library sizes.
+          python "${GITHUB_WORKSPACE}/data/scripts/record_loc.py" \
+            --source-dir "${GITHUB_WORKSPACE}/onnx-light" \
+            --output "${GITHUB_WORKSPACE}/data/onnx-light/loc.csv"
+      - name: Record schema comparison snapshot
+        working-directory: onnx-light
+        env:
+          OUT: ${{ github.workspace }}/data/onnx-light/schema_comparison.json
+        run: |
+          # Dump the latest per-operator comparison between ``onnx`` and
+          # ``onnx_light`` schemas (one row per (domain, operator)) as JSON
+          # so that the interactive dashboard at
+          # dashboard/onnx-light/schema-comparison.html can render one
+          # searchable / sortable table per domain without needing Sphinx.
+          mkdir -p "$(dirname "$OUT")"
+          export DATE_ISO="$(date -u +%Y-%m-%dT%H:%M:%SZ)"
+          export COMMIT_SHA="$(git rev-parse HEAD)"
+          python - <<'PY'
+          import json
+          import os
+          from collections import Counter
+          from dataclasses import asdict
+
+          from onnx_light.tools.schema_comparison import (
+              _attribute_test_name,
+              _build_op_form_index,
+              compute_schema_comparison,
+          )
+
+          comparison = compute_schema_comparison()
+
+          # Expanded backend variants use ``*_expanded`` in their test name.
+          # Keep these in dedicated counters so they are not mixed with the
+          # main backend totals.
+          def _is_expanded_test_name(name):
+              return "_expanded" in name
+
+          def _count_expanded_onnx_backend_tests(op_keys):
+              # ``onnx-weekly`` no longer bundles ``onnx.backend.test`` data, so
+              # the expanded ONNX node tests are taken from the onnx-light backend
+              # test catalog (which vendors the upstream ONNX Python-registered
+              # cases) via ``collect_test_case`` instead of the removed
+              # ``onnx.backend.test.loader.load_model_tests``.
+              try:
+                  from onnx_light.onnx_lib.backend.test.case.base import collect_test_case
+              except ImportError:
+                  return Counter()
+
+              sorted_forms = _build_op_form_index(op_keys)
+              counts = Counter()
+              for _name, test in collect_test_case().items():
+                  # Expanded tests are counted in ``*_expanded`` columns.
+                  # Non-expanded tests are intentionally skipped here and stay
+                  # in the main backend totals from ``compute_schema_comparison``.
+                  if not _is_expanded_test_name(test.name):
+                      continue
+                  key = _attribute_test_name(test.name, sorted_forms)
+                  if key is None:
+                      model = test.model
+                      if model is None:
+                          continue
+                      nodes = list(model.graph.node)
+                      if not nodes:
+                          continue
+                      node = nodes[0]
+                      key = (node.domain or "ai.onnx", node.op_type)
+                  counts[key] += 1
+              return counts
+
+          def _count_expanded_onnx_light_backend_tests(op_keys):
+              try:
+                  from onnx_light.onnx_lib.backend.test.case.base import collect_test_case
+              except ImportError:
+                  return Counter()
+
+              sorted_forms = _build_op_form_index(op_keys)
+              counts = Counter()
+              for name, test_case in collect_test_case().items():
+                  # Expanded tests are counted in ``*_expanded`` columns.
+                  # Non-expanded tests are intentionally skipped here and stay
+                  # in the main backend totals from ``compute_schema_comparison``.
+                  if not _is_expanded_test_name(name):
+                      continue
+                  key = _attribute_test_name(name, sorted_forms)
+                  if key is None:
+                      model = test_case.model
+                      if model is None:
+                          continue
+                      nodes = list(model.graph.node)
+                      if not nodes:
+                          continue
+                      node = nodes[0]
+                      key = (node.domain or "ai.onnx", node.op_type)
+                  counts[key] += 1
+              return counts
+
+          # Collect the IR_VERSION and the latest ai.onnx opset version from
+          # both packages so that the dashboard can show, as its first table,
+          # the ONNX specification version each side targets. ``onnx_light``
+          # exposes its IR_VERSION and ``OpSchema`` registry via the
+          # ``onnx_light.onnx.defs`` submodule, which forwards the
+          # ``onnx_ir_version()`` / ``onnx_opset_version()`` / ``get_all_schemas()``
+          # symbols from its C++ ``onnx_lib`` extension (the ``onnx_light.onnx``
+          # package itself does not re-export ``IR_VERSION`` or ``defs`` at
+          # the top level, unlike upstream ``onnx``).
+          def _max_ai_onnx_opset(defs_mod):
+              versions = [
+                  s.since_version
+                  for s in defs_mod.get_all_schemas()
+                  if (s.domain or "ai.onnx") == "ai.onnx"
+              ]
+              return max(versions) if versions else None
+
+          versions = {
+              "onnx_ir_version": None,
+              "onnx_opset_ai_onnx": None,
+              "onnx_light_ir_version": None,
+              "onnx_light_opset_ai_onnx": None,
+          }
+          try:
+              import onnx
+              from onnx import defs as _onnx_defs
+
+              versions["onnx_ir_version"] = int(onnx.IR_VERSION)
+              try:
+                  versions["onnx_opset_ai_onnx"] = int(_onnx_defs.onnx_opset_version())
+              except Exception:
+                  versions["onnx_opset_ai_onnx"] = _max_ai_onnx_opset(_onnx_defs)
+          except ImportError:
+              pass
+          try:
+              from onnx_light.onnx import defs as _light_defs
+
+              versions["onnx_light_ir_version"] = int(_light_defs.IR_VERSION)
+              try:
+                  versions["onnx_light_opset_ai_onnx"] = int(
+                      _light_defs.onnx_opset_version()
+                  )
+              except Exception:
+                  versions["onnx_light_opset_ai_onnx"] = _max_ai_onnx_opset(_light_defs)
+          except ImportError:
+              pass
+
+          def _optional_total(obj, *names):
+              for name in names:
+                  if hasattr(obj, name):
+                      value = getattr(obj, name)
+                      if value is not None:
+                          return int(value)
+              return None
+
+          def _optional_row_total(rows, name):
+              found = False
+              total = 0
+              for row in rows:
+                  if name in row:
+                      found = True
+                      total += int(row.get(name) or 0)
+              return total if found else None
+
+          def _coalesce_optional(*values):
+              for value in values:
+                  if value is not None:
+                      return value
+              return None
+
+          rows = [asdict(r) for r in comparison.rows]
+          if not any(
+              "onnx_backend_tests_expanded" in row
+              or "onnx_light_backend_tests_expanded" in row
+              for row in rows
+          ):
+              op_keys = {(row["domain"], row["name"]) for row in rows}
+              onnx_expanded = _count_expanded_onnx_backend_tests(op_keys)
+              onnx_light_expanded = _count_expanded_onnx_light_backend_tests(op_keys)
+              for row in rows:
+                  key = (row["domain"], row["name"])
+                  onnx_exp = int(onnx_expanded.get(key, 0))
+                  light_exp = int(onnx_light_expanded.get(key, 0))
+                  if onnx_exp:
+                      # Move expanded ONNX tests into the dedicated column and
+                      # keep only non-expanded tests in the main total.
+                      row["onnx_backend_tests_expanded"] = onnx_exp
+                      row["onnx_backend_tests"] = max(
+                          int(row.get("onnx_backend_tests", 0)) - onnx_exp, 0
+                      )
+                  if light_exp:
+                      # Move expanded onnx-light tests into the dedicated
+                      # column and keep only non-expanded tests in main total.
+                      row["onnx_light_backend_tests_expanded"] = light_exp
+                      row["onnx_light_backend_tests"] = max(
+                          int(row.get("onnx_light_backend_tests", 0)) - light_exp, 0
+                      )
+
+          totals = {
+              "onnx": comparison.total_onnx,
+              "onnx_light": comparison.total_onnx_light,
+              "onnx_shape_inference": comparison.total_onnx_shape_inference,
+              "onnx_light_shape_inference": comparison.total_onnx_light_shape_inference,
+              "onnx_backend_tests": sum(int(row.get("onnx_backend_tests", 0) or 0) for row in rows),
+              "onnx_light_backend_tests": sum(
+                  int(row.get("onnx_light_backend_tests", 0) or 0) for row in rows
+              ),
+          }
+          optional_totals = {
+              "onnx_backend_tests_expanded": (
+                  _coalesce_optional(
+                      _optional_total(
+                          comparison,
+                          "total_onnx_backend_tests_expanded",
+                          "total_onnx_expanded_backend_tests",
+                      ),
+                      _optional_row_total(rows, "onnx_backend_tests_expanded"),
+                  )
+              ),
+              "onnx_light_backend_tests_expanded": (
+                  _coalesce_optional(
+                      _optional_total(
+                          comparison,
+                          "total_onnx_light_backend_tests_expanded",
+                          "total_onnx_light_expanded_backend_tests",
+                      ),
+                      _optional_row_total(rows, "onnx_light_backend_tests_expanded"),
+                  )
+              ),
+          }
+          for _key, _value in optional_totals.items():
+              if _value is not None:
+                  totals[_key] = _value
+
+          payload = {
+              "date": os.environ["DATE_ISO"],
+              "commit": os.environ["COMMIT_SHA"],
+              "onnx_available": comparison.onnx_available,
+              "versions": versions,
+              "totals": totals,
+              "rows": rows,
+          }
+          out = os.environ["OUT"]
+          with open(out, "w", encoding="utf-8") as f:
+              json.dump(payload, f, indent=2, sort_keys=True)
+          print(
+              "Wrote {} rows ({} domains) to {}".format(
+                  len(payload["rows"]),
+                  len({r["domain"] for r in payload["rows"]}),
+                  out,
+              )
+          )
+          PY
+      - name: Stage data outputs
+        env:
+          DATA_PATHS: |
+            onnx-light/so_sizes.csv
+            onnx-light/wheel_sizes.csv
+            onnx-light/wheel_sizes_reduced.csv
+            onnx-light/loc.csv
+            onnx-light/schema_comparison.json
+        run: |
+          python data/scripts/sync_data.py stage data "$RUNNER_TEMP/data-update" --paths "$DATA_PATHS"
+      - name: Upload data outputs
+        uses: actions/upload-artifact@v4
+        with:
+          name: data-update
+          path: ${{ runner.temp }}/data-update/
+          if-no-files-found: error
+          retention-days: 7
+  publish:
+    needs: record
+    if: github.repository == 'xadupre/_public_data' && github.ref == 'refs/heads/main' && (github.event_name == 'schedule' || github.actor == github.repository_owner)
+    uses: ./.github/workflows/publish_data.yml
+    with:
+      data-paths: |
+        onnx-light/so_sizes.csv
+        onnx-light/wheel_sizes.csv
+        onnx-light/wheel_sizes_reduced.csv
+        onnx-light/loc.csv
+        onnx-light/schema_comparison.json
+      message: Update onnx-light size and ops
+    secrets:
+      BOT_TOKEN: ${{ secrets.BOT_TOKEN }}

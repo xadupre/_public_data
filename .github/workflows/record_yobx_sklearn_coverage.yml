@@ -1,0 +1,88 @@
+name: DATA yobx sklearn coverage
+on:
+  workflow_dispatch:
+    inputs:
+      ref:
+        description: Git ref (branch, tag or SHA) of xadupre/yet-another-onnx-builder to use
+        required: false
+        default: main
+  schedule:
+    - cron: 23 7 * * 1
+concurrency:
+  group: ${{ github.workflow }}
+  cancel-in-progress: false
+permissions:
+  contents: read
+jobs:
+  record:
+    if: github.repository == 'xadupre/_public_data' && github.ref == 'refs/heads/main' && (github.event_name == 'schedule' || github.actor == github.repository_owner)
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Checkout data repository
+        uses: actions/checkout@v7
+        with:
+          ref: main
+          path: data
+          persist-credentials: false
+      - name: Checkout yet-another-onnx-builder
+        uses: actions/checkout@v7
+        with:
+          repository: xadupre/yet-another-onnx-builder
+          ref: ${{ inputs.ref || 'main' }}
+          path: yet-another-onnx-builder
+          persist-credentials: false
+      - name: Set up Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+      - name: Set up CMake
+        run: |
+          python -m pip install --upgrade "cmake>=4.0"
+          cmake_bin="$(python -c 'import cmake; print(cmake.CMAKE_BIN_DIR)')"
+          echo "$cmake_bin" >> "$GITHUB_PATH"
+          export PATH="$cmake_bin:$PATH"
+          cmake --version
+      - name: Configure build parallelism
+        run: |
+          echo "CMAKE_BUILD_PARALLEL_LEVEL=$(nproc)" >> "$GITHUB_ENV"
+      - name: Resolve onnx-light release dependencies
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          python -m pip install --upgrade pip packaging
+          python "$GITHUB_WORKSPACE/data/scripts/resolve_onnx_light_dependencies.py" \
+            --project "$GITHUB_WORKSPACE/yet-another-onnx-builder[category_encoders,imblearn,lightgbm,sklearn,sksurv,statsmodels,xgboost]" \
+            --wheelhouse "$RUNNER_TEMP/onnx-light-wheels"
+      - name: Install yet-another-onnx-builder with sklearn extras
+        working-directory: yet-another-onnx-builder
+        run: |
+          python -m pip install --upgrade pip
+          pip install ".[category_encoders,imblearn,lightgbm,sklearn,sksurv,statsmodels,xgboost]"
+      - name: Record yobx sklearn coverage
+        working-directory: data
+        run: |
+          python -u scripts/record_yobx_sklearn_coverage.py
+      - name: Stage data outputs
+        env:
+          DATA_PATHS: |
+            yet-another-onnx-builder/sklearn_coverage.csv
+        run: |
+          python data/scripts/sync_data.py stage data "$RUNNER_TEMP/data-update" --paths "$DATA_PATHS"
+      - name: Upload data outputs
+        uses: actions/upload-artifact@v4
+        with:
+          name: data-update
+          path: ${{ runner.temp }}/data-update/
+          if-no-files-found: error
+          retention-days: 7
+  publish:
+    needs: record
+    if: github.repository == 'xadupre/_public_data' && github.ref == 'refs/heads/main' && (github.event_name == 'schedule' || github.actor == github.repository_owner)
+    uses: ./.github/workflows/publish_data.yml
+    with:
+      data-paths: |
+        yet-another-onnx-builder/sklearn_coverage.csv
+      message: Update yobx sklearn coverage
+    secrets:
+      BOT_TOKEN: ${{ secrets.BOT_TOKEN }}

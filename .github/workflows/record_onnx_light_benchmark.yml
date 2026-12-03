@@ -1,0 +1,140 @@
+name: DATA onnx-light and onnx-light-cpu benchmark
+on:
+  workflow_dispatch: null
+  schedule:
+    - cron: 13 8 * * 1
+concurrency:
+  group: ${{ github.workflow }}
+  cancel-in-progress: false
+permissions:
+  contents: read
+jobs:
+  record:
+    if: github.repository == 'xadupre/_public_data' && github.ref == 'refs/heads/main' && (github.event_name == 'schedule' || github.actor == github.repository_owner)
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - name: Checkout data repository
+        uses: actions/checkout@v7
+        with:
+          ref: main
+          path: data
+          persist-credentials: false
+      - name: Set up Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+      - name: Set up CMake
+        run: |
+          python -m pip install --upgrade "cmake>=4.0"
+          cmake_bin="$(python -c 'import cmake; print(cmake.CMAKE_BIN_DIR)')"
+          echo "$cmake_bin" >> "$GITHUB_PATH"
+          export PATH="$cmake_bin:$PATH"
+          cmake --version
+      - name: Checkout onnx-light
+        uses: actions/checkout@v7
+        with:
+          repository: xadupre/onnx-light
+          path: onnx-light
+          persist-credentials: false
+          ref: main
+      - name: Checkout onnx-light-cpu
+        uses: actions/checkout@v7
+        with:
+          repository: xadupre/onnx-light-cpu
+          path: onnx-light-cpu
+          persist-credentials: false
+          ref: main
+      - name: Set up sccache
+        uses: mozilla-actions/sccache-action@v0.0.11
+      - name: Configure build parallelism
+        run: |
+          echo "CMAKE_BUILD_PARALLEL_LEVEL=$(nproc)" >> "$GITHUB_ENV"
+      - name: Install onnx, onnxruntime and build onnx-light from source
+        env:
+          SCCACHE_GHA_ENABLED: 'true'
+        run: |
+          # The ``onnx_light_cpu`` benchmark backend calls
+          # ``onnx_light_cpu.register_kernels()``, which lives in the compiled
+          # ``_cpuregister`` extension. That extension is only built when
+          # onnx-light-cpu is compiled with ``ONNX_LIGHT_CPU_WITH_ONNX_LIGHT=ON``,
+          # and that build links onnx-light's ``lib_onnx_core`` located via
+          # ``find_package(onnx_light)``. Build the Python runtime and CMake
+          # package in one wheel so both extensions use the same libraries.
+          # Explicitly use the regular Python ABI in both builds: nanobind
+          # cannot share RuntimeContext types across regular and stable ABIs.
+          python -m pip install --upgrade pip
+          pip install onnx onnxruntime numpy scikit-build-core nanobind
+          pip install ./onnx-light \
+            -C cmake.define.ONNX_LIGHT_INSTALL=ON \
+            -C cmake.define.ONNX_LIGHT_PYTHON_STABLE_ABI=OFF \
+            -C cmake.define.CMAKE_C_COMPILER_LAUNCHER=sccache \
+            -C cmake.define.CMAKE_CXX_COMPILER_LAUNCHER=sccache
+          onnx_light_prefix="$(python -c 'import sysconfig; print(sysconfig.get_path("platlib"))')"
+          test -f "${onnx_light_prefix}/lib/cmake/onnx_light/onnx_lightConfig.cmake"
+          echo "CMAKE_PREFIX_PATH=${onnx_light_prefix}${CMAKE_PREFIX_PATH:+:$CMAKE_PREFIX_PATH}" >> "$GITHUB_ENV"
+          echo "LD_LIBRARY_PATH=${onnx_light_prefix}/onnx_light/onnx_py:${onnx_light_prefix}/lib${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}" >> "$GITHUB_ENV"
+      - name: Build and install onnx-light-cpu with the onnx-light integration
+        working-directory: onnx-light-cpu
+        env:
+          SCCACHE_GHA_ENABLED: 'true'
+        run: |
+          # Enable the onnx-light integration so the ``_cpuregister`` extension -
+          # and therefore ``onnx_light_cpu.register_kernels()`` used by the
+          # benchmark - is compiled and links the same shared ``lib_onnx_core``
+          # that the running ``onnx_light`` uses.
+          pip install \
+            --no-deps \
+            -C build-dir=build \
+            -C cmake.build-type=Release \
+            -C cmake.define.ONNX_LIGHT_CPU_WITH_ONNX_LIGHT=ON \
+            -C cmake.define.ONNX_LIGHT_CPU_PYTHON_STABLE_ABI=OFF \
+            -C cmake.define.CMAKE_C_COMPILER_LAUNCHER=sccache \
+            -C cmake.define.CMAKE_CXX_COMPILER_LAUNCHER=sccache \
+            . -v
+      - name: pip freeze
+        run: pip freeze
+      - name: Verify onnx-light runtime compatibility
+        run: |
+          PYTHONPATH=data/scripts python - <<'PY'
+          import numpy as np
+          from onnx import TensorProto, helper
+          from record_onnx_light_benchmark import _make_onnx_light_cpu_runner
+
+          x = helper.make_tensor_value_info("X", TensorProto.FLOAT, [2])
+          y = helper.make_tensor_value_info("Y", TensorProto.FLOAT, [2])
+          model = helper.make_model(
+              helper.make_graph([helper.make_node("Abs", ["X"], ["Y"])], "abs", [x], [y]),
+              opset_imports=[helper.make_opsetid("", 18)],
+          )
+          (result,) = _make_onnx_light_cpu_runner(model)(
+              [np.array([-1.0, 2.0], dtype=np.float32)]
+          )
+          np.testing.assert_array_equal(result, [1.0, 2.0])
+          PY
+      - name: Record benchmark snapshot
+        run: |
+          python -u data/scripts/record_onnx_light_benchmark.py
+      - name: Stage data outputs
+        env:
+          DATA_PATHS: |
+            onnx-light/benchmark.json
+        run: |
+          python data/scripts/sync_data.py stage data "$RUNNER_TEMP/data-update" --paths "$DATA_PATHS"
+      - name: Upload data outputs
+        uses: actions/upload-artifact@v4
+        with:
+          name: data-update
+          path: ${{ runner.temp }}/data-update/
+          if-no-files-found: error
+          retention-days: 7
+  publish:
+    needs: record
+    if: github.repository == 'xadupre/_public_data' && github.ref == 'refs/heads/main' && (github.event_name == 'schedule' || github.actor == github.repository_owner)
+    uses: ./.github/workflows/publish_data.yml
+    with:
+      data-paths: |
+        onnx-light/benchmark.json
+      message: Update onnx-light and onnx-light-cpu benchmark
+    secrets:
+      BOT_TOKEN: ${{ secrets.BOT_TOKEN }}

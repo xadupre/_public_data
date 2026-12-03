@@ -1,0 +1,67 @@
+name: DATA PyPI downloads
+on:
+  workflow_dispatch:
+    inputs:
+      packages:
+        description: 'Space-separated list of PyPI packages to inspect (default: all tracked packages).'
+        required: false
+        default: ''
+  schedule:
+    - cron: 43 6 * * 1
+concurrency:
+  group: ${{ github.workflow }}
+  cancel-in-progress: false
+permissions:
+  contents: read
+jobs:
+  record:
+    if: github.repository == 'xadupre/_public_data' && github.ref == 'refs/heads/main' && (github.event_name == 'schedule' || github.actor == github.repository_owner)
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout data repository
+        uses: actions/checkout@v7
+        with:
+          ref: main
+          path: data
+          persist-credentials: false
+      - name: Set up Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+      - name: Record PyPI downloads
+        continue-on-error: true
+        run: |
+          args=()
+          if [[ -n "$PACKAGES" ]]; then
+            read -r -a packages <<< "$PACKAGES"
+            for package in "${packages[@]}"; do
+              args+=(--package "$package")
+            done
+          fi
+          python -u data/scripts/record_pypi_downloads.py "${args[@]}"
+        env:
+          PACKAGES: ${{ inputs.packages }}
+      - name: Stage data outputs
+        env:
+          DATA_PATHS: |
+            */downloads.csv
+        run: |
+          python data/scripts/sync_data.py stage data "$RUNNER_TEMP/data-update" --paths "$DATA_PATHS"
+      - name: Upload data outputs
+        uses: actions/upload-artifact@v4
+        with:
+          name: data-update
+          path: ${{ runner.temp }}/data-update/
+          if-no-files-found: error
+          retention-days: 7
+  publish:
+    needs: record
+    if: github.repository == 'xadupre/_public_data' && github.ref == 'refs/heads/main' && (github.event_name == 'schedule' || github.actor == github.repository_owner)
+    uses: ./.github/workflows/publish_data.yml
+    with:
+      data-paths: |
+        */downloads.csv
+      message: Update PyPI downloads
+    secrets:
+      BOT_TOKEN: ${{ secrets.BOT_TOKEN }}

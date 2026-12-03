@@ -1,0 +1,199 @@
+name: DATA onnx-light-cpu size and loc
+on:
+  workflow_dispatch:
+    inputs:
+      ref:
+        description: Git ref (branch, tag or SHA) of xadupre/onnx-light-cpu to build
+        required: false
+        default: main
+      onnx_light_ref:
+        description: Git ref (branch, tag or SHA) of xadupre/onnx-light to build and link against
+        required: false
+        default: main
+  schedule:
+    - cron: 47 6 * * 1
+concurrency:
+  group: ${{ github.workflow }}
+  cancel-in-progress: false
+permissions:
+  contents: read
+jobs:
+  record:
+    if: github.repository == 'xadupre/_public_data' && github.ref == 'refs/heads/main' && (github.event_name == 'schedule' || github.actor == github.repository_owner)
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    steps:
+      - name: Checkout data repository
+        uses: actions/checkout@v7
+        with:
+          ref: main
+          path: data
+          persist-credentials: false
+      - name: Checkout onnx-light
+        uses: actions/checkout@v7
+        with:
+          repository: xadupre/onnx-light
+          ref: ${{ inputs.onnx_light_ref || 'main' }}
+          path: onnx-light
+          persist-credentials: false
+      - name: Checkout onnx-light-cpu
+        uses: actions/checkout@v7
+        with:
+          repository: xadupre/onnx-light-cpu
+          ref: ${{ inputs.ref || 'main' }}
+          path: onnx-light-cpu
+          persist-credentials: false
+      - name: Set up Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+      - name: Set up CMake
+        run: |
+          python -m pip install --upgrade "cmake>=4.0"
+          cmake_bin="$(python -c 'import cmake; print(cmake.CMAKE_BIN_DIR)')"
+          echo "$cmake_bin" >> "$GITHUB_PATH"
+          export PATH="$cmake_bin:$PATH"
+          cmake --version
+      - name: Set up sccache
+        uses: mozilla-actions/sccache-action@v0.0.11
+      - name: Configure build parallelism
+        run: |
+          echo "CMAKE_BUILD_PARALLEL_LEVEL=$(nproc)" >> "$GITHUB_ENV"
+      - name: Build and install onnx-light from source
+        run: |
+          python -m pip install --upgrade pip
+          pip install onnx nanobind scikit-build-core numpy
+          pip install ./onnx-light \
+            -C build-dir=build \
+            -C cmake.build-type=Release \
+            -C cmake.define.ONNX_LIGHT_INSTALL=ON \
+            -C cmake.define.ONNX_LIGHT_PYTHON_STABLE_ABI=OFF \
+            -C cmake.define.CMAKE_C_COMPILER_LAUNCHER=sccache \
+            -C cmake.define.CMAKE_CXX_COMPILER_LAUNCHER=sccache
+          onnx_light_prefix="$(python -c 'import sysconfig; print(sysconfig.get_path("platlib"))')"
+          test -f "${onnx_light_prefix}/lib/cmake/onnx_light/onnx_lightConfig.cmake"
+          echo "CMAKE_PREFIX_PATH=${onnx_light_prefix}${CMAKE_PREFIX_PATH:+:$CMAKE_PREFIX_PATH}" >> "$GITHUB_ENV"
+          echo "LD_LIBRARY_PATH=${onnx_light_prefix}/onnx_light/onnx_py:${onnx_light_prefix}/lib${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}" >> "$GITHUB_ENV"
+      - name: pip freeze
+        run: pip freeze
+      - name: Build and record onnx-light-cpu wheel size
+        working-directory: onnx-light-cpu
+        run: |
+          # Build a distributable wheel from the onnx-light-cpu checkout and
+          # append one CSV row per .whl file produced to
+          # data/onnx-light-cpu/wheel_sizes.csv inside the
+          # data checkout. The CSV columns
+          # (date,commit,run_id,size,name) match the schema produced by
+          # scripts/record_wheel_sizes.py so the dashboard can consume rows
+          # from either source interchangeably.
+          out_dir="${GITHUB_WORKSPACE}/data/onnx-light-cpu"
+          mkdir -p "$out_dir"
+          out="${out_dir}/wheel_sizes.csv"
+          if [ ! -f "$out" ]; then
+            echo "date,commit,run_id,size,name" > "$out"
+          fi
+          wheel_dir="${GITHUB_WORKSPACE}/wheel-out"
+          rm -rf "$wheel_dir"
+          mkdir -p "$wheel_dir"
+          # ``pip wheel`` builds the project in an isolated temporary directory
+          # (leaving the in-place build artifacts recorded above untouched) and
+          # writes one ``.whl`` to ``$wheel_dir``. ``--no-deps`` ensures we only
+          # build onnx-light-cpu itself.
+          python -m pip wheel . \
+            --no-deps \
+            --wheel-dir "$wheel_dir" \
+            -C build-dir=build \
+            -C cmake.build-type=Release \
+            -C cmake.define.ONNX_LIGHT_CPU_WITH_ONNX_LIGHT=ON \
+            -C cmake.define.ONNX_LIGHT_CPU_PYTHON_STABLE_ABI=OFF \
+            -C cmake.define.CMAKE_C_COMPILER_LAUNCHER=sccache \
+            -C cmake.define.CMAKE_CXX_COMPILER_LAUNCHER=sccache
+          date_iso="$(date -u +%Y-%m-%dT%H:%M:%SZ)"
+          commit_sha="$(git rev-parse HEAD)"
+          run_id="${GITHUB_RUN_ID:-local}"
+          found=0
+          for f in "$wheel_dir"/*.whl; do
+            [ -f "$f" ] || continue
+            size="$(wc -c < "$f")"
+            name="$(basename "$f")"
+            echo "${date_iso},${commit_sha},${run_id},${size},${name}" >> "$out"
+            found=1
+            echo "Recorded wheel ${name} (${size} bytes) at ${commit_sha}."
+          done
+          if [ "$found" -eq 0 ]; then
+            echo "No wheel was produced by 'pip wheel .'; nothing to record." >&2
+            exit 1
+          fi
+      - name: Record wheel binary sizes
+        working-directory: onnx-light-cpu
+        run: |
+          # Record the uncompressed size of every shared library shipped in the
+          # wheel. Editable installs keep these files outside the source tree,
+          # so inspect the distributable wheel built above.
+          out_dir="${GITHUB_WORKSPACE}/data/onnx-light-cpu"
+          mkdir -p "$out_dir"
+          out="${out_dir}/so_sizes.csv"
+          date_iso="$(date -u +%Y-%m-%dT%H:%M:%SZ)"
+          commit_sha="$(git rev-parse HEAD)"
+          python - "$out" "$date_iso" "$commit_sha" "${GITHUB_WORKSPACE}/wheel-out"/*.whl <<'PY'
+          import csv
+          import os
+          import sys
+          import zipfile
+
+          out, date_iso, commit_sha, *wheels = sys.argv[1:]
+          rows = []
+          for wheel in wheels:
+              with zipfile.ZipFile(wheel) as archive:
+                  for info in archive.infolist():
+                      name = os.path.basename(info.filename)
+                      if name.endswith((".so", ".dylib", ".pyd")):
+                          rows.append((date_iso, commit_sha, info.file_size, name))
+          if not rows:
+              raise RuntimeError("No shared library found in the onnx-light-cpu wheel.")
+          exists = os.path.exists(out)
+          with open(out, "a", newline="", encoding="utf-8") as stream:
+              writer = csv.writer(stream)
+              if not exists:
+                  writer.writerow(("date", "commit", "size", "name"))
+              writer.writerows(rows)
+          for _, _, size, name in rows:
+              print(f"Recorded {name} ({size} bytes) at {commit_sha}.")
+          PY
+      - name: Record Python and C++ lines of code
+        run: |
+          # Count the lines of Python and C++ source code in the
+          # onnx-light-cpu checkout and append one row per language to
+          # data/onnx-light-cpu/loc.csv inside the data checkout.
+          # The "Commit and push cache data" step below publishes the new rows
+          # alongside the shared-library and wheel sizes.
+          python "${GITHUB_WORKSPACE}/data/scripts/record_loc.py" \
+            --source-dir "${GITHUB_WORKSPACE}/onnx-light-cpu" \
+            --output "${GITHUB_WORKSPACE}/data/onnx-light-cpu/loc.csv"
+      - name: Stage data outputs
+        env:
+          DATA_PATHS: |
+            onnx-light-cpu/wheel_sizes.csv
+            onnx-light-cpu/so_sizes.csv
+            onnx-light-cpu/loc.csv
+        run: |
+          python data/scripts/sync_data.py stage data "$RUNNER_TEMP/data-update" --paths "$DATA_PATHS"
+      - name: Upload data outputs
+        uses: actions/upload-artifact@v4
+        with:
+          name: data-update
+          path: ${{ runner.temp }}/data-update/
+          if-no-files-found: error
+          retention-days: 7
+  publish:
+    needs: record
+    if: github.repository == 'xadupre/_public_data' && github.ref == 'refs/heads/main' && (github.event_name == 'schedule' || github.actor == github.repository_owner)
+    uses: ./.github/workflows/publish_data.yml
+    with:
+      data-paths: |
+        onnx-light-cpu/wheel_sizes.csv
+        onnx-light-cpu/so_sizes.csv
+        onnx-light-cpu/loc.csv
+      message: Update onnx-light-cpu size and loc
+    secrets:
+      BOT_TOKEN: ${{ secrets.BOT_TOKEN }}
