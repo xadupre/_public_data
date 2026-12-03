@@ -1,0 +1,19 @@
+job_id,run_id,workflow,job_name,status,conclusion,started_at,completed_at,duration_seconds,head_sha
+111756088155,37306853375,Build Release Wheels,"wheels (windows, AMD64)",completed,failure,2026-10-05T12:12:42Z,2026-10-05T12:17:09Z,267,bedc13ec3a7da0841b0b564ae77cb6abe0a80452
+111734824934,37299361808,Build Release Wheels,"wheels (windows, AMD64)",completed,failure,2026-10-05T11:14:11Z,2026-10-05T11:15:31Z,80,74b13e55577ccef4e954ec32d8ee476b06204550
+110985499204,37032663344,Build Release Wheels,"wheels (windows, AMD64)",completed,failure,2026-10-02T19:02:05Z,2026-10-02T19:31:02Z,1737,f7641a3c9d87958df112d44a53dcb7819a290463
+110358209326,36857328757,Build Release Wheels,"wheels (windows, AMD64)",completed,success,2026-10-01T12:01:17Z,2026-10-01T12:07:42Z,385,dba43db71e0a34532561e01baba3e4d77adab88f
+110315383618,36845184369,Build Release Wheels,"wheels (windows, AMD64)",completed,success,2026-10-01T09:54:46Z,2026-10-01T10:00:17Z,331,aba3a4034eb196e57ee98ea788d292ee97665003
+111861225373,37337162438,Build Release Wheels,"wheels (windows, AMD64)",completed,failure,2026-10-05T16:12:56Z,2026-10-05T16:18:57Z,361,658ae2583662579ebea70f7b45f56675d88b6193
+116978884299,38901287655,Build Release Wheels,"wheels (windows, AMD64)",completed,success,2026-10-16T12:46:55Z,2026-10-16T13:00:44Z,829,15f3227832df020e8a6c1ace748e2ea8c97eea1c
+116960235267,38895926732,Build Release Wheels,"wheels (windows, AMD64)",completed,failure,2026-10-16T11:56:50Z,2026-10-16T12:02:20Z,330,0940181398d542294f6920a92123b122c7463338
+115868225841,38566543197,Build Release Wheels,"wheels (windows, AMD64)",completed,failure,2026-10-14T13:04:33Z,2026-10-14T13:12:30Z,477,9cf33025540effeca654307c7bcd2b5e6145b5a6
+120290426947,39915016981,Build Release Wheels,"wheels (windows, AMD64)",completed,success,2026-10-23T07:13:16Z,2026-10-23T07:36:26Z,1390,765a814e1d98e4192f45718f176fa5b6f8f07f38
+124142761226,41077344040,Build Release Wheels,"wheels (windows, AMD64)",completed,success,2026-10-30T15:15:25Z,2026-10-30T15:30:32Z,907,1964fba14c320c0ffeb91b7a372b11befe07dfde
+122745494295,40665313801,Build Release Wheels,"wheels (windows, AMD64)",completed,success,2026-10-28T09:51:08Z,2026-10-28T10:11:36Z,1228,df6d17823a1cc576f698dfbe30059ddaf959ee14
+122538067454,40602606418,Build Release Wheels,"wheels (windows, AMD64)",completed,success,2026-10-27T23:46:03Z,2026-10-28T00:09:46Z,1423,0d642ca6c685d9cf5dede4f9c20994b9fc2d64ed
+126525244706,41813488532,Build Release Wheels,"wheels (windows, AMD64)",completed,success,2026-11-04T10:38:50Z,2026-11-04T11:03:38Z,1488,3f1d12ef03cae8b38f9ce22ff4ff3f300fdb724e
+125967736361,41647473464,Build Release Wheels,"wheels (windows, AMD64)",completed,success,2026-11-03T14:12:01Z,2026-11-03T14:30:15Z,1094,2f8adbc28bdabd1b354e22d7aa77c0da55bcf195
+125373695971,41470172712,Build Release Wheels,"wheels (windows, AMD64)",completed,success,2026-11-02T15:39:26Z,2026-11-02T16:03:46Z,1460,ec4248061873ccc6fa07d0d3775f6d73d50bcd3d
+133258083277,43851742148,Build Release Wheels,"wheels (windows, AMD64)",completed,success,2026-11-16T11:11:54Z,2026-11-16T11:39:36Z,1662,f904d76e8948504b08af59efb1690a084f8e2d10
+129844887846,42817766119,Build Release Wheels,"wheels (windows, AMD64)",completed,success,2026-11-10T13:00:35Z,2026-11-10T13:18:48Z,1093,38194cb8d56a9d06e1cd5364f268f75ab3e2246e

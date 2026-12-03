@@ -1,0 +1,22 @@
+job_id,run_id,workflow,job_name,status,conclusion,started_at,completed_at,duration_seconds,head_sha
+94719991377,31785374089,Copilot Setup Steps,copilot-setup-steps,completed,success,2026-08-14T08:47:39Z,2026-08-14T08:47:55Z,16,aec9efe0f6708f3f0629ffc43fd0733c02d7f19e
+94715979948,31784080755,Copilot Setup Steps,copilot-setup-steps,completed,success,2026-08-14T08:29:08Z,2026-08-14T08:29:19Z,11,955c720ac2c81ddfc462ccac90884fc0cb4aa60a
+94715969916,31784077740,Copilot Setup Steps,copilot-setup-steps,completed,success,2026-08-14T08:29:06Z,2026-08-14T08:29:19Z,13,955c720ac2c81ddfc462ccac90884fc0cb4aa60a
+90830661642,30530260151,Copilot Setup Steps,copilot-setup-steps,completed,success,2026-07-30T09:20:07Z,2026-07-30T09:20:25Z,18,4f23da6851d3dba7a3bcf56a6dfabd2df269adba
+111707709537,37293037444,Copilot Setup Steps,copilot-setup-steps,completed,success,2026-10-05T09:55:45Z,2026-10-05T09:56:01Z,16,ffdf201f2d2b7a496b905d0f59dbdb7e8576ae6e
+111653437510,37276129295,Copilot Setup Steps,copilot-setup-steps,completed,success,2026-10-05T07:09:27Z,2026-10-05T07:09:42Z,15,ec059df3bd5f8abc1c81dff3144cd46fda49fefa
+110923091710,37032663359,Copilot Setup Steps,copilot-setup-steps,completed,success,2026-10-02T16:41:09Z,2026-10-02T16:41:55Z,46,f7641a3c9d87958df112d44a53dcb7819a290463
+110352853087,36857328727,Copilot Setup Steps,copilot-setup-steps,completed,success,2026-10-01T11:48:05Z,2026-10-01T11:48:18Z,13,dba43db71e0a34532561e01baba3e4d77adab88f
+111854734506,37337162300,Copilot Setup Steps,copilot-setup-steps,completed,success,2026-10-05T15:59:23Z,2026-10-05T15:59:34Z,11,658ae2583662579ebea70f7b45f56675d88b6193
+117974204162,39226574063,Copilot Setup Steps,copilot-setup-steps,completed,success,2026-10-19T09:06:49Z,2026-10-19T09:07:04Z,15,5e6c1737744ab675928c0064537165b7b7b0101b
+116956251482,38895926666,Copilot Setup Steps,copilot-setup-steps,completed,success,2026-10-16T11:45:51Z,2026-10-16T11:46:03Z,12,0940181398d542294f6920a92123b122c7463338
+115860545321,38566543150,Copilot Setup Steps,copilot-setup-steps,completed,success,2026-10-14T12:49:05Z,2026-10-14T12:49:19Z,14,9cf33025540effeca654307c7bcd2b5e6145b5a6
+120286519522,39915016859,Copilot Setup Steps,copilot-setup-steps,completed,success,2026-10-23T07:00:36Z,2026-10-23T07:00:53Z,17,765a814e1d98e4192f45718f176fa5b6f8f07f38
+124136925592,41077343817,Copilot Setup Steps,copilot-setup-steps,completed,success,2026-10-30T15:04:41Z,2026-10-30T15:05:01Z,20,1964fba14c320c0ffeb91b7a372b11befe07dfde
+122738206817,40665313892,Copilot Setup Steps,copilot-setup-steps,completed,success,2026-10-28T09:34:40Z,2026-10-28T09:34:56Z,16,df6d17823a1cc576f698dfbe30059ddaf959ee14
+122534213965,40602606386,Copilot Setup Steps,copilot-setup-steps,completed,success,2026-10-27T23:30:40Z,2026-10-27T23:30:54Z,14,0d642ca6c685d9cf5dede4f9c20994b9fc2d64ed
+126518299638,41813488534,Copilot Setup Steps,copilot-setup-steps,completed,success,2026-11-04T10:21:19Z,2026-11-04T10:21:30Z,11,3f1d12ef03cae8b38f9ce22ff4ff3f300fdb724e
+125956498980,41647473426,Copilot Setup Steps,copilot-setup-steps,completed,success,2026-11-03T14:11:55Z,2026-11-03T14:12:06Z,11,2f8adbc28bdabd1b354e22d7aa77c0da55bcf195
+125361347595,41470172801,Copilot Setup Steps,copilot-setup-steps,completed,success,2026-11-02T15:29:42Z,2026-11-02T15:30:05Z,23,ec4248061873ccc6fa07d0d3775f6d73d50bcd3d
+133245738906,43851742367,Copilot Setup Steps,copilot-setup-steps,completed,success,2026-11-16T10:46:40Z,2026-11-16T10:46:53Z,13,f904d76e8948504b08af59efb1690a084f8e2d10
+129835125347,42817766026,Copilot Setup Steps,copilot-setup-steps,completed,success,2026-11-10T12:41:26Z,2026-11-10T12:41:40Z,14,38194cb8d56a9d06e1cd5364f268f75ab3e2246e

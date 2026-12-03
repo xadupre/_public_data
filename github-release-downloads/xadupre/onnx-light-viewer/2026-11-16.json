@@ -1,0 +1,58 @@
+{
+  "date": "2026-11-16",
+  "repository": "xadupre/onnx-light-viewer",
+  "observed": true,
+  "releases": {
+    "447165098": {
+      "tag": "0.3.0",
+      "published_at": "2026-11-16T14:40:30Z",
+      "prerelease": false
+    },
+    "447227871": {
+      "tag": "0.3.1",
+      "published_at": "2026-11-16T15:31:00Z",
+      "prerelease": false
+    }
+  },
+  "assets": {
+    "733102405": {
+      "downloads": 1
+    },
+    "733102410": {
+      "downloads": 1
+    },
+    "733102417": {
+      "downloads": 1
+    },
+    "733102418": {
+      "downloads": 1
+    },
+    "755490957": {
+      "release_id": "447227871",
+      "downloads": 1
+    },
+    "755490958": {
+      "release_id": "447227871",
+      "downloads": 2
+    },
+    "755490959": {
+      "release_id": "447227871",
+      "downloads": 1
+    },
+    "755490960": {
+      "release_id": "447227871",
+      "downloads": 1
+    },
+    "755490961": {
+      "release_id": "447227871",
+      "downloads": 1
+    },
+    "755491005": {
+      "release_id": "447227871",
+      "downloads": 1
+    }
+  },
+  "removed_assets": [],
+  "removed_releases": [],
+  "total": 18
+}

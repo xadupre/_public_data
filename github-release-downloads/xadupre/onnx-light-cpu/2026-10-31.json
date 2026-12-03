@@ -1,0 +1,493 @@
+{
+  "date": "2026-10-31",
+  "repository": "xadupre/onnx-light-cpu",
+  "observed": true,
+  "releases": {},
+  "assets": {
+    "603148086": {
+      "downloads": 1
+    },
+    "603148602": {
+      "downloads": 1
+    },
+    "603151989": {
+      "downloads": 1
+    },
+    "603154580": {
+      "downloads": 1
+    },
+    "603157095": {
+      "downloads": 1
+    },
+    "603160130": {
+      "downloads": 1
+    },
+    "603160134": {
+      "downloads": 2
+    },
+    "603160135": {
+      "downloads": 1
+    },
+    "603171920": {
+      "downloads": 1
+    },
+    "603171922": {
+      "downloads": 2
+    },
+    "603171923": {
+      "downloads": 1
+    },
+    "603180953": {
+      "downloads": 1
+    },
+    "603180962": {
+      "downloads": 2
+    },
+    "603180963": {
+      "downloads": 1
+    },
+    "603183371": {
+      "downloads": 1
+    },
+    "603183372": {
+      "downloads": 1
+    },
+    "603183373": {
+      "downloads": 1
+    },
+    "603189772": {
+      "downloads": 1
+    },
+    "603189773": {
+      "downloads": 1
+    },
+    "603189774": {
+      "downloads": 1
+    },
+    "605988108": {
+      "downloads": 1
+    },
+    "605991802": {
+      "downloads": 1
+    },
+    "605993704": {
+      "downloads": 2
+    },
+    "606183012": {
+      "downloads": 1
+    },
+    "606183013": {
+      "downloads": 1
+    },
+    "606280448": {
+      "downloads": 1
+    },
+    "606280449": {
+      "downloads": 1
+    },
+    "606280450": {
+      "downloads": 1
+    },
+    "611808960": {
+      "downloads": 1
+    },
+    "611810844": {
+      "downloads": 1
+    },
+    "612168288": {
+      "downloads": 1
+    },
+    "613021874": {
+      "downloads": 1
+    },
+    "613021936": {
+      "downloads": 1
+    },
+    "613023929": {
+      "downloads": 1
+    },
+    "613025529": {
+      "downloads": 2
+    },
+    "613027363": {
+      "downloads": 1
+    },
+    "613043258": {
+      "downloads": 1
+    },
+    "613043259": {
+      "downloads": 3
+    },
+    "613043262": {
+      "downloads": 1
+    },
+    "613049251": {
+      "downloads": 1
+    },
+    "613049253": {
+      "downloads": 1
+    },
+    "640370570": {
+      "downloads": 2
+    },
+    "640377911": {
+      "downloads": 1
+    },
+    "640379535": {
+      "downloads": 1
+    },
+    "640388847": {
+      "downloads": 1
+    },
+    "640388855": {
+      "downloads": 1
+    },
+    "640388856": {
+      "downloads": 1
+    },
+    "640390737": {
+      "downloads": 1
+    },
+    "640390783": {
+      "downloads": 2
+    },
+    "640407901": {
+      "downloads": 1
+    },
+    "640407904": {
+      "downloads": 1
+    },
+    "640407906": {
+      "downloads": 1
+    },
+    "640456284": {
+      "downloads": 1
+    },
+    "640456285": {
+      "downloads": 1
+    },
+    "640456286": {
+      "downloads": 1
+    },
+    "647163441": {
+      "downloads": 1
+    },
+    "647164634": {
+      "downloads": 1
+    },
+    "647165848": {
+      "downloads": 1
+    },
+    "647165896": {
+      "downloads": 1
+    },
+    "647166131": {
+      "downloads": 1
+    },
+    "647185680": {
+      "downloads": 1
+    },
+    "647185684": {
+      "downloads": 1
+    },
+    "647185693": {
+      "downloads": 1
+    },
+    "647191085": {
+      "downloads": 2
+    },
+    "647191090": {
+      "downloads": 2
+    },
+    "647191091": {
+      "downloads": 1
+    },
+    "647234065": {
+      "downloads": 1
+    },
+    "647234066": {
+      "downloads": 2
+    },
+    "647234067": {
+      "downloads": 1
+    },
+    "655758045": {
+      "downloads": 1
+    },
+    "655760041": {
+      "downloads": 1
+    },
+    "655761721": {
+      "downloads": 1
+    },
+    "655762095": {
+      "downloads": 1
+    },
+    "655777265": {
+      "downloads": 1
+    },
+    "668272126": {
+      "downloads": 1
+    },
+    "668273547": {
+      "downloads": 1
+    },
+    "668273548": {
+      "downloads": 1
+    },
+    "668273863": {
+      "downloads": 1
+    },
+    "668274510": {
+      "downloads": 1
+    },
+    "668293180": {
+      "downloads": 1
+    },
+    "668293187": {
+      "downloads": 1
+    },
+    "668293193": {
+      "downloads": 1
+    },
+    "668297212": {
+      "downloads": 1
+    },
+    "668297214": {
+      "downloads": 1
+    },
+    "668297221": {
+      "downloads": 100
+    },
+    "668340984": {
+      "downloads": 1
+    },
+    "668340985": {
+      "downloads": 2
+    },
+    "668340986": {
+      "downloads": 1
+    },
+    "668342888": {
+      "downloads": 1
+    },
+    "668342890": {
+      "downloads": 1
+    },
+    "668342892": {
+      "downloads": 1
+    },
+    "668351420": {
+      "downloads": 3
+    },
+    "668351421": {
+      "downloads": 1
+    },
+    "668351423": {
+      "downloads": 1
+    },
+    "683204880": {
+      "downloads": 2
+    },
+    "683206484": {
+      "downloads": 3
+    },
+    "683206709": {
+      "downloads": 4
+    },
+    "683207112": {
+      "downloads": 2
+    },
+    "683207960": {
+      "downloads": 1
+    },
+    "683220755": {
+      "downloads": 2
+    },
+    "683220758": {
+      "downloads": 1
+    },
+    "683220761": {
+      "downloads": 1
+    },
+    "683222641": {
+      "downloads": 1
+    },
+    "683222642": {
+      "downloads": 1
+    },
+    "683222645": {
+      "downloads": 1
+    },
+    "683271440": {
+      "downloads": 1
+    },
+    "683271441": {
+      "downloads": 1
+    },
+    "683271444": {
+      "downloads": 1
+    },
+    "683271906": {
+      "downloads": 1
+    },
+    "683271907": {
+      "downloads": 1
+    },
+    "683271908": {
+      "downloads": 1
+    },
+    "683279405": {
+      "downloads": 1
+    },
+    "683279406": {
+      "downloads": 1
+    },
+    "683279407": {
+      "downloads": 1
+    },
+    "684497374": {
+      "downloads": 1
+    },
+    "684498123": {
+      "downloads": 1
+    },
+    "684498643": {
+      "downloads": 1
+    },
+    "684499197": {
+      "downloads": 1
+    },
+    "684500660": {
+      "downloads": 1
+    },
+    "684519189": {
+      "downloads": 2
+    },
+    "684519191": {
+      "downloads": 1
+    },
+    "684519192": {
+      "downloads": 1
+    },
+    "684533220": {
+      "downloads": 35
+    },
+    "684533227": {
+      "downloads": 1
+    },
+    "684533228": {
+      "downloads": 19
+    },
+    "684579066": {
+      "downloads": 1
+    },
+    "684579069": {
+      "downloads": 32
+    },
+    "684579072": {
+      "downloads": 1
+    },
+    "684583235": {
+      "downloads": 1
+    },
+    "684583236": {
+      "downloads": 1
+    },
+    "684583238": {
+      "downloads": 1
+    },
+    "684584105": {
+      "downloads": 1
+    },
+    "684584107": {
+      "downloads": 1
+    },
+    "684584109": {
+      "downloads": 33
+    },
+    "692467019": {
+      "release_id": "429165734",
+      "downloads": 1
+    },
+    "692469682": {
+      "release_id": "429165734",
+      "downloads": 2
+    },
+    "692470544": {
+      "release_id": "429165734",
+      "downloads": 1
+    },
+    "692470802": {
+      "release_id": "429165734",
+      "downloads": 1
+    },
+    "692472156": {
+      "release_id": "429165734",
+      "downloads": 1
+    },
+    "692491568": {
+      "release_id": "429165734",
+      "downloads": 2
+    },
+    "692491569": {
+      "release_id": "429165734",
+      "downloads": 1
+    },
+    "692491572": {
+      "release_id": "429165734",
+      "downloads": 28
+    },
+    "692492979": {
+      "release_id": "429165734",
+      "downloads": 1
+    },
+    "692492981": {
+      "release_id": "429165734",
+      "downloads": 1
+    },
+    "692492983": {
+      "release_id": "429165734",
+      "downloads": 1
+    },
+    "692533314": {
+      "release_id": "429165734",
+      "downloads": 1
+    },
+    "692533320": {
+      "release_id": "429165734",
+      "downloads": 2
+    },
+    "692533324": {
+      "release_id": "429165734",
+      "downloads": 1
+    },
+    "692536916": {
+      "release_id": "429165734",
+      "downloads": 2
+    },
+    "692536918": {
+      "release_id": "429165734",
+      "downloads": 1
+    },
+    "692536921": {
+      "release_id": "429165734",
+      "downloads": 2
+    },
+    "692553135": {
+      "release_id": "429165734",
+      "downloads": 2
+    },
+    "692553136": {
+      "release_id": "429165734",
+      "downloads": 1
+    },
+    "692553140": {
+      "release_id": "429165734",
+      "downloads": 2
+    }
+  },
+  "removed_assets": [],
+  "removed_releases": [],
+  "total": 5301
+}

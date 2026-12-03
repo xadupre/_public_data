@@ -1,0 +1,5 @@
+job_id,run_id,workflow,job_name,status,conclusion,started_at,completed_at,duration_seconds,head_sha
+106993077919,35801638176,Test with numpy nightly wheels,"test_numpy_nightly (macos-14, 3.11)",completed,failure,2026-09-23T00:20:47Z,2026-09-23T00:26:57Z,370,718bf2eaa65ad7df49f1fb2dfc91e15f51a1ef92
+109682205165,36650166395,Test with numpy nightly wheels,"test_numpy_nightly (macos-14, 3.11)",completed,failure,2026-09-30T00:24:28Z,2026-09-30T00:30:50Z,382,2d6071a588d62e4da1d947e05ed9b67de054a940
+112568790525,37551803753,Test with numpy nightly wheels,"test_numpy_nightly (macos-14, 3.11)",completed,failure,2026-10-07T00:24:38Z,2026-10-07T00:29:48Z,310,2c4eb821e2cf9feae72fa933fe6d901a97242b63
+115611308130,38489569593,Test with numpy nightly wheels,"test_numpy_nightly (macos-14, 3.11)",completed,failure,2026-10-14T00:20:11Z,2026-10-14T00:27:01Z,410,db5bc99bc777f883d9ea409997fb95e4cb8b5d6a

@@ -1,0 +1,331 @@
+{
+  "date": "2026-11-17",
+  "repository": "sgl-project/sglang",
+  "observed": true,
+  "releases": {
+    "137482922": {
+      "tag": "v0.1.5",
+      "published_at": "2024-01-18T02:40:44Z",
+      "prerelease": false
+    },
+    "137878977": {
+      "tag": "v0.1.6",
+      "published_at": "2024-01-21T10:09:46Z",
+      "prerelease": false
+    },
+    "139763909": {
+      "tag": "v0.1.11",
+      "published_at": "2024-02-03T10:57:53Z",
+      "prerelease": false
+    },
+    "141536159": {
+      "tag": "v0.1.12",
+      "published_at": "2024-02-11T14:49:18Z",
+      "prerelease": false
+    },
+    "145826359": {
+      "tag": "v0.1.13",
+      "published_at": "2024-03-11T12:52:58Z",
+      "prerelease": false
+    },
+    "155598260": {
+      "tag": "v0.1.16",
+      "published_at": "2024-05-14T00:36:05Z",
+      "prerelease": false
+    },
+    "159462924": {
+      "tag": "v0.1.17",
+      "published_at": "2024-06-08T02:58:55Z",
+      "prerelease": false
+    },
+    "163944704": {
+      "tag": "v0.1.18",
+      "published_at": "2024-07-04T06:35:42Z",
+      "prerelease": false
+    },
+    "165324326": {
+      "tag": "v0.1.20",
+      "published_at": "2024-07-14T00:33:05Z",
+      "prerelease": false
+    },
+    "167166014": {
+      "tag": "v0.2.0",
+      "published_at": "2024-07-25T15:58:24Z",
+      "prerelease": false
+    },
+    "167424165": {
+      "tag": "v0.2.5",
+      "published_at": "2024-07-26T19:56:44Z",
+      "prerelease": false
+    },
+    "168404687": {
+      "tag": "v0.2.9",
+      "published_at": "2024-08-02T08:55:00Z",
+      "prerelease": false
+    },
+    "170477363": {
+      "tag": "v0.2.13",
+      "published_at": "2024-09-19T10:08:50Z",
+      "prerelease": false
+    },
+    "173404672": {
+      "tag": "v0.3.0",
+      "published_at": "2024-09-19T10:09:00Z",
+      "prerelease": false
+    },
+    "178059312": {
+      "tag": "v0.3.2",
+      "published_at": "2024-10-02T17:19:13Z",
+      "prerelease": false
+    },
+    "181136099": {
+      "tag": "v0.3.4.post1",
+      "published_at": "2024-10-22T04:30:03Z",
+      "prerelease": false
+    },
+    "186858799": {
+      "tag": "v0.3.6",
+      "published_at": "2024-11-22T11:36:16Z",
+      "prerelease": false
+    },
+    "188835152": {
+      "tag": "v0.4.0",
+      "published_at": "2024-12-04T02:14:48Z",
+      "prerelease": false
+    },
+    "192321537": {
+      "tag": "v0.4.1",
+      "published_at": "2024-12-25T23:27:01Z",
+      "prerelease": false
+    },
+    "200299570": {
+      "tag": "v0.4.3",
+      "published_at": "2025-02-14T02:50:47Z",
+      "prerelease": false
+    },
+    "205668932": {
+      "tag": "v0.4.4",
+      "published_at": "2025-03-13T18:21:23Z",
+      "prerelease": false
+    },
+    "210682115": {
+      "tag": "v0.4.5",
+      "published_at": "2025-04-07T08:33:25Z",
+      "prerelease": false
+    },
+    "215049819": {
+      "tag": "v0.4.6",
+      "published_at": "2025-04-27T21:47:10Z",
+      "prerelease": false
+    },
+    "224700582": {
+      "tag": "v0.4.7",
+      "published_at": "2025-06-11T19:14:40Z",
+      "prerelease": false
+    },
+    "227456154": {
+      "tag": "v0.4.8",
+      "published_at": "2025-06-24T18:43:35Z",
+      "prerelease": false
+    },
+    "236670452": {
+      "tag": "v0.4.10",
+      "published_at": "2025-07-31T18:48:25Z",
+      "prerelease": false
+    },
+    "242052939": {
+      "tag": "v0.5.1",
+      "published_at": "2025-08-23T19:57:46Z",
+      "prerelease": false
+    },
+    "246668593": {
+      "tag": "v0.5.2",
+      "published_at": "2025-09-12T03:50:52Z",
+      "prerelease": false
+    },
+    "252508203": {
+      "tag": "v0.5.3",
+      "published_at": "2025-10-06T18:45:52Z",
+      "prerelease": false
+    },
+    "257270704": {
+      "tag": "v0.5.4",
+      "published_at": "2025-10-26T02:37:45Z",
+      "prerelease": false
+    },
+    "260364390": {
+      "tag": "v0.5.5",
+      "published_at": "2025-11-06T17:54:32Z",
+      "prerelease": false
+    },
+    "262914529": {
+      "tag": "gateway-v0.1.6",
+      "published_at": "2025-11-17T10:44:25Z",
+      "prerelease": false
+    },
+    "262915955": {
+      "tag": "gateway-v0.1.7",
+      "published_at": "2025-11-17T10:51:42Z",
+      "prerelease": false
+    },
+    "262918010": {
+      "tag": "gateway-v0.1.8",
+      "published_at": "2025-11-17T10:57:08Z",
+      "prerelease": false
+    },
+    "262918417": {
+      "tag": "gateway-v0.1.9",
+      "published_at": "2025-11-17T10:58:59Z",
+      "prerelease": false
+    },
+    "262919395": {
+      "tag": "gateway-v0.2.0",
+      "published_at": "2025-11-17T11:03:01Z",
+      "prerelease": false
+    },
+    "262923304": {
+      "tag": "gateway-v0.2.1",
+      "published_at": "2025-11-17T11:13:12Z",
+      "prerelease": false
+    },
+    "262925676": {
+      "tag": "gateway-v0.2.2",
+      "published_at": "2025-11-17T11:19:03Z",
+      "prerelease": false
+    },
+    "262926851": {
+      "tag": "gateway-v0.2.3",
+      "published_at": "2025-11-17T11:23:30Z",
+      "prerelease": false
+    },
+    "266959466": {
+      "tag": "v0.5.6",
+      "published_at": "2025-12-03T05:11:51Z",
+      "prerelease": false
+    },
+    "268945084": {
+      "tag": "gateway-v0.2.4",
+      "published_at": "2025-12-10T01:09:08Z",
+      "prerelease": false
+    },
+    "272738441": {
+      "tag": "gateway-v0.3.0",
+      "published_at": "2025-12-24T22:00:56Z",
+      "prerelease": false
+    },
+    "273689822": {
+      "tag": "v0.5.7",
+      "published_at": "2026-01-01T10:01:57Z",
+      "prerelease": false
+    },
+    "275391648": {
+      "tag": "gateway-v0.3.1",
+      "published_at": "2026-01-09T06:18:26Z",
+      "prerelease": false
+    },
+    "279518266": {
+      "tag": "v0.5.8",
+      "published_at": "2026-01-23T22:09:28Z",
+      "prerelease": false
+    },
+    "289659801": {
+      "tag": "v0.5.9",
+      "published_at": "2026-02-24T01:14:21Z",
+      "prerelease": false
+    },
+    "302644363": {
+      "tag": "v0.5.10rc0",
+      "published_at": "2026-03-28T05:58:32Z",
+      "prerelease": true
+    },
+    "305529189": {
+      "tag": "v0.5.10",
+      "published_at": "2026-04-06T04:42:12Z",
+      "prerelease": false
+    },
+    "306874514": {
+      "tag": "v0.5.10.post1",
+      "published_at": "2026-04-09T03:21:07Z",
+      "prerelease": false
+    },
+    "318072853": {
+      "tag": "v0.5.11",
+      "published_at": "2026-05-05T21:28:56Z",
+      "prerelease": false
+    },
+    "323749381": {
+      "tag": "v0.5.12",
+      "published_at": "2026-05-16T18:23:23Z",
+      "prerelease": false
+    },
+    "329797332": {
+      "tag": "v0.5.12.post1",
+      "published_at": "2026-05-26T23:58:17Z",
+      "prerelease": false
+    },
+    "338854351": {
+      "tag": "v0.5.13",
+      "published_at": "2026-06-13T00:17:49Z",
+      "prerelease": false
+    },
+    "345561795": {
+      "tag": "v0.5.14",
+      "published_at": "2026-06-26T22:57:30Z",
+      "prerelease": false
+    },
+    "352365941": {
+      "tag": "v0.5.15",
+      "published_at": "2026-07-10T22:58:33Z",
+      "prerelease": false
+    },
+    "353664278": {
+      "tag": "v0.5.15.post1",
+      "published_at": "2026-07-14T08:43:33Z",
+      "prerelease": false
+    },
+    "359605821": {
+      "tag": "v0.5.16",
+      "published_at": "2026-07-25T00:13:18Z",
+      "prerelease": false
+    },
+    "367063443": {
+      "tag": "v0.5.17",
+      "published_at": "2026-08-08T00:19:16Z",
+      "prerelease": false
+    },
+    "374747333": {
+      "tag": "v0.5.18",
+      "published_at": "2026-08-22T00:09:15Z",
+      "prerelease": false
+    },
+    "383106626": {
+      "tag": "v0.5.19",
+      "published_at": "2026-09-05T02:27:42Z",
+      "prerelease": false
+    },
+    "391825082": {
+      "tag": "v0.5.20",
+      "published_at": "2026-09-18T22:41:33Z",
+      "prerelease": false
+    },
+    "401467591": {
+      "tag": "v0.5.21",
+      "published_at": "2026-10-02T01:09:04Z",
+      "prerelease": false
+    },
+    "416857951": {
+      "tag": "v0.5.22",
+      "published_at": "2026-10-19T02:55:19Z",
+      "prerelease": false
+    },
+    "432026534": {
+      "tag": "v0.5.23",
+      "published_at": "2026-11-02T22:14:10Z",
+      "prerelease": false
+    }
+  },
+  "assets": {},
+  "removed_assets": [],
+  "removed_releases": [],
+  "total": 0
+}

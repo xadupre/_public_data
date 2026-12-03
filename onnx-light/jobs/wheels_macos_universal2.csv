@@ -1,0 +1,205 @@
+job_id,run_id,workflow,job_name,status,conclusion,started_at,completed_at,duration_seconds,head_sha
+81779646428,27646766920,Build Release Wheels,"wheels (macos, universal2)",completed,success,2026-06-16T22:33:15Z,2026-06-16T23:33:05Z,3590,2bc268f257cac8a50a561ea274cb940d07f6f6da
+81606241185,27597352623,Build Release Wheels,"wheels (macos, universal2)",completed,success,2026-06-16T07:46:45Z,2026-06-16T08:37:03Z,3018,e918fb306b44e8c23473cc5041d85da93ec0874b
+81463483093,27551169788,Build Release Wheels,"wheels (macos, universal2)",completed,failure,2026-06-15T15:48:52Z,2026-06-15T15:50:02Z,70,d0e002e97d2bfce23867a950c6e6b810fd50fe66
+82187934888,27769758768,Build Release Wheels,"wheels (macos, universal2)",completed,success,2026-06-18T17:01:38Z,2026-06-18T18:00:30Z,3532,03913b2af10246385c2997cd52a6907057b708ee
+82740373564,27953560841,Build Release Wheels,"wheels (macos, universal2)",completed,success,2026-06-22T14:33:53Z,2026-06-22T15:38:43Z,3890,85cc2c3e6cc7dcf6e64f0991b649ff1418205385
+82716210831,27953489732,Build Release Wheels,"wheels (macos, universal2)",completed,cancelled,2026-06-22T12:44:42Z,2026-06-22T12:44:42Z,0,85cc2c3e6cc7dcf6e64f0991b649ff1418205385
+84069525295,28371847288,Weekly Wheel Build Check,"wheels (macos, universal2)",completed,success,2026-06-29T13:55:20Z,2026-06-29T14:57:39Z,3739,f149d2ad274e2b5e2dcd9c25903162906390a366
+85023463291,28663541132,Build Release Wheels,"wheels (macos, universal2)",completed,success,2026-07-03T14:46:17Z,2026-07-03T15:37:57Z,3100,0367ca5e96791d8d14bea6ed7875d78149e06e0a
+85025207785,28663541031,Weekly Wheel Build Check,"wheels (macos, universal2)",completed,success,2026-07-03T14:56:32Z,2026-07-03T15:49:59Z,3207,0367ca5e96791d8d14bea6ed7875d78149e06e0a
+85638345367,28866477962,Build Release Wheels,"wheels (macos, universal2)",completed,success,2026-07-07T14:04:54Z,2026-07-07T14:58:22Z,3208,ca217c61fcbb39ca55524c8b0bce5e57430fa23b
+85591771782,28853397862,Build Release Wheels,"wheels (macos, universal2)",completed,success,2026-07-07T10:16:21Z,2026-07-07T10:51:19Z,2098,ca217c61fcbb39ca55524c8b0bce5e57430fa23b
+85380027779,28790174583,Build Release Wheels,"wheels (macos, universal2)",completed,success,2026-07-06T13:12:56Z,2026-07-06T14:10:57Z,3481,dd82df2e7fb47949f30abbae94c715a73a1048e7
+85383638098,28789806514,Weekly Wheel Build Check,"wheels (macos, universal2)",completed,success,2026-07-06T13:29:19Z,2026-07-06T14:33:16Z,3837,51252e0a8adc39a348c8b56456416d4f15fcef82
+86815971549,29244297481,Weekly Wheel Build Check,"wheels (macos, universal2)",completed,success,2026-07-13T12:28:58Z,2026-07-13T13:10:46Z,2508,a2346b264ed30e41f966bcf69434b3787c3b184a
+87316667115,29398646197,Build Release Wheels,"wheels (macos, universal2)",completed,success,2026-07-15T09:26:57Z,2026-07-15T10:22:50Z,3353,6be0c1409882410cdee6bbf0ac01031cc07c7b2b
+88239599876,29701482765,Build Release Wheels,"wheels (macos, universal2)",completed,failure,2026-07-19T21:37:45Z,2026-07-19T21:38:49Z,64,3d30949c905b1db645b14a6d5b0280026a8260c4
+88334277940,29736071724,Weekly Wheel Build Check,"wheels (macos, universal2)",completed,skipped,2026-07-20T10:58:42Z,2026-07-20T10:58:42Z,0,f217444fce915b442483e66525c775dd2f0e84cd
+89062506645,29960328275,Build Release Wheels,"wheels (macos, universal2)",completed,skipped,2026-07-22T21:59:19Z,2026-07-22T21:59:18Z,-1,971e4a05ce3b1589784efcfb2a0bfa928429f97a
+90520830842,30435059846,Build Release Wheels,"wheels (macos, universal2)",completed,skipped,2026-07-29T08:19:57Z,2026-07-29T08:19:57Z,0,fa2fdf203e6e55541c9924ccf28a14e89e7c68a1
+89960946111,30261082036,Weekly Wheel Build Check,"wheels (macos, universal2)",completed,skipped,2026-07-27T11:13:18Z,2026-07-27T11:13:18Z,0,6087c23ceeb4108a2a97e5e294363dcd0fd0886c
+90961786987,30554798742,Build Release Wheels,"wheels (macos, universal2)",completed,success,2026-07-30T18:11:48Z,2026-07-30T19:48:42Z,5814,9e7e50ac4a1a088f9b4822d55f1afab1ac3d8db3
+90872551478,30528920183,Build Release Wheels,"wheels (macos, universal2)",completed,success,2026-07-30T12:35:11Z,2026-07-30T14:31:50Z,6999,2e9c897755646f561e5d6d1c10483fb4ceb9995b
+92261558662,30980376730,Build Release Wheels,"wheels (macos, universal2)",completed,success,2026-08-05T09:15:11Z,2026-08-05T10:49:07Z,5636,0c6e4a7ff438b550c9161049cc155dfb3edaf9c3
+91844044170,30852012850,Build Release Wheels,"wheels (macos, universal2)",completed,success,2026-08-03T23:12:03Z,2026-08-04T00:55:48Z,6225,4c33ed2c376203153881d9fbafc5ee7721702c26
+91715348656,30808787896,Weekly Wheel Build Check,"wheels (macos, universal2)",completed,success,2026-08-03T14:22:49Z,2026-08-03T16:23:37Z,7248,7447d99dc1e3100a43d1b0c10b64199b078b305e
+93129454117,31260465048,Build Release Wheels,"wheels (macos, universal2)",completed,success,2026-08-08T16:54:56Z,2026-08-08T18:24:11Z,5355,29bc132728c0c0451eacb14c5edb225401c85433
+92925908585,31180894460,Build Release Wheels,"wheels (macos, universal2)",completed,success,2026-08-07T16:13:19Z,2026-08-07T18:06:06Z,6767,320e88b43778ee87fbecc091e65cfa5475b22d90
+92843911281,31158602366,Build Release Wheels,"wheels (macos, universal2)",completed,success,2026-08-07T10:46:51Z,2026-08-07T12:22:35Z,5744,bf6c50625f2d4699cd4a5441329ab624b4b35dee
+93500901174,31389835201,Build Release Wheels,"wheels (macos, universal2)",completed,success,2026-08-10T15:15:14Z,2026-08-10T17:30:48Z,8134,f0f3f964f3a302058f0c3f10e41001f734e120ad
+93451160045,31373390140,Weekly Wheel Build Check,"wheels (macos, universal2)",completed,success,2026-08-10T12:19:48Z,2026-08-10T14:15:25Z,6937,22bdd5752c807eb766f314ca59d522e1f444f02f
+95334975672,32011013863,Weekly Wheel Build Check,"wheels (macos, universal2)",completed,skipped,2026-08-17T08:53:44Z,2026-08-17T08:53:44Z,0,2d00e853825952e152d298ac04a6fb0c948ab356
+95688180564,32112012405,Build Release Wheels,"wheels (macos, universal2)",completed,success,2026-08-18T11:03:09Z,2026-08-18T12:45:06Z,6117,0f9ad1335d2e04e6552efbedac80295f3bf3f307
+95461672117,32052704775,Build Release Wheels,"wheels (macos, universal2)",completed,skipped,2026-08-17T18:22:18Z,2026-08-17T18:22:18Z,0,e2747fedc73398c6bd4cf910361060929aeb6613
+95829105183,32156607875,Build Release Wheels,"wheels (macos, universal2)",completed,success,2026-08-18T18:50:24Z,2026-08-18T20:55:34Z,7510,375632eef808d63ec39b0a0ef7a0aa82a81db88c
+96367829284,32342713492,Build Release Wheels,"wheels (macos, universal2)",completed,skipped,2026-08-20T08:44:29Z,2026-08-20T08:44:29Z,0,83e5797d16a9f1bc76bca8bbb9e61356b63883de
+97392713126,32707372433,Weekly Wheel Build Check,"wheels (macos, universal2)",completed,skipped,2026-08-24T09:59:52Z,2026-08-24T09:59:51Z,-1,5d81e80b52f0caa82ad14301239316fc257c80d6
+99310420171,33327857323,Build Release Wheels,"wheels (macos, universal2)",completed,skipped,2026-08-30T19:37:22Z,2026-08-30T19:37:22Z,0,9257c634480dc444b5288f6df25a5e44cf0bf714
+102764910200,34408035682,Weekly Wheel Build Check,"wheels (macos, universal2)",completed,success,2026-09-10T06:13:17Z,2026-09-10T07:51:13Z,5876,d7a34bc18d5c478ed1eb7988c3b212118975a1e7
+102487067311,34351581520,Build Release Wheels,"wheels (macos, universal2)",completed,success,2026-09-09T13:34:04Z,2026-09-09T15:00:26Z,5182,c22237319bffa22069cc0ac9dbfb17bd6ef7217c
+102460209243,34344180088,Weekly Wheel Build Check,"wheels (macos, universal2)",completed,success,2026-09-09T12:14:31Z,2026-09-09T13:46:21Z,5510,d81a76942172efa1191ae807e4a3fb9bd52baad2
+102430169079,34334867232,Weekly Wheel Build Check,"wheels (macos, universal2)",completed,cancelled,2026-09-09T10:30:42Z,2026-09-09T11:11:15Z,2433,0a488d47fcf9ac761e366cb6ca3e7c3e1893b05d
+102401909044,34326157524,Weekly Wheel Build Check,"wheels (macos, universal2)",completed,cancelled,2026-09-09T08:55:46Z,2026-09-09T09:28:37Z,1971,ddb2043f3cdb750e4f0be34ef3f3321256d8a0b5
+102383857579,34325588725,Weekly Wheel Build Check,"wheels (macos, universal2)",completed,cancelled,2026-09-09T07:53:33Z,2026-09-09T07:53:32Z,-1,32bb884732e8db1c07f596b5dddf6b88146b3ae6
+102263365171,34282632205,Weekly Wheel Build Check,"wheels (macos, universal2)",completed,success,2026-09-08T22:34:02Z,2026-09-08T23:34:06Z,3604,4cc60d0e360a52c8d22bf255684d56e1e010c329
+102251178794,34279324100,Weekly Wheel Build Check,"wheels (macos, universal2)",completed,cancelled,2026-09-08T21:50:14Z,2026-09-08T21:50:14Z,0,27d70e208c77438923c1a6c4ae8ab6bbabc569ed
+102225225645,34270411164,Weekly Wheel Build Check,"wheels (macos, universal2)",completed,cancelled,2026-09-08T20:27:02Z,2026-09-08T21:13:24Z,2782,6b373cfef6052406ada9397b42c0e6ad2d50b283
+102210606750,34267664111,Weekly Wheel Build Check,"wheels (macos, universal2)",completed,cancelled,2026-09-08T19:42:15Z,2026-09-08T19:42:15Z,0,89d7868e31bd8d7aba9aafb25c1f49c0513c55c3
+102120081224,34237108435,Weekly Wheel Build Check,"wheels (macos, universal2)",completed,success,2026-09-08T15:16:40Z,2026-09-08T16:39:01Z,4941,33eca2498c73d37099e374141eed0001b9146866
+102087513829,34227571747,Weekly Wheel Build Check,"wheels (macos, universal2)",completed,cancelled,2026-09-08T13:47:48Z,2026-09-08T14:18:11Z,1823,63885b388553e8230a3a9789298c77fc09f00c90
+102084662854,34227452910,Build Release Wheels,"wheels (macos, universal2)",completed,success,2026-09-08T13:39:47Z,2026-09-08T15:11:50Z,5523,33a2a351a0996bc5afd03732afc2134a7c970a82
+101785458180,34129691367,Weekly Wheel Build Check,"wheels (macos, universal2)",completed,success,2026-09-07T14:55:00Z,2026-09-07T16:18:31Z,5011,3d9a7e333d0b05adb65e085c1b6a489d0ab98aae
+100689782480,33762016540,Weekly Wheel Build Check,"wheels (macos, universal2)",completed,success,2026-09-03T14:35:23Z,2026-09-03T16:08:45Z,5602,2d3d6cdf6b522a0e68e71548b5382b5313b5a271
+100688826908,33761757626,Build Release Wheels,"wheels (macos, universal2)",completed,success,2026-09-03T14:32:32Z,2026-09-03T15:50:23Z,4671,3d80b19d2f04efb17b18b79c6688e0611d799dc7
+100212598253,33615197177,Weekly Wheel Build Check,"wheels (macos, universal2)",completed,success,2026-09-02T10:25:21Z,2026-09-02T11:42:37Z,4636,e3d2514c68638e321f4a87730cd630a808a8dc9e
+100191573903,33607440991,Weekly Wheel Build Check,"wheels (macos, universal2)",completed,failure,2026-09-02T09:12:23Z,2026-09-02T09:35:02Z,1359,4da3866f93d8077bd96818a8358764ca9831a6a0
+100159456324,33598092435,Weekly Wheel Build Check,"wheels (macos, universal2)",completed,failure,2026-09-02T07:15:29Z,2026-09-02T07:18:23Z,174,3b95ae77753af249dbbd4d0abe3c46ee9dbbd916
+100145643912,33597870965,Weekly Wheel Build Check,"wheels (macos, universal2)",completed,cancelled,2026-09-02T06:16:18Z,2026-09-02T06:16:17Z,-1,6908d777e5ec87e149116214e7f662582b392ab1
+100073196305,33541469196,Build Release Wheels,"wheels (macos, universal2)",completed,skipped,2026-09-02T00:04:34Z,2026-09-02T00:04:34Z,0,2689be3fb74b5b1cbb029f598c01220234ede2c1
+99654851011,33410089377,Weekly Wheel Build Check,"wheels (macos, universal2)",completed,skipped,2026-08-31T21:43:57Z,2026-08-31T21:43:57Z,0,cf862efb6c619657c6f4f9a101824b04db0e0493
+99643084260,33406088393,Build Release Wheels,"wheels (macos, universal2)",completed,skipped,2026-08-31T21:02:22Z,2026-08-31T21:02:22Z,0,cf862efb6c619657c6f4f9a101824b04db0e0493
+106253749690,35527646938,Weekly Wheel Build Check,"wheels (macos, universal2)",completed,success,2026-09-21T07:48:18Z,2026-09-21T09:23:27Z,5709,f2586d52e218f0f0de4b0c5e87dcdeeb59eddf46
+106114568331,35520507032,Weekly Wheel Build Check,"wheels (macos, universal2)",completed,success,2026-09-20T17:03:34Z,2026-09-20T18:06:26Z,3772,62ebbd89545c8a75fdc52a273a53b4fbd3368bdf
+106105183842,35468379293,Weekly Wheel Build Check,"wheels (macos, universal2)",completed,cancelled,2026-09-20T15:55:35Z,2026-09-20T15:55:35Z,0,c96c6969112157f172e5be2569931d97fd12d8e8
+105971659694,35467934657,Weekly Wheel Build Check,"wheels (macos, universal2)",completed,success,2026-09-19T21:37:01Z,2026-09-19T22:42:28Z,3927,c53caa90a85e61a67cb9d94fe43b01d1c06ae86b
+104937376994,35125499708,Weekly Wheel Build Check,"wheels (macos, universal2)",completed,success,2026-09-16T19:07:56Z,2026-09-16T20:22:48Z,4492,15ff0529f172920410c1c7645f7fdecafed31f36
+104908103074,35123337750,Build Release Wheels,"wheels (macos, universal2)",completed,success,2026-09-16T17:43:24Z,2026-09-16T19:14:15Z,5451,e03a1ba561451cf991788368397011d35010aa7a
+104034706569,34856794298,Weekly Wheel Build Check,"wheels (macos, universal2)",completed,success,2026-09-14T15:20:47Z,2026-09-14T16:43:30Z,4963,bc160c44976e5c30817aaea828af0a2cc13aba7c
+107208561923,35861672362,Weekly Wheel Build Check,"wheels (macos, universal2)",completed,success,2026-09-23T13:44:55Z,2026-09-23T15:33:41Z,6526,b561219d30c68bccad8b5835b3811a5757ec4b94
+107183396809,35858954185,Weekly Wheel Build Check,"wheels (macos, universal2)",completed,cancelled,2026-09-23T12:38:25Z,2026-09-23T12:38:25Z,0,a68088de7487513fe31b75a2f842c5f8c0baef05
+107174624003,35855825832,Weekly Wheel Build Check,"wheels (macos, universal2)",completed,cancelled,2026-09-23T12:13:02Z,2026-09-23T12:13:01Z,-1,c22dac83e5d44da8185caf5f6130d40d730daf2c
+107164077272,35852975714,Weekly Wheel Build Check,"wheels (macos, universal2)",completed,cancelled,2026-09-23T11:40:09Z,2026-09-23T11:40:09Z,0,8c6d14be16b83023117d9949ca8a805099de0758
+107152012335,35845553186,Weekly Wheel Build Check,"wheels (macos, universal2)",completed,cancelled,2026-09-23T11:01:33Z,2026-09-23T11:10:40Z,547,9376704b32d42a240be15818af8e9ae0ed43a0ad
+107130883823,35844571973,Weekly Wheel Build Check,"wheels (macos, universal2)",completed,cancelled,2026-09-23T09:53:41Z,2026-09-23T09:53:41Z,0,7b718845a63b60b4ff5d4661a36e7e1336ea80b0
+107127980876,35842470521,Weekly Wheel Build Check,"wheels (macos, universal2)",completed,cancelled,2026-09-23T09:44:34Z,2026-09-23T09:44:34Z,0,ac57bfa240ea2467118e2e0515a4e8b1f4137866
+106856454794,35754634255,Weekly Wheel Build Check,"wheels (macos, universal2)",completed,success,2026-09-22T17:23:13Z,2026-09-22T18:52:05Z,5332,4cdc20b69228341a462d80ecfcb0e6eb2b41b56e
+106835771785,35746621656,Weekly Wheel Build Check,"wheels (macos, universal2)",completed,cancelled,2026-09-22T16:27:27Z,2026-09-22T16:31:31Z,244,5acef20064cf2f34dca4a260b80ab3ba8b7bd6f5
+106809682769,35739076347,Weekly Wheel Build Check,"wheels (macos, universal2)",completed,cancelled,2026-09-22T15:20:13Z,2026-09-22T15:21:48Z,95,1736aae032fbbdf91056c671a5b1017cdac3de42
+106404595981,35614180447,Weekly Wheel Build Check,"wheels (macos, universal2)",completed,success,2026-09-21T15:47:08Z,2026-09-21T17:12:52Z,5144,7983a52c5da23d57dcf4ceb55d86f84c8aa092f2
+109828224583,36643616191,Weekly Wheel Build Check,"wheels (macos, universal2)",completed,success,2026-09-30T09:37:48Z,2026-09-30T11:20:18Z,6150,16816bcb617657fd0a7ec1509d402aa87126759b
+109676359256,36642536439,Build Release Wheels,"wheels (macos, universal2)",completed,success,2026-09-30T00:02:45Z,2026-09-30T01:36:11Z,5606,72c65c505fcd6f08c84a1b8a05295733bb0bec9b
+109482497380,36581714893,Weekly Wheel Build Check,"wheels (macos, universal2)",completed,success,2026-09-29T15:29:58Z,2026-09-29T16:08:39Z,2321,d7abc575d5ce8faeb141bd4689869c6a50f5513b
+109451457253,36579341570,Weekly Wheel Build Check,"wheels (macos, universal2)",completed,cancelled,2026-09-29T14:19:06Z,2026-09-29T14:19:05Z,-1,fc187ad20508ac6b6398837513cc402d119ec8f6
+109443443901,36578259844,Weekly Wheel Build Check,"wheels (macos, universal2)",completed,cancelled,2026-09-29T14:01:02Z,2026-09-29T14:01:01Z,-1,503d1ddd60b1b2d2dd45177a4aa6022f3366d446
+109440009237,36577168918,Weekly Wheel Build Check,"wheels (macos, universal2)",completed,cancelled,2026-09-29T13:53:10Z,2026-09-29T13:53:10Z,0,b68dd16e9d918ed941c1fc958367b0fe2a274e64
+109436057966,36572630151,Weekly Wheel Build Check,"wheels (macos, universal2)",completed,cancelled,2026-09-29T13:44:04Z,2026-09-29T13:44:04Z,0,6cea089027fe07b50f1bf4f2abe74d778680bbc9
+109420285481,36568812939,Weekly Wheel Build Check,"wheels (macos, universal2)",completed,cancelled,2026-09-29T13:06:10Z,2026-09-29T13:06:10Z,0,8d903679ee6830341eeed7d54c240c87f511a340
+109407533872,36568517993,Weekly Wheel Build Check,"wheels (macos, universal2)",completed,cancelled,2026-09-29T12:33:15Z,2026-09-29T12:33:14Z,-1,aee9b8fc427e12ea08eba0c771350b6483abcf34
+109406944164,36564442234,Weekly Wheel Build Check,"wheels (macos, universal2)",completed,cancelled,2026-09-29T12:31:40Z,2026-09-29T12:31:39Z,-1,6bd4a972dd0c3d3c906dfddb037c73fe208faaf8
+109368800192,36543352203,Weekly Wheel Build Check,"wheels (macos, universal2)",completed,success,2026-09-29T10:41:33Z,2026-09-29T11:19:28Z,2275,94b60009cfab9e7adf7cdfb8fb607adbcd895883
+109342920749,36540142977,Weekly Wheel Build Check,"wheels (macos, universal2)",completed,cancelled,2026-09-29T09:26:45Z,2026-09-29T09:38:19Z,694,8d9ea871a6c6a0e4b904efa846a4904467cac0dc
+109044254109,36450223582,Weekly Wheel Build Check,"wheels (macos, universal2)",completed,success,2026-09-28T17:13:10Z,2026-09-28T18:47:52Z,5682,ab847df04839868f0a9ac3b0c52de7b8d8b1a864
+114772675613,38232308930,Weekly Wheel Build Check,"wheels (macos, universal2)",completed,cancelled,2026-10-12T10:40:37Z,2026-10-12T12:06:06Z,5129,961777e06cc040b4f438d3ba5945dc02652cda76
+113748154916,37903558993,Weekly Wheel Build Check,"wheels (macos, universal2)",completed,success,2026-10-09T09:02:21Z,2026-10-09T10:49:20Z,6419,f6d84486629d6ea529cec334f4f22e6e2dbf4bb1
+112554906141,37540115714,Weekly Wheel Build Check,"wheels (macos, universal2)",completed,success,2026-10-06T23:39:39Z,2026-10-07T01:03:37Z,5038,174aa932b73db2e1444397e2e4af2bfad3ba987c
+111894032087,37342617049,Weekly Wheel Build Check,"wheels (macos, universal2)",completed,success,2026-10-05T17:29:21Z,2026-10-05T19:20:17Z,6656,1692d4b26130224aea0ca0ce67837e5a8296efa8
+118001508303,39233571731,Weekly Wheel Build Check,"wheels (macos, universal2)",completed,cancelled,2026-10-19T10:05:28Z,2026-10-19T10:05:27Z,-1,1c3c807c305e156bdb38be71acdd45c3c90ff309
+117997243975,39231855749,Weekly Wheel Build Check,"wheels (macos, universal2)",completed,cancelled,2026-10-19T09:54:56Z,2026-10-19T09:54:56Z,0,dc2d99d586b7a0c8088d181dafa5b61bfbf513c9
+117992016475,39231430010,Weekly Wheel Build Check,"wheels (macos, universal2)",completed,cancelled,2026-10-19T09:42:04Z,2026-10-19T09:42:04Z,0,fbbfd56f2e23ef5a6b5615373ec1197d46632dba
+117990342454,39230665208,Weekly Wheel Build Check,"wheels (macos, universal2)",completed,cancelled,2026-10-19T09:37:57Z,2026-10-19T09:37:57Z,0,50a711afa903a24b489b0aaf0520fb42d7ac4dad
+117987666769,39228313982,Weekly Wheel Build Check,"wheels (macos, universal2)",completed,cancelled,2026-10-19T09:31:23Z,2026-10-19T09:31:22Z,-1,046ef3c62f5415291ddac89147022d72a4d02716
+117815283293,39168776444,Weekly Wheel Build Check,"wheels (macos, universal2)",completed,success,2026-10-18T23:03:03Z,2026-10-18T23:41:22Z,2299,29c30babc93c6e84ec03253497070a378f2ae5e6
+117808327946,39168542103,Build Release Wheels,"wheels (macos, universal2)",completed,success,2026-10-18T22:30:22Z,2026-10-19T00:01:54Z,5492,d545a1960b61276579c20706b21463cb4a473c65
+117730118579,39138677526,Weekly Wheel Build Check,"wheels (macos, universal2)",completed,success,2026-10-18T16:40:50Z,2026-10-18T18:22:07Z,6077,657e2d3a2bf9cbc56b0ef6d40f92ebd0442e40e0
+117675055965,39122486271,Build Release Wheels,"wheels (macos, universal2)",completed,success,2026-10-18T12:27:07Z,2026-10-18T13:56:31Z,5364,b433fe234d23349943ac00dbf29c2134a2a83a05
+117653397725,39116687150,Weekly Wheel Build Check,"wheels (macos, universal2)",completed,success,2026-10-18T10:37:20Z,2026-10-18T12:07:37Z,5417,5f0509caf8982771fcac3e33490b430c362f4fe3
+117643847543,39114349787,Weekly Wheel Build Check,"wheels (macos, universal2)",completed,cancelled,2026-10-18T09:47:10Z,2026-10-18T09:47:09Z,-1,72b8c280b3d5ce8ddf8a86b65ec640c5d07598f6
+117637544042,39113004353,Weekly Wheel Build Check,"wheels (macos, universal2)",completed,cancelled,2026-10-18T09:14:24Z,2026-10-18T09:14:24Z,0,a1ced30cc3a4060a6685dab359c8afe3349c1d2c
+117632964523,39111766553,Weekly Wheel Build Check,"wheels (macos, universal2)",completed,cancelled,2026-10-18T08:50:49Z,2026-10-18T08:50:48Z,-1,671a2e4cba0f90d3c6982ee9a8ed21e2c5ff9722
+117631689008,39108451925,Weekly Wheel Build Check,"wheels (macos, universal2)",completed,cancelled,2026-10-18T08:44:14Z,2026-10-18T08:44:13Z,-1,b49ee834a3af0126cdc2ea41a018520e2839513a
+117479192363,39056036102,Weekly Wheel Build Check,"wheels (macos, universal2)",completed,success,2026-10-17T19:08:29Z,2026-10-17T20:44:40Z,5771,5e1659164d961d6011e97cd78c87d670bf50a810
+116896373008,38872359170,Weekly Wheel Build Check,"wheels (macos, universal2)",completed,success,2026-10-16T09:15:32Z,2026-10-16T10:59:23Z,6231,e167658a01923632b4b3894fc16ff56b986c0ed2
+116868464287,38816661936,Weekly Wheel Build Check,"wheels (macos, universal2)",completed,success,2026-10-16T07:43:42Z,2026-10-16T09:38:57Z,6915,6737724a05ad32b40dc0b3ab392496be87826d71
+116719566838,38816042106,Build Release Wheels,"wheels (macos, universal2)",completed,success,2026-10-15T23:08:14Z,2026-10-16T00:33:26Z,5112,67d07cdd9740352fefc006e9384fb6db2138853b
+115819018003,38541998511,Weekly Wheel Build Check,"wheels (macos, universal2)",completed,success,2026-10-14T11:05:50Z,2026-10-14T12:56:19Z,6629,40ad4d06420d1f0e1f664a7ee1df1c1981c69ed6
+115807346689,38541669468,Build Release Wheels,"wheels (macos, universal2)",completed,success,2026-10-14T10:35:18Z,2026-10-14T11:15:11Z,2393,d8611ba7967121c0bceca859fd33a93f73ed0b03
+114943682963,38282690307,Weekly Wheel Build Check,"wheels (macos, universal2)",completed,success,2026-10-12T18:08:00Z,2026-10-12T19:51:20Z,6200,6fa9b77e82743c074b1a5ff51f5e3940bc5e9782
+114857344910,38253876960,Weekly Wheel Build Check,"wheels (macos, universal2)",completed,success,2026-10-12T14:25:35Z,2026-10-12T16:05:58Z,6023,d469aa4e54285435bd8a5fbca2300009f92cef30
+120855643777,40084955974,Weekly Wheel Build Check,"wheels (macos, universal2)",completed,success,2026-10-24T11:11:52Z,2026-10-24T12:40:26Z,5314,3ffa4c4fae2f7cfe1c93f40a69022ee19154449c
+120845887173,40084936585,Weekly Wheel Build Check,"wheels (macos, universal2)",completed,cancelled,2026-10-24T10:12:01Z,2026-10-24T10:12:00Z,-1,10e610e6592689c560521255c760a72bfdc7817c
+120856180814,40083282371,Weekly Wheel Build Check,"wheels (macos, universal2)",completed,success,2026-10-24T11:05:50Z,2026-10-24T12:17:04Z,4274,30592c536f8af7466c84b214ba507fcb0aa11008
+120845879842,40082400356,Weekly Wheel Build Check,"wheels (macos, universal2)",completed,cancelled,2026-10-24T10:11:59Z,2026-10-24T10:11:58Z,-1,0fcc63a2766deff4930b35b8b4fcb22264028d28
+120838539797,40076727821,Weekly Wheel Build Check,"wheels (macos, universal2)",completed,cancelled,2026-10-24T09:33:29Z,2026-10-24T09:33:29Z,0,b5785562176622462a55856ef238315f6df90263
+120836893574,40076545145,Weekly Wheel Build Check,"wheels (macos, universal2)",completed,cancelled,2026-10-24T09:36:13Z,2026-10-24T09:47:46Z,693,61027bd5979c0e4e1387319554e7a2a49a0180de
+120717967042,40035692567,Weekly Wheel Build Check,"wheels (macos, universal2)",completed,success,2026-10-24T00:17:19Z,2026-10-24T01:32:06Z,4487,ed3fa3f37334be46fc872fcadaeb813ce5cbde52
+120690641814,40026295395,Weekly Wheel Build Check,"wheels (macos, universal2)",completed,cancelled,2026-10-23T22:34:55Z,2026-10-23T22:45:57Z,662,2d1423b44644fe8ce19b047c8f254ed5b41b1aee
+120568341923,39986757065,Weekly Wheel Build Check,"wheels (macos, universal2)",completed,success,2026-10-23T17:51:48Z,2026-10-23T19:31:45Z,5997,c015b9d17944ac60b00e2a42b1e89b115da99d0f
+120529398285,39981318715,Weekly Wheel Build Check,"wheels (macos, universal2)",completed,cancelled,2026-10-23T16:29:32Z,2026-10-23T16:29:31Z,-1,fe6242e84c04c4d1ecb12639ea4c9d5eea6075e8
+120509489716,39971767219,Weekly Wheel Build Check,"wheels (macos, universal2)",completed,cancelled,2026-10-23T15:48:35Z,2026-10-23T15:48:35Z,0,cb3bc039ced56d26dcd888fa6539acd7b31c1d8d
+120476272309,39963883693,Weekly Wheel Build Check,"wheels (macos, universal2)",completed,cancelled,2026-10-23T14:41:53Z,2026-10-23T14:41:53Z,0,94a93f584dffa5fafb9c16ad1a24d19080bf2a28
+120446104047,39951044479,Weekly Wheel Build Check,"wheels (macos, universal2)",completed,cancelled,2026-10-23T13:41:25Z,2026-10-23T13:46:43Z,318,4f7a52180f833ea7b50eb22d46d90b7135c74914
+120405849017,39945468215,Weekly Wheel Build Check,"wheels (macos, universal2)",completed,cancelled,2026-10-23T12:09:28Z,2026-10-23T12:09:28Z,0,a8c06af059f306fd1a79354d9f71f4bb9fc50c2a
+120387457861,39939152427,Weekly Wheel Build Check,"wheels (macos, universal2)",completed,cancelled,2026-10-23T11:22:32Z,2026-10-23T11:22:32Z,0,8626a4f447840366a8598fda3d6a7dc0c75626ce
+120366364762,39930581235,Weekly Wheel Build Check,"wheels (macos, universal2)",completed,cancelled,2026-10-23T10:27:42Z,2026-10-23T10:27:41Z,-1,53d940e49c2c72f626e4f720c0fb31dfafe3bb53
+120348331377,39923658449,Weekly Wheel Build Check,"wheels (macos, universal2)",completed,success,2026-10-23T09:56:36Z,2026-10-23T11:29:25Z,5569,e0b0bc0969364b2f812bc0bc9352af2efd99bc69
+120156352673,39866872903,Weekly Wheel Build Check,"wheels (macos, universal2)",completed,success,2026-10-22T23:52:47Z,2026-10-23T01:10:58Z,4691,82421db2fb3bf7f1dc5cdaa7b4eb13b8ab18c5fc
+120147922840,39863786884,Weekly Wheel Build Check,"wheels (macos, universal2)",completed,success,2026-10-22T23:42:19Z,2026-10-23T01:04:48Z,4949,2e5bba16bfda302b60604a34264bf7005bd05101
+120122928088,39854913897,Weekly Wheel Build Check,"wheels (macos, universal2)",completed,cancelled,2026-10-22T22:27:40Z,2026-10-22T22:45:31Z,1071,9b32a8b6731646ae254cf52801153ef2d3a60b7f
+120106544663,39851234588,Weekly Wheel Build Check,"wheels (macos, universal2)",completed,success,2026-10-22T21:54:19Z,2026-10-22T23:22:07Z,5268,98d9b32002b4094134afdb65b68fa2a0bf071c2b
+120079723711,39850092962,Weekly Wheel Build Check,"wheels (macos, universal2)",completed,cancelled,2026-10-22T20:47:06Z,2026-10-22T20:47:06Z,0,3ba6d09e318285e3eda6f8bdce8dc2aeb6997cfb
+120097182122,39849372794,Build Release Wheels,"wheels (macos, universal2)",completed,success,2026-10-22T21:27:29Z,2026-10-22T22:39:43Z,4334,6400f0f812b13bc32469e405bd2f762ba3cba7f0
+118639046124,39420353927,Weekly Wheel Build Check,"wheels (macos, universal2)",completed,success,2026-10-20T12:59:32Z,2026-10-20T14:28:13Z,5321,b5e2da1cf6266d18da7c7f92a686daf4160e5f1f
+118619500031,39416679760,Weekly Wheel Build Check,"wheels (macos, universal2)",completed,cancelled,2026-10-20T12:11:19Z,2026-10-20T12:11:19Z,0,6338ec11df07c6068852895aacafb0fec2bc8615
+118595354271,39406748209,Weekly Wheel Build Check,"wheels (macos, universal2)",completed,cancelled,2026-10-20T11:10:34Z,2026-10-20T11:42:11Z,1897,20f44986d934be6ed900744afcab0169a2d67e90
+118574746832,39402977653,Weekly Wheel Build Check,"wheels (macos, universal2)",completed,cancelled,2026-10-20T10:17:11Z,2026-10-20T10:17:10Z,-1,a1a4f646907edea5f75d0874cd8d1504601cb190
+118562260657,39400169716,Weekly Wheel Build Check,"wheels (macos, universal2)",completed,cancelled,2026-10-20T09:45:53Z,2026-10-20T09:45:53Z,0,8ac8a050d38e4ad5e3ea29e5d309a76e3401fc8c
+118552754518,39397117807,Weekly Wheel Build Check,"wheels (macos, universal2)",completed,cancelled,2026-10-20T09:22:38Z,2026-10-20T09:22:38Z,0,be31731639b8fd3ad862ff13ec355e91774cd7df
+118542579486,39392339186,Weekly Wheel Build Check,"wheels (macos, universal2)",completed,cancelled,2026-10-20T08:57:26Z,2026-10-20T08:57:26Z,0,e4495b2cb2b46bb4c4239d037ced1aff47d4a7bb
+118541114219,39391639289,Weekly Wheel Build Check,"wheels (macos, universal2)",completed,success,2026-10-20T08:54:26Z,2026-10-20T10:30:56Z,5790,012f2e24b16217c45ad832127009b485c80ddc52
+118340214502,39327684561,Weekly Wheel Build Check,"wheels (macos, universal2)",completed,success,2026-10-19T22:23:58Z,2026-10-19T23:52:29Z,5311,c3a0c0ad62a1978ca4aa11889883ed5753daf6b4
+118305050499,39314356918,Weekly Wheel Build Check,"wheels (macos, universal2)",completed,success,2026-10-19T21:20:50Z,2026-10-19T22:59:24Z,5914,76b129a69e3a3afb74656db74deefb51a6052638
+118228450069,39291799554,Weekly Wheel Build Check,"wheels (macos, universal2)",completed,success,2026-10-19T18:21:09Z,2026-10-19T19:32:37Z,4288,dd3039acaabd4edebabeee5acf4bd061254fb7a1
+118179272710,39278500802,Weekly Wheel Build Check,"wheels (macos, universal2)",completed,success,2026-10-19T16:42:16Z,2026-10-19T18:15:21Z,5585,88bae3ac487733e8f7d1b47124e7ead28a094a33
+118166298252,39275595442,Weekly Wheel Build Check,"wheels (macos, universal2)",completed,cancelled,2026-10-19T16:18:44Z,2026-10-19T16:00:31Z,-1093,ed912ad5ccfc2492651fcc300392106d29b19f5a
+118160779246,39271808477,Weekly Wheel Build Check,"wheels (macos, universal2)",completed,cancelled,2026-10-19T16:07:02Z,2026-10-19T15:42:28Z,-1474,1b2f44b77fdd2f680b3bc55a2e6f5116ae7fda66
+118076379347,39250746549,Weekly Wheel Build Check,"wheels (macos, universal2)",completed,success,2026-10-19T13:08:23Z,2026-10-19T14:47:26Z,5943,c3d494d8ba7182f81fa24163a1a5e5974cc5f3ec
+118040176476,39240053668,Weekly Wheel Build Check,"wheels (macos, universal2)",completed,success,2026-10-19T11:48:40Z,2026-10-19T13:02:38Z,4438,99448e2c613b6704e6e13c0faaf2536eecf4ad90
+118018584012,39236520148,Weekly Wheel Build Check,"wheels (macos, universal2)",completed,cancelled,2026-10-19T10:48:40Z,2026-10-19T10:48:40Z,0,4e201ad1eee0d2c3dbc32b4394429fe083b6364c
+125209903064,41423289728,Weekly Wheel Build Check,"wheels (macos, universal2)",completed,cancelled,2026-11-02T09:59:52Z,2026-11-02T09:59:52Z,0,55eb59eee848231b7db5622315449b06328f1452
+125228199406,41366380843,Weekly Wheel Build Check,"wheels (macos, universal2)",completed,success,2026-11-02T10:40:38Z,2026-11-02T11:17:49Z,2231,cd9e27b10e5287ebb19ac26724059477861079c0
+125045753634,41366191151,Build Release Wheels,"wheels (macos, universal2)",completed,skipped,2026-11-02T01:26:29Z,2026-11-02T01:26:29Z,0,72e3b066fd84e591bdffc322b5271d8444c7d8e3
+124034318468,41029425897,Weekly Wheel Build Check,"wheels (macos, universal2)",completed,success,2026-10-30T11:23:14Z,2026-10-30T12:01:10Z,2276,ac565b95ca47448de29c2f8fdbfcc096134f39c4
+124003041724,41029115672,Build Release Wheels,"wheels (macos, universal2)",completed,success,2026-10-30T10:04:24Z,2026-10-30T11:37:48Z,5604,eb701e2f2715b4f6378252e6caeb24455ecb9620
+124000229038,41025104831,Weekly Wheel Build Check,"wheels (macos, universal2)",completed,success,2026-10-30T09:56:06Z,2026-10-30T11:32:36Z,5790,82e5fa15ca9f2b2e9fbb224ee25cebaf458a267c
+123490120519,40862245522,Weekly Wheel Build Check,"wheels (macos, universal2)",completed,success,2026-10-29T14:00:09Z,2026-10-29T15:35:10Z,5701,56ad232415aa17d7a3a73bfc15548ee188d7501a
+123455707095,40861496692,Build Release Wheels,"wheels (macos, universal2)",completed,success,2026-10-29T12:49:16Z,2026-10-29T13:26:28Z,2232,4a0c013fe9f51e5ceb7b28170c616dbc531f611d
+122997042641,40723196762,Weekly Wheel Build Check,"wheels (macos, universal2)",completed,success,2026-10-28T17:51:05Z,2026-10-28T19:31:57Z,6052,178795126d653c282e4207a8daed2ebf8af4597c
+122953384840,40715661359,Weekly Wheel Build Check,"wheels (macos, universal2)",completed,cancelled,2026-10-28T16:33:38Z,2026-10-28T16:33:38Z,0,0389aefb5a275ae3687944c76cbffc80262286f3
+122924891347,40712276155,Weekly Wheel Build Check,"wheels (macos, universal2)",completed,cancelled,2026-10-28T15:45:14Z,2026-10-28T15:45:14Z,0,0158221915a34ef70bac4088485aeed760bbe9fe
+122904128670,40706498680,Weekly Wheel Build Check,"wheels (macos, universal2)",completed,cancelled,2026-10-28T15:10:49Z,2026-10-28T15:10:48Z,-1,435b3b01a1fae4de41dc462fb016e34fcc87cf8b
+122772769767,40668417519,Weekly Wheel Build Check,"wheels (macos, universal2)",completed,success,2026-10-28T10:52:28Z,2026-10-28T12:49:53Z,7045,82c57c83537edc2809135c7d69be9e4ff3ff7601
+122519387639,40557038860,Weekly Wheel Build Check,"wheels (macos, universal2)",completed,success,2026-10-27T22:53:38Z,2026-10-28T00:31:37Z,5879,4457cc4481b5ad63a788ac9924eacb234bd8769d
+122410686636,40556493074,Build Release Wheels,"wheels (macos, universal2)",completed,success,2026-10-27T19:12:17Z,2026-10-27T20:48:32Z,5775,30c19cceae7e1cb0b8300ec2550a3aeb5de87dc9
+121883316594,40402491731,Weekly Wheel Build Check,"wheels (macos, universal2)",completed,success,2026-10-26T22:34:13Z,2026-10-27T00:08:06Z,5633,2f6e3a5b7b68f3a38b94857a8498a155091a2f52
+121683134410,40342329631,Weekly Wheel Build Check,"wheels (macos, universal2)",completed,success,2026-10-26T16:07:32Z,2026-10-26T17:19:08Z,4296,a07457bdc9d0f64ff1229fd25b4d5faec369cb8b
+128723507641,42471723041,Weekly Wheel Build Check,"wheels (macos, universal2)",completed,success,2026-11-08T11:58:18Z,2026-11-08T13:24:54Z,5196,bba411f91b14b1c1271a55a881e32fe8a2072a6a
+128703882312,42469991728,Weekly Wheel Build Check,"wheels (macos, universal2)",completed,cancelled,2026-11-08T10:30:58Z,2026-11-08T10:30:58Z,0,f9a1465c94f61ca444300078980dd79bcf3d3bbd
+128698341700,42468714119,Weekly Wheel Build Check,"wheels (macos, universal2)",completed,cancelled,2026-11-08T10:06:42Z,2026-11-08T10:06:42Z,0,5e2b388c3d8dd24bff6768748957ea6069f459cf
+128694245204,42467736778,Weekly Wheel Build Check,"wheels (macos, universal2)",completed,cancelled,2026-11-08T09:48:32Z,2026-11-08T09:48:32Z,0,ea1632e630262706146d1e44180151515d757e87
+128691113749,42466071944,Weekly Wheel Build Check,"wheels (macos, universal2)",completed,cancelled,2026-11-08T09:34:28Z,2026-11-08T09:34:27Z,-1,82188165cd9bb87eba72b89dd8abff1acaafaac5
+128529671421,42404755966,Weekly Wheel Build Check,"wheels (macos, universal2)",completed,success,2026-11-07T21:10:05Z,2026-11-07T22:53:30Z,6205,064565db208c53cd08a70d914e7d9da1ef708e98
+128500013161,42404174295,Weekly Wheel Build Check,"wheels (macos, universal2)",completed,cancelled,2026-11-07T19:08:54Z,2026-11-07T19:08:54Z,0,55f34092a342faad9d0cf28efe0a951e614d75d3
+127957054646,42225103301,Weekly Wheel Build Check,"wheels (macos, universal2)",completed,success,2026-11-06T15:10:43Z,2026-11-06T16:39:48Z,5345,4cc468f3271480bc84b64879e43b6173c78dab14
+127917114498,42221421789,Weekly Wheel Build Check,"wheels (macos, universal2)",completed,cancelled,2026-11-06T13:24:49Z,2026-11-06T13:24:49Z,0,7f32e1f29a8ff75cf47a904ac61fc03e68096bd0
+127904573010,42217345293,Weekly Wheel Build Check,"wheels (macos, universal2)",completed,cancelled,2026-11-06T12:56:51Z,2026-11-06T12:56:51Z,0,71ca661803f56aa9a0d335da7b2d8f5e85e7dd61
+127881265687,42205292632,Weekly Wheel Build Check,"wheels (macos, universal2)",completed,cancelled,2026-11-06T12:02:03Z,2026-11-06T12:24:54Z,1371,041e77fd3fdbd18c8868b12e0e8451ba1892fc5a
+127850589352,42196848789,Weekly Wheel Build Check,"wheels (macos, universal2)",completed,cancelled,2026-11-06T10:47:49Z,2026-11-06T10:47:49Z,0,5443b18e180b93954f05c293779618188640b4ea
+127618579467,42125187700,Weekly Wheel Build Check,"wheels (macos, universal2)",completed,success,2026-11-06T00:06:18Z,2026-11-06T01:50:23Z,6245,eec4cecd2cf4aded04bedd43513acc58d4cb01fa
+127587939151,42096802570,Weekly Wheel Build Check,"wheels (macos, universal2)",completed,cancelled,2026-11-05T22:54:06Z,2026-11-05T22:54:05Z,-1,51250eb787e3db6d23462866996f58a6a8125650
+127509838635,42081223142,Weekly Wheel Build Check,"wheels (macos, universal2)",completed,success,2026-11-05T20:22:57Z,2026-11-05T21:02:59Z,2402,b225c58566af102dbfdff17472de691dba8e2539
+126493933618,41739065447,Weekly Wheel Build Check,"wheels (macos, universal2)",completed,success,2026-11-04T09:17:36Z,2026-11-04T10:42:39Z,5103,c04b751fcf72c5c3ab30250986de83b76323d10c
+126310096138,41738725838,Build Release Wheels,"wheels (macos, universal2)",completed,success,2026-11-04T00:46:20Z,2026-11-04T01:23:04Z,2204,0c0711671c2a56cd009fa4b271024e10a51b939f
+125869024087,41602546183,Weekly Wheel Build Check,"wheels (macos, universal2)",completed,success,2026-11-03T10:44:49Z,2026-11-03T11:52:48Z,4079,641189f5548779520349ce0b31199227741fb381
+125840903374,41602271170,Build Release Wheels,"wheels (macos, universal2)",completed,success,2026-11-03T09:47:27Z,2026-11-03T11:32:00Z,6273,5006e77f941eb2876162debaa28a4b63178027f9
+125508026302,41493124935,Weekly Wheel Build Check,"wheels (macos, universal2)",completed,success,2026-11-02T19:48:47Z,2026-11-02T21:32:49Z,6242,a3c19a9e24d5491ec1e82a07c1110096cdb78969
+133237930742,43771324644,Weekly Wheel Build Check,"wheels (macos, universal2)",completed,success,2026-11-16T10:31:21Z,2026-11-16T11:12:28Z,2467,b0d4ce76d0d290cc3d56a362152d982ec6ca04c6
+133008233099,43770377871,Build Release Wheels,"wheels (macos, universal2)",completed,success,2026-11-16T00:01:05Z,2026-11-16T01:49:09Z,6484,3ad8408a7a0e94303b381d3e0f77872d5208ccf8
+132436413789,43583041763,Weekly Wheel Build Check,"wheels (macos, universal2)",completed,failure,2026-11-14T11:43:05Z,2026-11-14T11:47:05Z,240,e86992417bb379306ea058a432cc7515ef19b32a
+132296921303,43534493873,Weekly Wheel Build Check,"wheels (macos, universal2)",completed,failure,2026-11-14T02:21:47Z,2026-11-14T02:23:13Z,86,0bcd6bbe7c4202dec79153952ca57c662944a368
+132265990246,43530267732,Weekly Wheel Build Check,"wheels (macos, universal2)",completed,cancelled,2026-11-14T00:45:16Z,2026-11-14T00:45:16Z,0,f4838adbda4ccb668a5b1def502628150bd4fde6
+132246019940,43519466088,Weekly Wheel Build Check,"wheels (macos, universal2)",completed,cancelled,2026-11-13T23:52:31Z,2026-11-13T23:52:30Z,-1,f9dd2dd701b749b1a1d2de65396ade377377e7b2
+131353001321,43246350917,Weekly Wheel Build Check,"wheels (macos, universal2)",completed,success,2026-11-12T17:22:40Z,2026-11-12T19:24:18Z,7298,27ffd04f6cc43626ea204222a045269fda213e6d
+129558183773,42719361078,Weekly Wheel Build Check,"wheels (macos, universal2)",completed,success,2026-11-10T01:10:36Z,2026-11-10T02:45:41Z,5705,2bb3d3ede9727134dc34fd4f56b766e561702d25
+129555395097,42717864336,Build Release Wheels,"wheels (macos, universal2)",completed,success,2026-11-10T01:03:52Z,2026-11-10T02:42:35Z,5923,20e8ceceab6796b81ccbe0e7c21785e5ab66ea6c
+129401513295,42670846103,Weekly Wheel Build Check,"wheels (macos, universal2)",completed,success,2026-11-09T19:58:34Z,2026-11-09T21:43:04Z,6270,d8b9574dc0e27b75dddeef8e6ab08a877d6523e4

@@ -1,0 +1,2 @@
+job_id,run_id,workflow,job_name,status,conclusion,started_at,completed_at,duration_seconds,head_sha
+130100700332,42893577062,ReproducibleBuild,macos (repro-build2) / build (cp312-macosx_universal2),completed,cancelled,2026-11-10T20:16:01Z,2026-11-10T20:16:01Z,0,223902b08d4a0df9be36abe676256f9743e508d8

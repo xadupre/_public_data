@@ -1,0 +1,16 @@
+{
+  "date": "2026-10-24",
+  "repository": "xadupre/yet-another-onnx-builder",
+  "observed": true,
+  "releases": {
+    "422887669": {
+      "tag": "0.2.0",
+      "published_at": "2026-10-24T17:48:32Z",
+      "prerelease": false
+    }
+  },
+  "assets": {},
+  "removed_assets": [],
+  "removed_releases": [],
+  "total": 0
+}

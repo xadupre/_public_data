@@ -1,0 +1,235 @@
+pr_number,title,author,merged_at,commits,comments,copilot_comments,copilot_commits,review_agent_comments,review_agent_high,review_agent_medium,review_agent_low,review_agent_unclassified,review_agent_security,review_agent_resolved_threads,review_agent_unresolved_threads,additions,deletions,changed_files
+187,Add Convert sidebar and independent optimization timing,xadupre,2026-10-26T10:00:19Z,4,7,6,1,6,0,0,0,6,0,3,0,2390,59,23
+186,Improve ONNX model inspection and encoded field tables,xadupre,2026-10-25T20:35:42Z,3,2,2,0,2,0,0,0,2,0,2,0,1701,52,17
+185,Add native optimization reports and failed-match diagnostics,xadupre,2026-10-25T18:13:40Z,1,0,0,0,0,0,0,0,0,0,0,0,1462,12,14
+182,Restyle action buttons with rounded corners and neutral colors,Copilot,2026-10-25T12:49:57Z,3,2,1,3,0,0,0,0,0,0,0,0,64,10,3
+177,Add native iterative optimization and global cleanup passes,xadupre,2026-10-25T11:47:45Z,3,8,4,0,4,0,4,0,0,0,4,0,2298,113,17
+181,Add a reusable compact ONNX usage badge,xadupre,2026-10-25T11:23:58Z,1,0,0,0,0,0,0,0,0,0,0,0,63,0,3
+180,Add CI badges to README and documentation index,Copilot,2026-10-25T11:08:09Z,2,0,0,2,0,0,0,0,0,0,0,0,5,0,2
+176,Keep operator types visible in zoomed-out graph overviews,Copilot,2026-10-25T10:59:08Z,2,0,0,2,0,0,0,0,0,0,0,0,82,3,4
+173,Add saved rewriting scenarios and streamline fusion controls,xadupre,2026-10-25T09:19:14Z,3,7,4,0,4,0,0,0,4,0,4,0,1468,79,17
+171,Add fusion undo history and optional rewriting exports,xadupre,2026-10-24T21:33:20Z,2,4,2,0,2,1,1,0,0,0,2,0,1487,89,19
+170,"Improve model inspection, verification and viewer usability",xadupre,2026-10-24T20:11:53Z,2,1,1,0,1,0,0,0,1,0,1,0,903,124,21
+165,"Add Settings tab for paths, versions, and viewer preferences",Copilot,2026-10-24T18:55:26Z,7,10,4,2,4,0,0,0,4,0,4,0,953,12,11
+168,Display metadata as key/value tables,Copilot,2026-10-24T18:45:23Z,2,0,0,2,0,0,0,0,0,0,0,0,123,23,4
+167,Support PipelineProto containers with .pipe-onnx files,xadupre,2026-10-24T18:15:03Z,3,4,2,0,2,0,0,0,2,0,2,0,1642,56,29
+162,Index model-scoped struct declarations during graph extraction,Copilot,2026-10-24T15:47:50Z,4,4,2,2,2,0,0,0,2,0,2,0,132,11,2
+161,Reuse encoded initializer metadata without sharing parameter objects,Copilot,2026-10-24T15:26:14Z,2,0,0,2,0,0,0,0,0,0,0,0,29,11,2
+160,Deduplicate tensor visits by pointer identity in ModelSaveTensors,Copilot,2026-10-24T15:25:58Z,2,0,0,2,0,0,0,0,0,0,0,0,306,124,6
+159,Clarify encoded initializer payload omission behavior,Copilot,2026-10-24T15:25:39Z,2,0,0,2,0,0,0,0,0,0,0,0,46,1,2
+157,Decouple Hugging Face task constants from the webview shell,Copilot,2026-10-24T12:47:58Z,2,0,0,2,0,0,0,0,0,0,0,0,77,20,5
+153,"Improve model discovery, file workflows, and operator labels",xadupre,2026-10-24T12:19:56Z,5,18,8,0,8,0,0,0,8,0,8,0,2677,134,16
+155,Update design documentation after native and sidebar refactoring,xadupre,2026-10-24T12:16:54Z,1,0,0,0,0,0,0,0,0,0,0,0,192,11,4
+154,Improve navigation performance from 250 graph nodes,xadupre,2026-10-24T11:47:11Z,2,4,4,0,4,0,0,0,4,0,0,4,136,14,3
+152,Improve graph selection contrast and clarify modifier selection,xadupre,2026-10-24T09:38:02Z,1,0,0,0,0,0,0,0,0,0,0,0,79,6,3
+151,Add exporter cards and package specializations to the ONNX tab,xadupre,2026-10-24T09:37:49Z,4,0,0,0,0,0,0,0,0,0,0,0,537,11,10
+150,Split native addon into focused translation units,xadupre,2026-10-24T09:37:26Z,2,0,0,0,0,0,0,0,0,0,0,0,2980,2666,21
+148,Split sidebar behavior into focused modules,xadupre,2026-10-24T09:37:05Z,1,0,0,0,0,0,0,0,0,0,0,0,1128,890,10
+130,Separate documentation workflow and expand CI to macOS and Windows,Copilot,2026-10-24T08:57:05Z,8,6,3,5,0,0,0,0,0,0,0,0,85,23,8
+133,Add model top/bottom navigation buttons and keyboard shortcuts,Copilot,2026-10-24T08:35:31Z,3,4,2,2,2,0,0,0,2,0,2,0,190,4,3
+132,"Add opaque, structured, and encoded value inspection",Copilot,2026-10-24T08:35:14Z,4,12,6,3,6,0,0,0,6,0,2,4,594,24,12
+134,Make the side panel horizontally resizable,Copilot,2026-10-24T08:20:27Z,3,12,6,2,6,0,0,0,6,0,6,0,300,4,4
+138,Move documentation to weekly CI with failure issue reporting,Copilot,2026-10-24T08:02:09Z,2,0,0,2,0,0,0,0,0,0,0,0,84,13,3
+121,Add selective fusion-pattern previews and external weight reuse,xadupre,2026-10-23T23:30:25Z,7,6,3,0,3,0,0,0,3,0,3,0,3380,273,21
+123,Dismiss node search suggestions after selection,Copilot,2026-10-23T18:03:16Z,2,0,0,2,0,0,0,0,0,0,0,0,17,0,2
+116,"Document implemented features, visual design and practical examples",xadupre,2026-10-23T16:25:36Z,3,2,1,1,0,0,0,0,0,0,0,0,586,467,9
+120,Use oh for ONNX helper imports and add a reusable skill,Copilot,2026-10-23T15:56:10Z,2,0,0,2,0,0,0,0,0,0,0,0,209,162,4
+118,docs: add onnx-light-kernel-images to related projects,Copilot,2026-10-23T15:55:52Z,3,2,1,3,0,0,0,0,0,0,0,0,15,6,2
+115,Load and save plain or encrypted ONNX ModelProto files,xadupre,2026-10-23T15:13:17Z,7,12,6,0,6,0,0,0,6,0,6,0,2326,61,14
+111,Move node search to sidebar and add live suggestions,Copilot,2026-10-23T13:59:57Z,4,6,3,2,3,0,0,0,3,0,3,0,233,29,5
+114,Settle pending refreshes when shared recovery and navigation fail,Copilot,2026-10-23T13:46:14Z,2,0,0,2,0,0,0,0,0,0,0,0,99,7,2
+113,Keep graph outlines visible when zoomed out,Copilot,2026-10-23T13:39:16Z,2,0,0,2,0,0,0,0,0,0,0,0,56,0,2
+108,Reuse exponent-aware numeric parsing in SVG translation assertions,Copilot,2026-10-23T12:41:50Z,2,0,0,2,0,0,0,0,0,0,0,0,22,8,1
+110,Support navigation into model-local ONNX functions,xadupre,2026-10-23T12:37:09Z,2,0,0,0,0,0,0,0,0,0,0,0,388,25,12
+109,Include initializer name and data type in unsupported-type errors,Copilot,2026-10-23T12:34:12Z,2,0,0,2,0,0,0,0,0,0,0,0,3,1,1
+107,Make initializer previews independent of the C++ locale,Copilot,2026-10-23T12:31:25Z,2,0,0,2,0,0,0,0,0,0,0,0,63,1,4
+112,Render operator documentation as Markdown,xadupre,2026-10-23T12:27:05Z,3,0,0,0,0,0,0,0,0,0,0,0,301,22,14
+102,Add official logos to repository cards,Copilot,2026-10-23T12:09:08Z,4,2,1,4,0,0,0,0,0,0,0,0,219,12,9
+103,"Improve toolbar feedback, model sources and attribute previews",xadupre,2026-10-23T11:59:07Z,2,1,0,0,0,0,0,0,0,0,0,0,190,119,14
+93,Show values for tiny embedded initializers,xadupre,2026-10-23T11:40:40Z,4,10,6,0,6,0,0,0,6,0,3,3,427,23,9
+92,Update Sphinx and consolidate CI action dependencies,dependabot[bot],2026-10-23T11:37:41Z,6,2,1,1,0,0,0,0,0,0,0,0,21,15,5
+87,Bump typescript from 5.9.3 to 7.0.2,dependabot[bot],2026-10-23T11:02:00Z,2,1,0,0,0,0,0,0,0,0,0,0,377,15,5
+90,Add Repositories tab for ONNX and onnx-light projects,Copilot,2026-10-23T10:21:49Z,3,0,0,2,0,0,0,0,0,0,0,0,167,7,5
+73,Add graph area magnification and zoom shortcuts,Copilot,2026-10-23T10:07:56Z,6,6,3,3,2,0,0,0,2,0,2,0,425,21,5
+82,Keep metadata refresh status visible while the panel is open,Copilot,2026-10-23T09:43:25Z,2,0,0,2,0,0,0,0,0,0,0,0,31,25,2
+86,Bump jsdom from 27.4.0 to 30.1.3,dependabot[bot],2026-10-23T09:27:17Z,1,0,0,0,0,0,0,0,0,0,0,0,93,171,2
+85,Make Controls readable with two-column reference tables,xadupre,2026-10-23T09:26:59Z,1,0,0,0,0,0,0,0,0,0,0,0,101,26,4
+88,Bump @types/node from 22.20.5 to 26.6.5,dependabot[bot],2026-10-23T09:10:51Z,1,0,0,0,0,0,0,0,0,0,0,0,9,9,2
+83,Show coverage badge in README and documentation homepage,xadupre,2026-10-23T08:59:59Z,1,0,0,0,0,0,0,0,0,0,0,0,6,0,2
+52,Show model-loading progress and skip large embedded weights,Copilot,2026-10-23T08:51:47Z,11,32,23,8,22,0,0,0,22,0,8,1,1898,256,12
+80,Add weekly Dependabot updates,Copilot,2026-10-23T08:41:15Z,2,0,0,2,0,0,0,0,0,0,0,0,14,0,1
+67,Show latest shape and metadata refresh status through button colors,Copilot,2026-10-23T08:30:37Z,6,11,9,4,8,0,0,0,8,0,5,0,151,7,4
+78,"Add nightly Codecov reports for TypeScript, C++, and Python",Copilot,2026-10-23T08:29:53Z,2,0,0,2,0,0,0,0,0,0,0,0,96,0,2
+76,Show connected initializers inside operator rectangles,Copilot,2026-10-23T07:27:45Z,2,0,0,2,0,0,0,0,0,0,0,0,127,3,2
+71,Add Controls tab for keyboard and mouse reference,Copilot,2026-10-23T07:27:07Z,2,0,0,2,0,0,0,0,0,0,0,0,105,4,5
+69,Prevent stale editor sessions from displaying the wrong ONNX model,Copilot,2026-10-23T07:12:12Z,4,2,2,2,2,0,0,0,2,0,2,0,139,23,2
+65,Keep Metadata button highlighted while its panel is open,Copilot,2026-10-23T07:11:27Z,4,2,2,2,2,0,0,0,2,0,2,0,49,0,2
+59,Download and cache Hugging Face ONNX models,xadupre,2026-10-22T22:20:24Z,5,1,0,0,0,0,0,0,0,0,0,0,975,60,13
+58,Upgrade onnx-light to 0.2.0,Copilot,2026-10-22T21:50:53Z,2,0,0,2,0,0,0,0,0,0,0,0,18,15,2
+57,Add SVG project relationship diagrams to the Links page,Copilot,2026-10-22T21:24:04Z,3,2,1,3,0,0,0,0,0,0,0,0,119,0,3
+54,Show update counts after refreshing shapes or metadata,Copilot,2026-10-22T20:12:59Z,2,0,0,2,0,0,0,0,0,0,0,0,183,7,3
+51,Expand TypeScript API and lifecycle documentation,Copilot,2026-10-22T20:12:38Z,2,0,0,2,0,0,0,0,0,0,0,0,141,8,4
+53,Scroll restored logs to the latest event,Copilot,2026-10-22T20:12:20Z,2,0,0,2,0,0,0,0,0,0,0,0,65,1,2
+39,Add algorithm action logs and native failure recovery,xadupre,2026-10-22T20:01:32Z,5,0,0,0,0,0,0,0,0,0,0,0,1261,116,15
+47,Create GitHub releases automatically on tag pushes,Copilot,2026-10-22T19:47:27Z,3,2,1,3,0,0,0,0,0,0,0,0,103,1,5
+45,Add project summaries to the main page and README,Copilot,2026-10-22T19:22:25Z,3,2,1,3,0,0,0,0,0,0,0,0,30,3,2
+41,Split feature documentation into individual illustrated pages,Copilot,2026-10-22T19:17:13Z,2,0,0,2,0,0,0,0,0,0,0,0,128,100,13
+43,Add a Links page for related ONNX repositories,Copilot,2026-10-22T19:14:59Z,2,0,0,2,0,0,0,0,0,0,0,0,26,0,2
+38,Display the onnx-light release in the viewer,xadupre,2026-10-22T18:46:18Z,1,0,0,0,0,0,0,0,0,0,0,0,50,6,8
+37,Document application design and TypeScript/C++ sources,xadupre,2026-10-22T16:01:07Z,1,0,0,0,0,0,0,0,0,0,0,0,321,2,8
+31,Add interactive ONNX subgraph navigation,xadupre,2026-10-22T15:44:53Z,3,0,0,0,0,0,0,0,0,0,0,0,938,93,13
+35,Simplify getting started and consolidate viewer features,xadupre,2026-10-22T15:35:23Z,3,0,0,0,0,0,0,0,0,0,0,0,120,362,8
+22,Add a viewer snapshot to the README and documentation,xadupre,2026-10-22T14:59:31Z,1,0,0,0,0,0,0,0,0,0,0,0,8,0,3
+15,"Inspect metadata, constants, tags and result lifetimes",xadupre,2026-10-22T14:51:04Z,3,0,0,0,0,0,0,0,0,0,0,0,882,10,14
+14,Align documentation design with onnx-light,Copilot,2026-10-22T14:31:34Z,2,0,0,2,0,0,0,0,0,0,0,0,10,1,3
+12,"Improve graph labels, Qwen cases, zoom and dragging",xadupre,2026-10-22T13:43:53Z,2,0,0,0,0,0,0,0,0,0,0,0,315,59,7
+10,Add a searchable onnx-light backend test selector,xadupre,2026-10-22T13:13:41Z,1,0,0,0,0,0,0,0,0,0,0,0,318,29,11
+9,Add a symbolic transformer example and metadata-only initializers,xadupre,2026-10-22T12:48:23Z,1,0,0,0,0,0,0,0,0,0,0,0,454,36,20
+8,Add native shape/type refresh and link the viewer logo to GitHub,xadupre,2026-10-22T12:26:15Z,2,0,0,0,0,0,0,0,0,0,0,0,1319,147,21
+7,Show operator parameters and LightOpSchema docs; add Apache-2.0 license,xadupre,2026-10-22T11:37:53Z,1,0,0,0,0,0,0,0,0,0,0,0,748,17,18
+6,Render portrait graphs with draggable multi-selection,xadupre,2026-10-22T11:20:21Z,4,0,0,0,0,0,0,0,0,0,0,0,978,73,4
+5,Simplify README and add Sphinx documentation,xadupre,2026-10-22T10:41:54Z,1,0,0,0,0,0,0,0,0,0,0,0,221,104,9
+4,Use the full editor window for the ONNX graph,xadupre,2026-10-22T10:37:18Z,1,0,0,0,0,0,0,0,0,0,0,0,88,233,6
+3,Load ONNX models natively using the published onnx-light release,xadupre,2026-10-22T10:02:04Z,3,0,0,0,0,0,0,0,0,0,0,0,788,143,23
+2,"Random node positions, wheel zoom, and test CI",xadupre,2026-10-22T09:45:28Z,1,0,0,0,0,0,0,0,0,0,0,0,142,24,4
+1,Add logo and initial VS Code ONNX graph viewer,xadupre,2026-10-22T09:14:00Z,6,0,0,0,0,0,0,0,0,0,0,0,2208,2,22
+204,Add exporter-specific advanced Convert options,xadupre,2026-10-27T10:05:25Z,5,20,13,1,13,0,0,0,13,0,9,0,942,34,9
+202,Add local memory peaks with click-to-node navigation,Copilot,2026-10-26T19:55:14Z,2,0,0,2,0,0,0,0,0,0,0,0,265,9,7
+203,Keep SDK fixes upstream and illustrate each viewer feature,xadupre,2026-10-26T16:32:28Z,2,0,0,0,0,0,0,0,0,0,0,0,200,641,18
+200,Separate cached downloads and show live download/conversion times,xadupre,2026-10-26T16:30:02Z,5,5,3,1,1,0,0,0,1,0,1,0,725,63,16
+195,Add on-demand memory profiling estimates,xadupre,2026-10-26T15:43:17Z,7,16,9,0,9,0,0,0,9,0,6,3,1736,2,16
+198,Refresh external model files and sizes in Statistics,xadupre,2026-10-26T14:51:34Z,1,0,0,0,0,0,0,0,0,0,0,0,172,46,5
+194,Show conversion time in the final completion message,Copilot,2026-10-26T12:59:18Z,2,1,0,2,0,0,0,0,0,0,0,0,45,3,4
+192,Replace random node placement with bounded Sugiyama layout,xadupre,2026-10-26T12:19:30Z,1,0,0,0,0,0,0,0,0,0,0,0,306,64,6
+189,Add model statistics before application status,Copilot,2026-10-26T12:05:42Z,8,21,15,4,15,0,0,0,15,0,8,0,979,6,10
+213,Support onnx-light 0.2.1 pattern groups in Fuse and Optimize,Copilot,2026-10-27T23:15:54Z,4,0,0,3,0,0,0,0,0,0,0,0,332,11,10
+212,Upgrade onnx-light to 0.2.1,Copilot,2026-10-27T22:19:33Z,2,0,0,2,0,0,0,0,0,0,0,0,34,15,9
+209,Allow choosing the benchmark model ID with --model,xadupre,2026-10-27T16:15:47Z,5,3,0,0,0,0,0,0,0,0,0,0,325,51,3
+205,Add Olive quantization and commit-pinned Olive recipes,xadupre,2026-10-27T14:25:44Z,7,14,9,0,9,0,0,0,9,0,4,5,2143,127,26
+208,Use PNG README badge to unblock VSIX packaging,Copilot,2026-10-27T14:15:08Z,2,0,0,2,0,0,0,0,0,0,0,0,30,5,3
+201,Reduce graph crossings and route long connections around nodes,xadupre,2026-10-27T12:59:48Z,10,29,18,3,15,0,0,0,15,0,10,0,2475,138,16
+206,Add standalone Qwen3.5 exporter benchmark,xadupre,2026-10-27T12:54:38Z,5,10,5,0,5,0,0,0,5,0,5,0,656,0,1
+233,docs: document Unfuse in the feature overview,xadupre,2026-10-29T07:48:04Z,1,0,0,0,0,0,0,0,0,0,0,0,28,8,2
+232,Group viewer features by theme,Copilot,2026-10-29T07:31:46Z,2,0,0,2,0,0,0,0,0,0,0,0,257,34,9
+229,Refresh optimizer and fusion documentation screenshots,xadupre,2026-10-28T21:52:07Z,1,0,0,0,0,0,0,0,0,0,0,0,44,6,7
+228,Simplify optimizer UI and expose ONNX Script output,xadupre,2026-10-28T21:24:36Z,1,0,0,0,0,0,0,0,0,0,0,0,188,107,8
+226,Add native optimizer restore controls and persistent matched patterns,Copilot,2026-10-28T20:19:08Z,3,1,1,3,1,0,0,0,1,0,0,1,245,13,9
+224,[WIP] Add buttons to choose between onnx-light and onnxscript,Copilot,2026-10-28T19:53:36Z,5,4,4,4,4,0,0,0,4,0,2,2,1081,33,13
+222,Simplify Open with compact path buttons and a folder dialog,xadupre,2026-10-28T17:08:15Z,3,1,1,0,1,0,0,0,1,0,1,0,428,74,11
+221,Add stored tensor distributions by type and shape,xadupre,2026-10-28T15:26:50Z,1,0,0,0,0,0,0,0,0,0,0,0,637,7,10
+220,[WIP] Run onnx-light's complete native optimization algorithm,Copilot,2026-10-28T14:34:59Z,2,0,0,2,0,0,0,0,0,0,0,0,18,1,2
+216,Expose onnx-light-cpu fusion patterns as a selectable group,Copilot,2026-10-28T13:51:19Z,2,0,0,2,0,0,0,0,0,0,0,0,87,6,6
+218,Fix Windows export cancellation exit race,xadupre,2026-10-28T13:51:03Z,1,0,0,0,0,0,0,0,0,0,0,0,105,10,2
+217,Add Open with ONNX Light Viewer to Explorer context menu,xadupre,2026-10-28T13:26:56Z,1,0,0,0,0,0,0,0,0,0,0,0,79,0,3
+214,Add on-demand tensor statistics with quantized support,Copilot,2026-10-28T12:35:28Z,9,18,14,5,13,0,0,0,13,0,8,0,4356,169,28
+215,Use onnx-light 0.2.1 and onnx-light-cpu 0.2.1.1,xadupre,2026-10-28T12:20:55Z,2,1,0,0,0,0,0,0,0,0,0,0,106,0,6
+255,"Update sphinx requirement from <10,>=9.1.1 to >=9.2.0,<10 in /docs",dependabot[bot],2026-10-30T07:40:48Z,1,0,0,0,0,0,0,0,0,0,0,0,1,1,1
+254,Bump actions/setup-python from 6 to 7,dependabot[bot],2026-10-30T07:40:10Z,1,0,0,0,0,0,0,0,0,0,0,0,3,3,3
+250,Require complete GenAI tokenizer packages for prompt discovery,Copilot,2026-10-30T00:19:06Z,3,2,1,2,1,0,0,0,1,0,1,0,206,47,3
+251,Correct ONNX Script snapshot/undo rewrite assumptions,Copilot,2026-10-30T00:18:42Z,2,0,0,2,0,0,0,0,0,0,0,0,22,2,1
+252,"Improve graph readability, Status versions and Prompt formatting",xadupre,2026-10-30T00:05:47Z,2,2,0,0,0,0,0,0,0,0,0,0,1073,114,19
+249,Enable Previous/Next navigation from initializer statistics,Copilot,2026-10-29T23:34:33Z,2,0,0,2,0,0,0,0,0,0,0,0,140,13,7
+235,Add Run Prompt with token-aligned Hugging Face validation,Copilot,2026-10-29T20:52:01Z,11,26,12,2,12,0,0,0,12,0,12,0,7377,182,38
+243,"Add memory-chart hover inspection, zoom, and adaptive operator labels",Copilot,2026-10-29T18:21:37Z,4,12,6,2,6,0,0,0,6,0,6,0,706,51,10
+245,Pan the model view by dragging the graph background,Copilot,2026-10-29T16:07:23Z,2,0,0,2,0,0,0,0,0,0,0,0,172,16,4
+240,Display package version on the documentation landing page,Copilot,2026-10-29T14:40:02Z,3,2,1,3,0,0,0,0,0,0,0,0,41,1,6
+238,Upgrade native onnx-light SDK to 0.2.2,Copilot,2026-10-29T13:13:56Z,2,0,0,2,0,0,0,0,0,0,0,0,94,27,7
+269,Organize Settings into App and History tabs,Copilot,2026-10-31T10:15:03Z,2,0,0,2,0,0,0,0,0,0,0,0,177,44,8
+270,Show node positions and compact operator rectangles,xadupre,2026-10-31T09:56:31Z,1,0,0,0,0,0,0,0,0,0,0,0,127,31,3
+267,Highlight prompt token disagreements and separate ONNX/Transformers results,Copilot,2026-10-31T09:55:58Z,4,3,3,3,3,0,0,0,3,0,2,0,212,7,3
+265,Dash Shape input arcs and double arc shape label length,xadupre,2026-10-31T09:55:31Z,1,0,0,0,0,0,0,0,0,0,0,0,87,11,2
+261,Add Symbolic panel and simplify dynamic dimension names,xadupre,2026-10-30T22:20:59Z,7,13,9,1,9,0,0,0,9,0,6,0,1534,45,21
+253,Create reusable FunctionPatterns from selected graph nodes,Copilot,2026-10-30T21:10:00Z,12,13,12,5,11,0,0,0,11,0,6,0,3844,184,24
+264,Avoid tensor payload copies during optimization,Copilot,2026-10-30T20:32:37Z,3,0,0,3,0,0,0,0,0,0,0,0,137,13,4
+262,Integrate SDK 0.2.3 owning pipeline loading,Copilot,2026-10-30T19:24:29Z,3,1,1,2,1,0,0,0,1,0,1,0,285,108,7
+260,Set GenAI prompt temperature to zero for first-token comparison,Copilot,2026-10-30T14:01:45Z,2,2,1,2,0,0,0,0,0,0,0,0,25,0,2
+256,Upgrade onnx-light to 0.2.3,xadupre,2026-10-30T12:43:17Z,6,4,2,0,2,0,0,0,2,0,2,0,149,86,18
+258,Hide mbext when unavailable in Converters and Status,Copilot,2026-10-30T12:19:32Z,4,3,1,2,1,0,0,0,1,0,1,0,276,17,5
+290,Separate device settings and streamline engine configuration,Copilot,2026-11-01T10:52:26Z,5,8,3,2,3,0,0,0,3,0,3,0,1171,206,21
+287,Add editable portable FunctionPattern management,xadupre,2026-11-01T10:51:26Z,7,10,5,0,5,0,0,0,5,0,5,0,3024,302,27
+284,Split Run into Prompt generation and regular model execution,Copilot,2026-10-31T22:16:04Z,3,1,0,2,0,0,0,0,0,0,0,0,822,13,19
+286,Expose all ONNX Runtime session options in Settings,Copilot,2026-10-31T22:07:30Z,4,2,2,2,2,0,0,0,2,0,2,0,286,4,11
+281,Align edge labels with graph paths to reduce overlap,Copilot,2026-10-31T18:14:33Z,3,1,1,2,1,0,0,0,1,0,1,0,192,49,2
+279,Add Generation settings tab for temperature and token limits,Copilot,2026-10-31T18:14:15Z,2,0,0,2,0,0,0,0,0,0,0,0,239,18,9
+282,Keep external weights unloaded during native optimization,xadupre,2026-10-31T18:13:55Z,1,0,0,0,0,0,0,0,0,0,0,0,110,18,2
+275,"Improve operator headers, edge labels, and in-place visualization",Copilot,2026-10-31T16:44:59Z,4,6,3,2,3,0,0,0,3,0,3,0,627,23,9
+277,"Add Engine settings with ONNX Runtime, PyTorch and onnx-light subtabs",Copilot,2026-10-31T13:34:27Z,3,2,1,2,1,0,0,0,1,0,1,0,275,38,7
+273,Add static Hugging Face model ID suggestions,xadupre,2026-10-31T13:11:40Z,3,0,0,0,0,0,0,0,0,0,0,0,311,10,5
+272,Connect graph edges to ordered input and output ports,Copilot,2026-10-31T11:48:29Z,4,4,2,2,2,0,0,0,2,0,2,0,458,19,8
+308,Use Python 3.13 for Sphinx 9.2 documentation builds,Copilot,2026-11-02T11:51:42Z,2,0,0,2,0,0,0,0,0,0,0,0,5,1,2
+307,Add statistics icons to Run input and output headings,Copilot,2026-11-02T11:51:24Z,3,10,5,2,5,0,0,0,5,0,5,0,63,11,3
+305,"Add ONNX Runtime profiling, kernel timings, and trace export",Copilot,2026-11-02T10:58:21Z,3,2,1,2,1,0,0,0,1,0,1,0,550,25,13
+301,Show onnx-light SDK logs in the Run tab,Copilot,2026-11-02T10:40:09Z,5,4,2,3,2,0,0,0,2,0,2,0,466,16,7
+303,Compare memory configurations on a shared plot,Copilot,2026-11-02T10:27:26Z,5,2,2,2,2,0,0,0,2,0,2,0,533,79,10
+300,Add reusable Run sessions and fix macOS exporter cancellation,xadupre,2026-11-02T09:25:44Z,4,14,7,0,7,0,0,0,7,0,7,0,2510,561,26
+297,Add predefined ONNX Runtime options and reusable Run sessions,xadupre,2026-11-01T21:11:36Z,7,12,5,0,5,0,0,0,5,0,5,0,2025,534,24
+296,Inspect and save Run input/output tensors and statistics,Copilot,2026-11-01T14:45:41Z,6,14,13,4,12,0,0,0,12,0,7,0,1089,47,20
+293,"Add engine selection, dynamic dimensions and input sources to Run",Copilot,2026-11-01T13:11:20Z,6,6,3,4,3,0,0,0,3,0,2,0,1395,71,18
+292,Wait for POSIX exporter workers to stop before cancellation returns,Copilot,2026-11-01T11:33:57Z,2,0,0,2,0,0,0,0,0,0,0,0,157,1,2
+317,Explain onnx-light’s weight-free loading on landing pages,Copilot,2026-11-03T09:52:31Z,2,0,0,2,0,0,0,0,0,0,0,0,4,0,2
+313,Move engine-specific options from Device to Engine settings,xadupre,2026-11-02T22:08:31Z,1,0,0,0,0,0,0,0,0,0,0,0,65,42,7
+312,Fix remaining rewriting review findings from #311,xadupre,2026-11-02T21:21:56Z,1,1,0,0,0,0,0,0,0,0,0,0,111,15,3
+311,Upgrade onnx-light to 0.2.4.1 and onnx-light-cpu to 0.2.4,Copilot,2026-11-02T18:10:08Z,5,19,9,3,9,0,0,0,9,0,9,0,683,107,14
+309,Improve memory profiling dimensions and table readability,xadupre,2026-11-02T15:40:40Z,9,2,1,0,1,0,0,0,1,0,1,0,598,94,8
+327,Upgrade onnx-light and onnx-light-cpu to 0.2.6,xadupre,2026-11-04T12:32:15Z,2,1,0,0,0,0,0,0,0,0,0,0,79,61,5
+325,Add symbolic equivalence editor and heatmap pixel shapes,xadupre,2026-11-03T23:22:02Z,2,4,2,0,2,0,0,0,2,0,2,0,704,135,12
+324,List symbolic dimensions and merge equivalent labels,Copilot,2026-11-03T21:12:22Z,3,2,1,2,1,0,0,0,1,0,1,0,750,24,13
+322,Align multiline edge labels and preserve whole words,Copilot,2026-11-03T19:31:20Z,2,0,0,2,0,0,0,0,0,0,0,0,60,18,2
+320,"Keep arc labels horizontal, centered and multiline",xadupre,2026-11-03T17:20:35Z,1,0,0,0,0,0,0,0,0,0,0,0,138,94,2
+315,Add ONNX Runtime profiling plots and repeat controls to Run and Prompt,Copilot,2026-11-03T16:57:32Z,7,8,4,4,4,0,0,0,4,0,4,0,983,28,22
+319,Upgrade onnx-light and onnx-light-cpu to 0.2.5,Copilot,2026-11-03T16:17:22Z,3,0,0,2,0,0,0,0,0,0,0,0,379,121,11
+328,Preserve configured Python in source-PYTHONPATH integration test,Copilot,2026-11-04T22:04:06Z,2,0,0,2,0,0,0,0,0,0,0,0,2,1,1
+335,Add CHANGELOGS.md to the documentation,Copilot,2026-11-06T10:29:51Z,2,0,0,2,0,0,0,0,0,0,0,0,17,0,3
+332,Bump @types/vscode from 1.140.0 to 1.144.0,dependabot[bot],2026-11-06T09:18:26Z,1,2,1,0,0,0,0,0,0,0,0,0,5,5,2
+333,"Update pydata-sphinx-theme requirement from <0.24,>=0.23 to >=0.24.0,<0.25 in /docs",dependabot[bot],2026-11-06T08:42:25Z,1,0,0,0,0,0,0,0,0,0,0,0,1,1,1
+331,Bump @types/node from 26.6.5 to 26.6.6,dependabot[bot],2026-11-06T08:41:48Z,1,0,0,0,0,0,0,0,0,0,0,0,5,5,2
+343,Simplify Save to one format-aware output path,xadupre,2026-11-06T21:43:28Z,4,0,0,0,0,0,0,0,0,0,0,0,527,252,11
+340,Bump extension version to 0.2.5,Copilot,2026-11-06T18:04:14Z,2,0,0,2,0,0,0,0,0,0,0,0,21,4,4
+338,Add saved rewriting selector and unified Fuse / Unfuse panel,xadupre,2026-11-06T17:27:47Z,4,1,0,0,0,0,0,0,0,0,0,0,847,138,20
+329,Support ORT models and runtime package ZIP loading and saving,Copilot,2026-11-06T14:21:02Z,10,39,22,5,19,0,0,0,19,0,15,0,3823,137,24
+337,Prepare version 0.2.4 and update changelog,xadupre,2026-11-06T13:39:47Z,2,0,0,0,0,0,0,0,0,0,0,0,26,6,3
+336,Simplify model header and add graph-name navigation,xadupre,2026-11-06T13:06:55Z,4,2,0,0,0,0,0,0,0,0,0,0,589,92,12
+347,Improve Optimize and Rewritings editing workflows,xadupre,2026-11-08T10:06:28Z,8,33,17,0,17,0,0,0,17,0,16,1,2985,423,15
+346,Add column sorting and navigation to global optimization reports,Copilot,2026-11-07T19:09:05Z,2,0,0,2,0,0,0,0,0,0,0,0,198,4,4
+344,"Preserve rewriting selection through Unfuse, Fuse and Optimize",xadupre,2026-11-07T19:08:48Z,1,0,0,0,0,0,0,0,0,0,0,0,176,18,5
+350,Enable visual browser APIs in extension webview bridge tests,Copilot,2026-11-09T09:58:06Z,2,0,0,2,0,0,0,0,0,0,0,0,37,8,1
+348,Add Global Rewriting actions for partitioning and identity cleanup,xadupre,2026-11-08T20:35:33Z,4,0,0,0,0,0,0,0,0,0,0,0,422,49,5
+357,Keep short skip connections inside the graph when possible,xadupre,2026-11-10T12:24:03Z,3,0,0,0,0,0,0,0,0,0,0,0,398,46,6
+354,Move Patterns tab next to Tensors,Copilot,2026-11-10T11:03:31Z,3,2,1,3,0,0,0,0,0,0,0,0,5,9,4
+352,Distinguish compute-heavy and custom-domain operators,Copilot,2026-11-10T10:15:59Z,3,0,0,2,0,0,0,0,0,0,0,0,450,42,4
+356,Prefer relative paths in documentation,Copilot,2026-11-10T10:15:43Z,2,0,0,2,0,0,0,0,0,0,0,0,22,3,3
+379,Show model versions in Op and prefill version conversion inputs,xadupre,2026-11-11T11:02:19Z,2,0,0,0,0,0,0,0,0,0,0,0,252,40,16
+378,Model version conversion blocked by upstream SDK header,Copilot,2026-11-11T09:28:27Z,2,2,1,2,0,0,0,0,0,0,0,0,945,53,9
+376,Restore macOS Intel and Apple Silicon release packages,Copilot,2026-11-11T00:28:11Z,2,0,0,2,0,0,0,0,0,0,0,0,9,3,2
+374,Add visual separators to the Rewritings panel,Copilot,2026-11-10T23:02:36Z,2,0,0,2,0,0,0,0,0,0,0,0,65,0,2
+372,Document model partitioning with a Qwen3 screenshot,xadupre,2026-11-10T22:27:18Z,1,0,0,0,0,0,0,0,0,0,0,0,18,0,2
+371,Bump extension version to 0.3.0,Copilot,2026-11-10T22:19:34Z,2,0,0,2,0,0,0,0,0,0,0,0,5,5,4
+369,Compare models from Rewritings,xadupre,2026-11-10T22:05:28Z,2,0,0,0,0,0,0,0,0,0,0,0,1233,61,19
+368,Remove optional Python dependency from release native tests,Copilot,2026-11-10T21:40:27Z,2,0,0,2,0,0,0,0,0,0,0,0,18,10,1
+362,Bump ONNX Light Viewer to 0.2.8,Copilot,2026-11-10T20:39:58Z,4,4,2,4,0,0,0,0,0,0,0,0,5,5,4
+364,Refresh documentation screenshots and outdated UI instructions,Copilot,2026-11-10T20:13:37Z,2,0,0,2,0,0,0,0,0,0,0,0,35,23,26
+366,Align VS Code types with the supported engine to unblock releases,Copilot,2026-11-10T20:10:22Z,3,4,2,3,0,0,0,0,0,0,0,0,26,10,4
+360,Update changelog for 0.2.7,xadupre,2026-11-10T17:50:00Z,1,0,0,0,0,0,0,0,0,0,0,0,33,6,1
+359,Show original impact in rewriting steps,xadupre,2026-11-10T16:21:08Z,1,0,0,0,0,0,0,0,0,0,0,0,99,1,2
+358,"Use onnx-light 0.2.7 and onnx-light-cpu 0.2.7, bump version to 0.2.7",xadupre,2026-11-10T15:00:05Z,2,0,0,0,0,0,0,0,0,0,0,0,77,68,16
+385,Download Foundry Local models directly from Open with memory filtering,xadupre,2026-11-12T12:16:42Z,4,4,2,0,2,0,0,0,2,0,2,0,1681,24,13
+383,Show documentation generation date alongside the version,Copilot,2026-11-12T09:19:16Z,2,0,0,2,0,0,0,0,0,0,0,0,6,1,3
+384,Add install and clean scripts,xadupre,2026-11-12T09:17:50Z,1,0,0,0,0,0,0,0,0,0,0,0,69,0,2
+381,Automatic diff version alignment blocked by SDK packaging,Copilot,2026-11-11T23:06:13Z,1,0,0,1,0,0,0,0,0,0,0,0,0,0,0
+393,Bump jsdom from 30.1.3 to 31.0.0,dependabot[bot],2026-11-13T11:32:13Z,3,3,1,2,0,0,0,0,0,0,0,0,162,276,4
+392,Bump @types/vscode from 1.96.0 to 1.145.0,dependabot[bot],2026-11-13T08:44:21Z,2,2,1,1,0,0,0,0,0,0,0,0,7,8,3
+389,Keep omitted weights deferred during partitioning and optimization,xadupre,2026-11-12T20:31:00Z,2,9,7,1,6,0,0,0,6,0,3,0,0,0,0
+387,Enforce C++ formatting with a dedicated clang-format 18 CI job,Copilot,2026-11-12T14:00:23Z,2,0,0,2,0,0,0,0,0,0,0,0,24,3,2
+408,Remove forced line breaks from changelog entries,xadupre,2026-11-16T17:49:39Z,1,0,0,0,0,0,0,0,0,0,0,0,29,86,2
+407,Bump extension version to 0.3.2,xadupre,2026-11-16T17:06:14Z,2,0,0,0,0,0,0,0,0,0,0,0,4,4,3
+405,Refresh viewer documentation and screenshots,xadupre,2026-11-16T17:05:59Z,3,0,0,0,0,0,0,0,0,0,0,0,149,266,17
+404,Group Dependabot updates and check monthly,xadupre,2026-11-16T17:05:17Z,1,0,0,0,0,0,0,0,0,0,0,0,21,3,1
+403,"Update myst-parser requirement from <6,>=5.1 to >=5.2.0,<6 in /docs",dependabot[bot],2026-11-16T16:03:30Z,1,0,0,0,0,0,0,0,0,0,0,0,1,1,1
+401,Bump prettier from 3.9.10 to 3.10.1,dependabot[bot],2026-11-16T15:50:33Z,1,0,0,0,0,0,0,0,0,0,0,0,5,5,2
+402,Bump fast-xml-parser from 5.12.0 to 5.12.1,dependabot[bot],2026-11-16T15:49:24Z,1,0,0,0,0,0,0,0,0,0,0,0,9,9,2
+400,Bump jsdom from 31.0.0 to 31.0.1,dependabot[bot],2026-11-16T15:23:40Z,1,0,0,0,0,0,0,0,0,0,0,0,5,5,2
+399,Fix VS Code release packaging and bump version to 0.3.1,xadupre,2026-11-16T15:16:51Z,2,0,0,0,0,0,0,0,0,0,0,0,26,12,5
+398,Render changelog as Markdown,xadupre,2026-11-16T15:16:25Z,5,0,0,0,0,0,0,0,0,0,0,0,52,31,6
+397,Update 0.3.0 changelog with recent features and release fixes,xadupre,2026-11-16T14:39:28Z,2,0,0,0,0,0,0,0,0,0,0,0,26,0,1
+388,Align opset and IR versions before model comparison,xadupre,2026-11-16T13:57:31Z,3,2,1,0,0,0,0,0,0,0,0,0,151,2,4
+395,Update onnx-light and onnx-light-cpu to 0.2.8,xadupre,2026-11-16T13:18:25Z,3,2,1,0,0,0,0,0,0,0,0,0,182,52,9

@@ -1,0 +1,2 @@
+job_id,run_id,workflow,job_name,status,conclusion,started_at,completed_at,duration_seconds,head_sha
+130100691698,42893577062,ReproducibleBuild,windows (repro-build1) / build (cp312-win_amd64),completed,success,2026-11-10T20:16:02Z,2026-11-10T20:23:32Z,450,223902b08d4a0df9be36abe676256f9743e508d8

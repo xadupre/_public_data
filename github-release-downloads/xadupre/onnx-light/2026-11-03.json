@@ -1,0 +1,159 @@
+{
+  "date": "2026-11-03",
+  "repository": "xadupre/onnx-light",
+  "observed": true,
+  "releases": {
+    "432426671": {
+      "tag": "0.2.5",
+      "published_at": "2026-11-03T08:18:12Z",
+      "prerelease": false
+    },
+    "433327287": {
+      "tag": "0.2.6",
+      "published_at": "2026-11-03T23:23:05Z",
+      "prerelease": false
+    }
+  },
+  "assets": {
+    "691683818": {
+      "downloads": 89
+    },
+    "691683823": {
+      "downloads": 5
+    },
+    "701446501": {
+      "downloads": 11
+    },
+    "701459392": {
+      "downloads": 15
+    },
+    "701524156": {
+      "downloads": 2
+    },
+    "701581426": {
+      "downloads": 70
+    },
+    "701581431": {
+      "downloads": 22
+    },
+    "701581434": {
+      "downloads": 44
+    },
+    "701806010": {
+      "downloads": 4
+    },
+    "701806011": {
+      "downloads": 2
+    },
+    "701806012": {
+      "downloads": 11
+    },
+    "701920882": {
+      "downloads": 2
+    },
+    "701920883": {
+      "downloads": 10
+    },
+    "701920886": {
+      "downloads": 3
+    },
+    "704890767": {
+      "release_id": "432426671"
+    },
+    "704891793": {
+      "release_id": "432426671"
+    },
+    "704901604": {
+      "release_id": "432426671"
+    },
+    "704907330": {
+      "release_id": "432426671"
+    },
+    "704907849": {
+      "release_id": "432426671",
+      "downloads": 3
+    },
+    "704945937": {
+      "release_id": "432426671"
+    },
+    "704945943": {
+      "release_id": "432426671"
+    },
+    "704952668": {
+      "release_id": "432426671"
+    },
+    "704952669": {
+      "release_id": "432426671"
+    },
+    "704955697": {
+      "release_id": "432426671",
+      "downloads": 1
+    },
+    "704955699": {
+      "release_id": "432426671"
+    },
+    "705041709": {
+      "release_id": "432426671",
+      "downloads": 3
+    },
+    "705041710": {
+      "release_id": "432426671",
+      "downloads": 3
+    },
+    "705041711": {
+      "release_id": "432426671",
+      "downloads": 3
+    },
+    "705078152": {
+      "release_id": "432426671",
+      "downloads": 6
+    },
+    "705078153": {
+      "release_id": "432426671",
+      "downloads": 43
+    },
+    "705078156": {
+      "release_id": "432426671",
+      "downloads": 49
+    },
+    "705302606": {
+      "release_id": "432426671",
+      "downloads": 2
+    },
+    "705302607": {
+      "release_id": "432426671",
+      "downloads": 2
+    },
+    "705302608": {
+      "release_id": "432426671",
+      "downloads": 2
+    },
+    "705326878": {
+      "release_id": "432426671",
+      "downloads": 2
+    },
+    "705326882": {
+      "release_id": "432426671",
+      "downloads": 2
+    },
+    "705326883": {
+      "release_id": "432426671",
+      "downloads": 18
+    },
+    "705371347": {
+      "release_id": "432426671",
+      "downloads": 14
+    },
+    "705371349": {
+      "release_id": "432426671",
+      "downloads": 2
+    },
+    "705371352": {
+      "release_id": "432426671",
+      "downloads": 2
+    }
+  },
+  "removed_assets": [],
+  "removed_releases": [],
+  "total": 18583
+}

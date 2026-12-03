@@ -1,0 +1,7 @@
+job_id,run_id,workflow,job_name,status,conclusion,started_at,completed_at,duration_seconds,head_sha
+112041225401,37392680496,Test source distribution build,"test_sdist (windows-latest, 3.11)",completed,success,2026-10-06T00:11:37Z,2026-10-06T00:35:04Z,1407,2c4eb821e2cf9feae72fa933fe6d901a97242b63
+115065094206,38326125764,Test source distribution build,"test_sdist (windows-latest, 3.11)",completed,success,2026-10-13T00:12:57Z,2026-10-13T00:26:16Z,799,2aa4765fa3f7fb2626773683b797540e5ff171b0
+118378904262,39346085472,Test source distribution build,"test_sdist (windows-latest, 3.11)",completed,success,2026-10-20T00:10:48Z,2026-10-20T00:35:45Z,1497,18fb3cfb3b7b2c3f3b05ba9bd3829333432c095d
+121927134761,40424608452,Test source distribution build,"test_sdist (windows-latest, 3.11)",completed,success,2026-10-27T00:09:54Z,2026-10-27T00:33:00Z,1386,3646b038c23824207d064d8625a908b1bf8710f4
+125636427458,41550447067,Test source distribution build,"test_sdist (windows-latest, 3.11)",completed,success,2026-11-03T00:06:43Z,2026-11-03T00:30:52Z,1449,5f32f1e0466a4a0543661a1739da5d327e4dfe9c
+129530521833,42725661907,Test source distribution build,"test_sdist (windows-latest, 3.11)",completed,success,2026-11-10T00:06:04Z,2026-11-10T00:23:45Z,1061,5c5d89eae1b42e41e484609a2e4d7e11c97b888c

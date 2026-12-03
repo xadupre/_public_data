@@ -1,0 +1,202 @@
+{
+  "date": "2026-11-02",
+  "repository": "xadupre/onnx-light",
+  "observed": true,
+  "releases": {
+    "430949198": {
+      "tag": "0.2.4",
+      "published_at": "2026-11-02T00:15:43Z",
+      "prerelease": false
+    },
+    "431338733": {
+      "tag": "0.2.4.1",
+      "published_at": "2026-11-02T10:41:48Z",
+      "prerelease": false
+    }
+  },
+  "assets": {
+    "682591747": {
+      "downloads": 5
+    },
+    "682591749": {
+      "downloads": 1
+    },
+    "691557464": {
+      "downloads": 44
+    },
+    "691568465": {
+      "downloads": 37
+    },
+    "691596115": {
+      "downloads": 37
+    },
+    "691683818": {
+      "downloads": 203
+    },
+    "691683819": {
+      "downloads": 3
+    },
+    "691683823": {
+      "downloads": 16
+    },
+    "691904958": {
+      "downloads": 37
+    },
+    "691929886": {
+      "downloads": 37
+    },
+    "699960977": {
+      "release_id": "430949198",
+      "downloads": 1
+    },
+    "699963081": {
+      "release_id": "430949198",
+      "downloads": 2
+    },
+    "699968097": {
+      "release_id": "430949198",
+      "downloads": 1
+    },
+    "699970614": {
+      "release_id": "430949198",
+      "downloads": 1
+    },
+    "699991806": {
+      "release_id": "430949198",
+      "downloads": 1
+    },
+    "699991807": {
+      "release_id": "430949198",
+      "downloads": 1
+    },
+    "700000350": {
+      "release_id": "430949198",
+      "downloads": 1
+    },
+    "700011351": {
+      "release_id": "430949198",
+      "downloads": 1
+    },
+    "700011355": {
+      "release_id": "430949198",
+      "downloads": 1
+    },
+    "700016124": {
+      "release_id": "430949198",
+      "downloads": 1
+    },
+    "700016125": {
+      "release_id": "430949198",
+      "downloads": 1
+    },
+    "700086355": {
+      "release_id": "430949198",
+      "downloads": 1
+    },
+    "700086358": {
+      "release_id": "430949198",
+      "downloads": 1
+    },
+    "700086359": {
+      "release_id": "430949198",
+      "downloads": 1
+    },
+    "701446501": {
+      "release_id": "431338733",
+      "downloads": 1
+    },
+    "701449159": {
+      "release_id": "431338733"
+    },
+    "701459392": {
+      "release_id": "431338733",
+      "downloads": 2
+    },
+    "701471979": {
+      "release_id": "431338733"
+    },
+    "701471982": {
+      "release_id": "431338733"
+    },
+    "701480664": {
+      "release_id": "431338733"
+    },
+    "701499364": {
+      "release_id": "431338733"
+    },
+    "701524146": {
+      "release_id": "431338733"
+    },
+    "701524156": {
+      "release_id": "431338733"
+    },
+    "701534166": {
+      "release_id": "431338733"
+    },
+    "701534169": {
+      "release_id": "431338733"
+    },
+    "701581426": {
+      "release_id": "431338733",
+      "downloads": 14
+    },
+    "701581431": {
+      "release_id": "431338733",
+      "downloads": 3
+    },
+    "701581434": {
+      "release_id": "431338733",
+      "downloads": 13
+    },
+    "701595896": {
+      "release_id": "431338733",
+      "downloads": 2
+    },
+    "701595900": {
+      "release_id": "431338733",
+      "downloads": 2
+    },
+    "701595906": {
+      "release_id": "431338733",
+      "downloads": 2
+    },
+    "701745746": {
+      "release_id": "431338733",
+      "downloads": 2
+    },
+    "701745748": {
+      "release_id": "431338733",
+      "downloads": 2
+    },
+    "701745750": {
+      "release_id": "431338733",
+      "downloads": 2
+    },
+    "701806010": {
+      "release_id": "431338733",
+      "downloads": 4
+    },
+    "701806011": {
+      "release_id": "431338733",
+      "downloads": 2
+    },
+    "701806012": {
+      "release_id": "431338733",
+      "downloads": 3
+    },
+    "701920882": {
+      "release_id": "431338733"
+    },
+    "701920883": {
+      "release_id": "431338733",
+      "downloads": 1
+    },
+    "701920886": {
+      "release_id": "431338733",
+      "downloads": 1
+    }
+  },
+  "removed_assets": [],
+  "removed_releases": [],
+  "total": 18136
+}

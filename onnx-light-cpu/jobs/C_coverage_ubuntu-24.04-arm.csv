@@ -1,0 +1,9 @@
+job_id,run_id,workflow,job_name,status,conclusion,started_at,completed_at,duration_seconds,head_sha
+99469352116,33386216821,cpp-coverage-weekly,C++ coverage (ubuntu-24.04-arm),completed,success,2026-08-31T11:16:56Z,2026-08-31T11:18:19Z,83,8ecebeb8b83bef02ae3f3935926f27be619073be
+101698891023,34108460624,cpp-coverage-weekly,C++ coverage (ubuntu-24.04-arm),completed,success,2026-09-07T09:53:02Z,2026-09-07T09:54:36Z,94,730cfc019a78084cf94c4a85f6955ac289633297
+103937883807,34832191618,cpp-coverage-weekly,C++ coverage (ubuntu-24.04-arm),completed,success,2026-09-14T10:14:52Z,2026-09-14T10:16:37Z,105,e2defa279d2992eff31c472ca19db6b3b5e42faf
+106296478547,35588218978,cpp-coverage-weekly,C++ coverage (ubuntu-24.04-arm),completed,success,2026-09-21T10:20:43Z,2026-09-21T10:22:57Z,134,5c19e55b75050fde3062fc87ae4d348aaa478c7d
+108904769179,36415247722,cpp-coverage-weekly,C++ coverage (ubuntu-24.04-arm),completed,success,2026-09-28T11:22:30Z,2026-09-28T11:25:31Z,181,45e3290dd6b1e679edad3b3cda731e9f5a27c72d
+111750981807,37306378812,cpp-coverage-weekly,C++ coverage (ubuntu-24.04-arm),completed,success,2026-10-05T11:58:36Z,2026-10-05T12:01:44Z,188,299db90620e13786ea082538f33d18c7d20dec32
+114814610088,38250300983,cpp-coverage-weekly,C++ coverage (ubuntu-24.04-arm),completed,success,2026-10-12T12:38:49Z,2026-10-12T12:41:58Z,189,d5cf5a84ac1a36c7aac5b832948490803bbcbe03
+118009853979,39237432649,cpp-coverage-weekly,C++ coverage (ubuntu-24.04-arm),completed,success,2026-10-19T10:26:20Z,2026-10-19T10:30:30Z,250,1bc65c45212a8d72b72301d78fac0f46483ffe8d

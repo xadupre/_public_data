@@ -1,0 +1,2 @@
+job_id,run_id,workflow,job_name,status,conclusion,started_at,completed_at,duration_seconds,head_sha
+129268532003,42648605473,Update Pixi dependencies,update,completed,failure,2026-11-09T15:50:01Z,2026-11-09T15:50:19Z,18,30d1830e2da5f10fb626b75741f6b20ec7e60259

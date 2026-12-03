@@ -1,0 +1,2 @@
+job_id,run_id,workflow,job_name,status,conclusion,started_at,completed_at,duration_seconds,head_sha
+130103457935,42893577062,ReproducibleBuild,linux (repro-build2) / build (cp312-manylinux_x86_64),completed,success,2026-11-10T20:20:49Z,2026-11-10T20:26:01Z,312,223902b08d4a0df9be36abe676256f9743e508d8

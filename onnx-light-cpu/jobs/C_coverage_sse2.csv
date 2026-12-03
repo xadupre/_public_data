@@ -1,0 +1,4 @@
+job_id,run_id,workflow,job_name,status,conclusion,started_at,completed_at,duration_seconds,head_sha
+121526354235,40309338375,cpp-coverage-weekly,C++ coverage (sse2),completed,success,2026-10-26T10:41:25Z,2026-10-26T10:48:47Z,442,7e2eba0f41d37fd0851ad1b037d19e8898a12de7
+125290047384,41449214166,cpp-coverage-weekly,C++ coverage (sse2),completed,success,2026-11-02T13:00:15Z,2026-11-02T13:13:21Z,786,1964fba14c320c0ffeb91b7a372b11befe07dfde
+129190661708,42626225967,cpp-coverage-weekly,C++ coverage (sse2),completed,success,2026-11-09T13:31:40Z,2026-11-09T13:43:08Z,688,dee394b6cc4e80841225c6e25b36ede8870990d8

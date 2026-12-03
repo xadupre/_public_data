@@ -1,0 +1,11 @@
+job_id,run_id,workflow,job_name,status,conclusion,started_at,completed_at,duration_seconds,head_sha
+101895389581,34172506940,Test source distribution build,"test_sdist (ubuntu-24.04, 3.12)",completed,success,2026-09-08T00:11:24Z,2026-09-08T00:18:40Z,436,5e5fedc04d4500f576b1e8f5fe2c5213e8f751e0
+104201708278,34912123152,Test source distribution build,"test_sdist (ubuntu-24.04, 3.12)",completed,success,2026-09-15T00:11:18Z,2026-09-15T00:21:17Z,599,c3b48137bc56203c7435fe4cad0a091991c349a1
+106566786262,35670870884,Test source distribution build,"test_sdist (ubuntu-24.04, 3.12)",completed,success,2026-09-22T00:11:07Z,2026-09-22T00:21:08Z,601,1b7ae64f88bafb30cef74f4e9174aa8f73ec97f8
+109194575236,36501940550,Test source distribution build,"test_sdist (ubuntu-24.04, 3.12)",completed,success,2026-09-29T00:12:35Z,2026-09-29T00:19:41Z,426,66962871fe5e4f495e23c52ba4fa7764d85a6915
+112041225039,37392680496,Test source distribution build,"test_sdist (ubuntu-24.04, 3.12)",completed,success,2026-10-06T00:11:37Z,2026-10-06T00:18:46Z,429,2c4eb821e2cf9feae72fa933fe6d901a97242b63
+115065094074,38326125764,Test source distribution build,"test_sdist (ubuntu-24.04, 3.12)",completed,success,2026-10-13T00:12:57Z,2026-10-13T00:22:25Z,568,2aa4765fa3f7fb2626773683b797540e5ff171b0
+118378904585,39346085472,Test source distribution build,"test_sdist (ubuntu-24.04, 3.12)",completed,success,2026-10-20T00:10:48Z,2026-10-20T00:20:13Z,565,18fb3cfb3b7b2c3f3b05ba9bd3829333432c095d
+121927134593,40424608452,Test source distribution build,"test_sdist (ubuntu-24.04, 3.12)",completed,success,2026-10-27T00:09:54Z,2026-10-27T00:17:19Z,445,3646b038c23824207d064d8625a908b1bf8710f4
+125636427572,41550447067,Test source distribution build,"test_sdist (ubuntu-24.04, 3.12)",completed,success,2026-11-03T00:06:43Z,2026-11-03T00:16:47Z,604,5f32f1e0466a4a0543661a1739da5d327e4dfe9c
+129530521464,42725661907,Test source distribution build,"test_sdist (ubuntu-24.04, 3.12)",completed,success,2026-11-10T00:06:03Z,2026-11-10T00:12:22Z,379,5c5d89eae1b42e41e484609a2e4d7e11c97b888c

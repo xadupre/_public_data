@@ -1,0 +1,60 @@
+{
+  "latest": [
+    {
+      "number": 6007,
+      "title": "Support GCC 13 and GCC 15 with portable OptionalString comparisons",
+      "user": "xadupre",
+      "created_at": "2026-11-18T10:10:29Z"
+    },
+    {
+      "number": 6005,
+      "title": "Clarify EncodedValueProto semantics for Pack/Unpack",
+      "user": "xadupre",
+      "created_at": "2026-11-17T22:52:55Z"
+    },
+    {
+      "number": 6003,
+      "title": "Add GeGLU opset 29 support from ONNX #8266",
+      "user": "xadupre",
+      "created_at": "2026-11-17T20:25:54Z"
+    },
+    {
+      "number": 5997,
+      "title": "WIP: Structural repeated-layer extraction",
+      "user": "xadupre",
+      "created_at": "2026-11-17T15:59:27Z"
+    }
+  ],
+  "oldest": [
+    {
+      "number": 5997,
+      "title": "WIP: Structural repeated-layer extraction",
+      "user": "xadupre",
+      "created_at": "2026-11-17T15:59:27Z"
+    },
+    {
+      "number": 6003,
+      "title": "Add GeGLU opset 29 support from ONNX #8266",
+      "user": "xadupre",
+      "created_at": "2026-11-17T20:25:54Z"
+    },
+    {
+      "number": 6005,
+      "title": "Clarify EncodedValueProto semantics for Pack/Unpack",
+      "user": "xadupre",
+      "created_at": "2026-11-17T22:52:55Z"
+    },
+    {
+      "number": 6007,
+      "title": "Support GCC 13 and GCC 15 with portable OptionalString comparisons",
+      "user": "xadupre",
+      "created_at": "2026-11-18T10:10:29Z"
+    }
+  ],
+  "ages_days": [
+    0.8944147219212963,
+    0.7093799996990741,
+    0.6072850922916666,
+    0.13675268488425926
+  ]
+}

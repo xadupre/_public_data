@@ -1,0 +1,5 @@
+job_id,run_id,workflow,job_name,status,conclusion,started_at,completed_at,duration_seconds,head_sha
+101895389615,34172506940,Test source distribution build,"test_sdist (windows-latest, 3.10)",completed,success,2026-09-08T00:11:25Z,2026-09-08T00:35:34Z,1449,5e5fedc04d4500f576b1e8f5fe2c5213e8f751e0
+104201708399,34912123152,Test source distribution build,"test_sdist (windows-latest, 3.10)",completed,success,2026-09-15T00:11:19Z,2026-09-15T00:34:58Z,1419,c3b48137bc56203c7435fe4cad0a091991c349a1
+106566786036,35670870884,Test source distribution build,"test_sdist (windows-latest, 3.10)",completed,success,2026-09-22T00:11:06Z,2026-09-22T00:33:26Z,1340,1b7ae64f88bafb30cef74f4e9174aa8f73ec97f8
+109194575268,36501940550,Test source distribution build,"test_sdist (windows-latest, 3.10)",completed,success,2026-09-29T00:12:35Z,2026-09-29T00:30:11Z,1056,66962871fe5e4f495e23c52ba4fa7764d85a6915

@@ -1,0 +1,11 @@
+job_id,run_id,workflow,job_name,status,conclusion,started_at,completed_at,duration_seconds,head_sha
+101895389708,34172506940,Test source distribution build,"test_sdist (windows-latest, 3.13)",completed,success,2026-09-08T00:11:25Z,2026-09-08T00:34:55Z,1410,5e5fedc04d4500f576b1e8f5fe2c5213e8f751e0
+104201708666,34912123152,Test source distribution build,"test_sdist (windows-latest, 3.13)",completed,success,2026-09-15T00:11:17Z,2026-09-15T00:33:19Z,1322,c3b48137bc56203c7435fe4cad0a091991c349a1
+106566786268,35670870884,Test source distribution build,"test_sdist (windows-latest, 3.13)",completed,success,2026-09-22T00:11:06Z,2026-09-22T00:34:58Z,1432,1b7ae64f88bafb30cef74f4e9174aa8f73ec97f8
+109194574890,36501940550,Test source distribution build,"test_sdist (windows-latest, 3.13)",completed,success,2026-09-29T00:12:35Z,2026-09-29T00:34:28Z,1313,66962871fe5e4f495e23c52ba4fa7764d85a6915
+112041225365,37392680496,Test source distribution build,"test_sdist (windows-latest, 3.13)",completed,success,2026-10-06T00:11:37Z,2026-10-06T00:35:19Z,1422,2c4eb821e2cf9feae72fa933fe6d901a97242b63
+115065093856,38326125764,Test source distribution build,"test_sdist (windows-latest, 3.13)",completed,success,2026-10-13T00:12:57Z,2026-10-13T00:37:17Z,1460,2aa4765fa3f7fb2626773683b797540e5ff171b0
+118378904351,39346085472,Test source distribution build,"test_sdist (windows-latest, 3.13)",completed,success,2026-10-20T00:10:48Z,2026-10-20T00:29:46Z,1138,18fb3cfb3b7b2c3f3b05ba9bd3829333432c095d
+121927134633,40424608452,Test source distribution build,"test_sdist (windows-latest, 3.13)",completed,success,2026-10-27T00:09:54Z,2026-10-27T00:32:55Z,1381,3646b038c23824207d064d8625a908b1bf8710f4
+125636427068,41550447067,Test source distribution build,"test_sdist (windows-latest, 3.13)",completed,success,2026-11-03T00:06:43Z,2026-11-03T00:20:31Z,828,5f32f1e0466a4a0543661a1739da5d327e4dfe9c
+129530522040,42725661907,Test source distribution build,"test_sdist (windows-latest, 3.13)",completed,success,2026-11-10T00:06:04Z,2026-11-10T00:24:06Z,1082,5c5d89eae1b42e41e484609a2e4d7e11c97b888c

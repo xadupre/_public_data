@@ -1,0 +1,2 @@
+job_id,run_id,workflow,job_name,status,conclusion,started_at,completed_at,duration_seconds,head_sha
+133325424928,43874947342,python-coverage-weekly,python-coverage,completed,success,2026-11-16T13:22:30Z,2026-11-16T13:33:05Z,635,f904d76e8948504b08af59efb1690a084f8e2d10
