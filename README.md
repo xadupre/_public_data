@@ -4,8 +4,24 @@ Data recorders migrated from `xadupre/xadupre.github.io`. They now write directl
 to this repository, without a checkout of `cache_data`. Existing CSV and JSON
 paths and formats are preserved.
 
-The `record_*.yml` workflows in `.github/workflows` run on their weekly schedules
-and can also be started manually by the repository owner, on `main` only.
+Most `record_*.yml` workflows in `.github/workflows` run weekly. The GitHub
+stars, GitHub release downloads, VS Code downloads, and ollama/onnx/sglang/vllm
+PR activity workflows run daily at their original UTC times. All can also be
+started manually by the repository owner, on `main` only.
+
+The stars and release-download collectors check out `xadupre.github.io` read-only
+to discover repositories from `index.html`; the VS Code collector reads the
+website's `assets/vscode-extensions.json` as its single extension list. For local
+collection, pass `--home PATH` for discovery or `--extensions PATH` for VS Code.
+They write `github-stars.json`, `vscode-downloads.json`, and
+`github-release-downloads/` at this repository's root. The first two files will
+be created on their first successful runs if no earlier history is available.
+
+Some projects in the existing release-download index have no corresponding
+per-project journals in this repository. On collection, their existing index
+totals are preserved as unobserved historical entries, with a warning; missing
+per-asset historical counts cannot be reconstructed. A partially present project
+history remains an error.
 
 Two comparative benchmarks are included:
 
@@ -26,11 +42,11 @@ Build jobs have read-only GitHub permissions, do not persist checkout
 credentials and never receive `BOT_TOKEN`. They upload only their declared data
 outputs. A separate, reusable publication job checks out trusted scripts from
 `main`, validates those outputs, verifies the token owner's identity, and
-commits only the declared paths. Missing credentials or conflicting updates
-fail explicitly rather than bypassing protection or overwriting newer data.
+commits only the declared paths. The seven daily collectors also reject
+publication if their declared outputs changed since collection began. Missing
+credentials or conflicting updates fail explicitly.
 
 After pushing these workflows to `main`, ensure they are enabled in Actions.
-The workflows in `xadupre.github.io` are not modified by this migration.
 
 ## Local checks
 

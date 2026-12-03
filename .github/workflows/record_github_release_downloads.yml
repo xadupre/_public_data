@@ -1,0 +1,70 @@
+name: DATA GitHub release downloads
+
+on:
+  schedule:
+    - cron: "41 6 * * *"
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  record:
+    if: github.repository == 'xadupre/_public_data' && github.ref == 'refs/heads/main' && (github.event_name == 'schedule' || github.actor == github.repository_owner)
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    outputs:
+      base-revision: ${{ steps.checkout_data.outputs.commit }}
+    steps:
+      - name: Checkout data repository
+        id: checkout_data
+        uses: actions/checkout@v7
+        with:
+          ref: main
+          path: data
+          persist-credentials: false
+      - name: Checkout website for repository discovery
+        uses: actions/checkout@v7
+        with:
+          repository: xadupre/xadupre.github.io
+          ref: main
+          path: site
+          persist-credentials: false
+      - name: Set up Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - name: Record GitHub release downloads
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python -u data/scripts/record_github_release_downloads.py --home site/index.html
+      - name: Stage data outputs
+        env:
+          DATA_PATHS: |
+            github-release-downloads/index.json
+            github-release-downloads/*/*/*.json
+        run: |
+          python data/scripts/sync_data.py stage data "$RUNNER_TEMP/data-update" --paths "$DATA_PATHS"
+      - name: Upload data outputs
+        uses: actions/upload-artifact@v4
+        with:
+          name: data-update
+          path: ${{ runner.temp }}/data-update/
+          if-no-files-found: error
+          retention-days: 7
+  publish:
+    needs: record
+    if: github.repository == 'xadupre/_public_data' && github.ref == 'refs/heads/main' && (github.event_name == 'schedule' || github.actor == github.repository_owner)
+    uses: ./.github/workflows/publish_data.yml
+    with:
+      data-paths: |
+        github-release-downloads/index.json
+        github-release-downloads/*/*/*.json
+      base-revision: ${{ needs.record.outputs.base-revision }}
+      message: Update GitHub release downloads
+    secrets:
+      BOT_TOKEN: ${{ secrets.BOT_TOKEN }}

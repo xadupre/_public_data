@@ -9,6 +9,9 @@ on:
       message:
         type: string
         required: true
+      base-revision:
+        type: string
+        required: false
     secrets:
       BOT_TOKEN:
         required: true
@@ -37,6 +40,35 @@ jobs:
         uses: actions/setup-python@v7
         with:
           python-version: "3.12"
+
+      - name: Reject data changed since collection
+        if: ${{ inputs.base-revision != '' }}
+        env:
+          BASE_REVISION: ${{ inputs.base-revision }}
+          DATA_PATHS: ${{ inputs.data-paths }}
+        run: |
+          if [[ ! "$BASE_REVISION" =~ ^[0-9a-f]{40}$ ]]; then
+            echo "::error::Invalid collection base revision."
+            exit 1
+          fi
+          if ! git -C data merge-base --is-ancestor "$BASE_REVISION" HEAD; then
+            echo "::error::Collection base is not an ancestor of main."
+            exit 1
+          fi
+          pathspecs=()
+          while IFS= read -r path; do
+            if [[ -n "$path" ]]; then
+              pathspecs+=(":(glob)$path")
+            fi
+          done <<< "$DATA_PATHS"
+          if (( ${#pathspecs[@]} == 0 )); then
+            echo "::error::No data paths declared."
+            exit 1
+          fi
+          if ! git -C data diff --quiet "$BASE_REVISION" HEAD -- "${pathspecs[@]}"; then
+            echo "::error::Data changed since collection; rerun without overwriting it."
+            exit 1
+          fi
 
       - name: Download data outputs
         uses: actions/download-artifact@v4

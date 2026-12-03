@@ -9,11 +9,14 @@ from pathlib import Path, PurePosixPath
 import re
 import shutil
 
+ROOT_DATA_FILES = {"github-stars.json", "vscode-downloads.json"}
+
 
 def validate_path(path: PurePosixPath) -> None:
     if (
         path.is_absolute()
-        or len(path.parts) < 2
+        or not path.parts
+        or (len(path.parts) == 1 and path.name not in ROOT_DATA_FILES)
         or path.parts[0] in {"scripts", "tests"}
         or any(
             not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9_.-]*", part) for part in path.parts

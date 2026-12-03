@@ -1,0 +1,289 @@
+from __future__ import annotations
+
+import csv
+import datetime as dt
+import json
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+from pathlib import Path
+import threading
+from urllib.parse import parse_qs, urlsplit
+
+import pytest
+
+import record_github_release_downloads as releases
+import record_github_stars as stars
+import record_pr_activity as pr_activity
+import record_vscode_downloads as vscode
+
+
+@pytest.fixture
+def api():
+    state = {"downloads": 10, "stars": 12, "installs": 30, "requests": []}
+
+    class Handler(BaseHTTPRequestHandler):
+        def send_json(self, payload):
+            body = json.dumps(payload).encode()
+            self.send_response(200)
+            self.send_header("Content-Type", "application/json")
+            self.send_header("Content-Length", str(len(body)))
+            self.end_headers()
+            self.wfile.write(body)
+
+        def do_GET(self):
+            url = urlsplit(self.path)
+            state["requests"].append(self.path)
+            if url.path == "/users/xadupre/repos":
+                self.send_json(
+                    [
+                        {
+                            "full_name": "xadupre/onnx-light-dynamic",
+                            "name": "onnx-light-dynamic",
+                            "private": False,
+                        }
+                    ]
+                )
+            elif url.path.endswith("/releases"):
+                self.send_json(
+                    [
+                        {
+                            "id": 1,
+                            "tag_name": "v1",
+                            "draft": False,
+                            "prerelease": False,
+                            "published_at": "2020-01-01T00:00:00Z",
+                            "assets": [
+                                {
+                                    "id": 42,
+                                    "name": "wheel.whl",
+                                    "state": "uploaded",
+                                    "download_count": state["downloads"],
+                                }
+                            ],
+                        }
+                    ]
+                )
+            elif url.path.endswith("/pulls"):
+                pulls = (
+                    [
+                        {
+                            "number": 42,
+                            "title": "Fix",
+                            "user": {"login": "contributor"},
+                            "created_at": "2020-01-01T00:00:00Z",
+                        }
+                    ]
+                    if parse_qs(url.query)["state"] == ["open"]
+                    else []
+                )
+                self.send_json(pulls)
+            elif url.path.startswith("/repos/"):
+                self.send_json({"stargazers_count": state["stars"]})
+            else:
+                self.send_error(404)
+
+        def do_POST(self):
+            if self.path != "/marketplace":
+                self.send_error(404)
+                return
+            request = json.loads(self.rfile.read(int(self.headers["Content-Length"])))
+            state["requests"].append(request)
+            self.send_json(
+                {
+                    "results": [
+                        {
+                            "extensions": [
+                                {
+                                    "publisher": {"publisherName": "publisher"},
+                                    "extensionName": "example",
+                                    "statistics": [
+                                        {
+                                            "statisticName": "install",
+                                            "value": state["installs"],
+                                        }
+                                    ],
+                                }
+                            ]
+                        }
+                    ]
+                }
+            )
+
+        def log_message(self, *args):
+            pass
+
+    server = ThreadingHTTPServer(("127.0.0.1", 0), Handler)
+    thread = threading.Thread(target=server.serve_forever)
+    thread.start()
+    base = f"http://127.0.0.1:{server.server_port}"
+    originals = releases.API, stars.API, pr_activity.GITHUB_API, vscode.API
+    releases.API = stars.API = pr_activity.GITHUB_API = base
+    vscode.API = base + "/marketplace"
+    try:
+        yield state
+    finally:
+        releases.API, stars.API, pr_activity.GITHUB_API, vscode.API = originals
+        server.shutdown()
+        server.server_close()
+        thread.join()
+
+
+def test_site_discovery_and_star_history(api, tmp_path):
+    home = tmp_path / "index.html"
+    home.write_text('<a href="https://github.com/other/onnx-extra">project</a>')
+    prior = {"date": "2020-01-01", "stars": {"other/onnx-extra": 2}}
+    (tmp_path / "github-stars.json").write_text(json.dumps({"history": [prior]}))
+    data = stars.record_stars(
+        str(tmp_path), home=home, now=dt.datetime(2020, 1, 2, tzinfo=dt.UTC)
+    )
+    assert data["history"][0] == prior
+    assert data["history"][1]["stars"]["other/onnx-extra"] == 12
+    assert data["history"][1]["stars"]["xadupre/onnx-light-dynamic"] == 12
+    assert json.loads((tmp_path / "github-stars.json").read_text()) == data
+    with pytest.raises(ValueError, match="--home"):
+        stars.record_stars(str(tmp_path))
+    with pytest.raises(ValueError, match="--home"):
+        releases.record_downloads(str(tmp_path))
+
+
+@pytest.mark.parametrize(
+    ("recorder", "output"),
+    [
+        (stars, "github-stars.json"),
+        (releases, "github-release-downloads/index.json"),
+    ],
+)
+def test_cli_discovers_projects_from_website_checkout(api, tmp_path, recorder, output):
+    home = tmp_path / "index.html"
+    home.write_text('<a href="https://github.com/other/onnx-extra">project</a>')
+    assert recorder.main(["--cache-dir", str(tmp_path), "--home", str(home)]) == 0
+    data = json.loads((tmp_path / output).read_text())
+    if recorder is stars:
+        assert "other/onnx-extra" in data["history"][-1]["stars"]
+    else:
+        assert any(
+            item["repository"] == "other/onnx-extra" for item in data["repositories"]
+        )
+
+
+def release_index(directory: Path, *, include_total=True):
+    repository = "owner/repo"
+    dates = ["2020-01-01", "2020-01-02"]
+    directory.mkdir()
+    data = {
+        "format": "daily-delta-v1",
+        "repositories": [
+            {
+                "repository": repository,
+                "directory": repository,
+                "total": 5,
+                "dates": dates,
+            }
+        ],
+        "history": [
+            {"date": dates[0], "totals": {repository: 3} if include_total else {}},
+            {"date": dates[1], "totals": {repository: 5}},
+        ],
+    }
+    (directory / "index.json").write_text(json.dumps(data))
+    return data
+
+
+@pytest.mark.parametrize("temporary_directory", [False, True])
+def test_missing_release_journals_preserve_totals_without_inventing_assets(
+    api, tmp_path, capsys, temporary_directory
+):
+    directory = tmp_path / "github-release-downloads"
+    previous = release_index(directory)
+    if temporary_directory:
+        project = directory / "owner/repo"
+        project.mkdir(parents=True)
+        (project / "assets.json.tmp").write_text("{}")
+    result = releases.record_downloads(
+        str(tmp_path),
+        repositories=["owner/repo"],
+        now=dt.datetime(2020, 1, 3, tzinfo=dt.UTC),
+    )
+    assert "Per-asset history is unavailable" in capsys.readouterr().out
+    assert result["history"][:2] == previous["history"]
+    project = directory / "owner/repo"
+    for day, total in (("2020-01-01", 3), ("2020-01-02", 5)):
+        row = json.loads((project / f"{day}.json").read_text())
+        assert row["total"] == total
+        assert row["observed"] is False
+        assert row["assets"] == row["releases"] == {}
+    current = json.loads((project / "2020-01-03.json").read_text())
+    assert current["observed"] is True
+    assert current["assets"]["42"]["downloads"] == 10
+    assert json.loads((project / "assets.json").read_text()) == {"42": "wheel.whl"}
+
+    old_journal = (project / "2020-01-01.json").read_bytes()
+    api["downloads"] = 12
+    releases.record_downloads(
+        str(tmp_path),
+        repositories=["owner/repo"],
+        now=dt.datetime(2020, 1, 4, tzinfo=dt.UTC),
+    )
+    assert (project / "2020-01-01.json").read_bytes() == old_journal
+    assert (
+        json.loads((project / "2020-01-04.json").read_text())["assets"]["42"][
+            "downloads"
+        ]
+        == 2
+    )
+
+
+@pytest.mark.parametrize("problem", ["partial-history", "missing-index-total"])
+def test_incomplete_release_history_fails_without_replacing_index(
+    api, tmp_path, problem
+):
+    directory = tmp_path / "github-release-downloads"
+    release_index(directory, include_total=problem != "missing-index-total")
+    if problem == "partial-history":
+        project = directory / "owner/repo"
+        project.mkdir(parents=True)
+        (project / "assets.json").write_text("{}")
+    before = (directory / "index.json").read_bytes()
+    with pytest.raises(FileNotFoundError):
+        releases.record_downloads(
+            str(tmp_path),
+            repositories=["owner/repo"],
+            now=dt.datetime(2020, 1, 3, tzinfo=dt.UTC),
+        )
+    assert (directory / "index.json").read_bytes() == before
+
+
+def test_pr_collector_preserves_previous_rows_and_writes_open_pulls(api, tmp_path):
+    path = tmp_path / "repo/pr_activity.csv"
+    previous = dict.fromkeys(pr_activity.CSV_FIELDS, "0")
+    previous["date"] = "2020-01-01T00:00:00Z"
+    previous["open_prs"] = "9"
+    pr_activity.write_snapshot(str(path), previous)
+    assert pr_activity.main(["--cache-dir", str(tmp_path), "--repo", "owner/repo"]) == 0
+    with path.open(newline="") as stream:
+        rows = list(csv.DictReader(stream))
+    assert rows[0] == previous
+    assert rows[-1]["open_prs"] == "1"
+    pulls = json.loads((path.parent / "open_pulls.json").read_text())
+    assert pulls["latest"][0]["number"] == 42
+    assert pulls["oldest"][0]["number"] == 42
+
+
+def test_vscode_collector_uses_site_configuration_and_keeps_history(api, tmp_path):
+    config = tmp_path / "extensions.json"
+    config.write_text(
+        json.dumps(
+            [{"id": "publisher.example", "name": "Example", "category": "Tools"}]
+        )
+    )
+    path = tmp_path / "vscode-downloads.json"
+    previous = {"date": "2020-01-01", "installs": {"publisher.example": 20}}
+    path.write_text(json.dumps({"history": [previous]}))
+    args = ["--cache-dir", str(tmp_path), "--extensions", str(config)]
+    assert vscode.main(args) == 0
+    api["installs"] = 31
+    assert vscode.main(args) == 0
+    data = json.loads(path.read_text())
+    assert len(data["history"]) == 2
+    assert data["history"][0] == previous
+    assert data["history"][1]["installs"] == {"publisher.example": 31}
+    assert api["requests"][0]["flags"] == 256
