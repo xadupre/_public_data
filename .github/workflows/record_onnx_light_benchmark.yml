@@ -63,7 +63,7 @@ jobs:
         id: shape_dependencies
         continue-on-error: true
         run: |
-          pip install onnx_ir "git+https://github.com/justinchuby/onnx-shape-inference.git" sympy
+          pip install onnx_ir onnx-shape-inference sympy
       - name: Build and install onnx-light from source
         env:
           SCCACHE_GHA_ENABLED: 'true'

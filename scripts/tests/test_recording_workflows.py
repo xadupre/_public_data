@@ -225,7 +225,8 @@ def test_combined_onnx_light_workflow_builds_once_and_runs_all_collectors():
     assert by_id["build_cpu"]["continue-on-error"] is True
     assert by_id["verify_cpu"]["continue-on-error"] is True
     assert "onnx_ir" in by_id["shape_dependencies"]["run"]
-    assert "onnx-shape-inference.git" in by_id["shape_dependencies"]["run"]
+    assert "onnx-shape-inference" in by_id["shape_dependencies"]["run"]
+    assert "git+" not in by_id["shape_dependencies"]["run"]
     assert "sympy" in by_id["shape_dependencies"]["run"]
     all_commands = "\n".join(step.get("run", "") for step in steps)
     assert all_commands.count("pip install ./onnx-light ") == 1
