@@ -16,6 +16,9 @@ collection, pass `--home PATH` for discovery or `--extensions PATH` for VS Code.
 They write `github-stars.json`, `vscode-downloads.json`, and
 `github-release-downloads/` at this repository's root. The first two files will
 be created on their first successful runs if no earlier history is available.
+The stars, release-download, and PR-activity collectors warn and skip
+repositories returning HTTP 404, preserving earlier history. The release index
+marks its last known entry as unavailable. Other API errors still fail.
 
 Some projects in the existing release-download index have no corresponding
 per-project journals in this repository. On collection, their existing index
@@ -26,7 +29,10 @@ history remains an error.
 Two comparative benchmarks are included:
 
 * `record_onnx_light_benchmark.yml`: ONNX Runtime, onnx-light and onnx-light-cpu
-  on the ONNX backend tests; writes `onnx-light/benchmark.json`.
+  on the ONNX backend tests; writes `onnx-light/benchmark.json`. It also records
+  shape inference, inplace, release-after and shape-tag coverage using the same
+  builds. It runs on Mondays at 07:41 UTC; successful collections can still be
+  published if another collection fails, and the run reports the failure.
 * `record_onnx_light_cpu_examples_benchmark.yml`: ONNX Runtime versus
   onnx-light-cpu on the CPU benchmark-tagged C++ tests. Each of the 12 data types
   has one weekly slot; writes `onnx-light-cpu/examples_benchmark.json`.
@@ -42,9 +48,9 @@ Build jobs have read-only GitHub permissions, do not persist checkout
 credentials and never receive `BOT_TOKEN`. They upload only their declared data
 outputs. A separate, reusable publication job checks out trusted scripts from
 `main`, validates those outputs, verifies the token owner's identity, and
-commits only the declared paths. The seven daily collectors also reject
-publication if their declared outputs changed since collection began. Missing
-credentials or conflicting updates fail explicitly.
+commits only the declared paths. The seven daily collectors and the combined
+onnx-light workflow also reject publication if their declared outputs changed
+since collection began. Missing credentials or conflicting updates fail explicitly.
 
 After pushing these workflows to `main`, ensure they are enabled in Actions.
 

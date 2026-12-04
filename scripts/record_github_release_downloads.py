@@ -14,9 +14,10 @@ import gzip
 import json
 import os
 import re
+import urllib.error
 from pathlib import Path
 
-from github_api import fetch_pages
+from github_api import fetch_pages, warn_if_repository_unavailable
 
 API = "https://api.github.com"
 ROOT = Path(__file__).resolve().parents[1]
@@ -207,9 +208,20 @@ def record_downloads(
     if not selected:
         raise RuntimeError("No ONNX repositories selected")
     current = []
+    unavailable = set()
     for repository in selected:
         print(f"Collecting release downloads for {repository}", flush=True)
-        current.append(collect_repository(repository, token))
+        try:
+            current.append(collect_repository(repository, token))
+        except urllib.error.HTTPError as exc:
+            url = f"{API}/repos/{repository}/releases"
+            if warn_if_repository_unavailable(exc, url, repository):
+                unavailable.add(repository)
+                continue
+            raise
+    if not current:
+        raise RuntimeError("No accessible repositories for release collection")
+    selected = [item["repository"] for item in current]
 
     legacy_path = Path(cache_dir) / "github-release-downloads.json"
     compressed_path = legacy_path.with_suffix(".json.gz")
@@ -418,18 +430,33 @@ def record_downloads(
             if not re.fullmatch(r"\d{4}-\d{2}-\d{2}", date):
                 raise ValueError(f"Invalid observation date: {date!r}")
             stage_json(project_path / f"{date}.json", entry)
+    repository_index = [
+        {
+            "repository": item["repository"],
+            "total": item["total"],
+            "directory": item["repository"],
+            "dates": dates_by_project[item["repository"]],
+        }
+        for item in current
+    ]
+    for repository in sorted(unavailable & previous_projects.keys()):
+        previous_item = previous_projects[repository]
+        repository_index.append(
+            {
+                "repository": repository,
+                "total": previous_item["total"],
+                "directory": repository,
+                "dates": dates_by_project.get(
+                    repository, previous_item.get("dates", [])
+                ),
+                "unavailable": True,
+            }
+        )
+    repository_index.sort(key=lambda item: item["repository"])
     result = {
         "format": "daily-delta-v1",
         "updated_at": updated_at,
-        "repositories": [
-            {
-                "repository": item["repository"],
-                "total": item["total"],
-                "directory": item["repository"],
-                "dates": dates_by_project[item["repository"]],
-            }
-            for item in current
-        ],
+        "repositories": repository_index,
         "history": [history[date] for date in sorted(history)],
     }
     stage_json(path, result)

@@ -6,6 +6,7 @@ import json
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 import threading
+import urllib.error
 from urllib.parse import parse_qs, urlsplit
 
 import pytest
@@ -18,7 +19,13 @@ import record_vscode_downloads as vscode
 
 @pytest.fixture
 def api():
-    state = {"downloads": 10, "stars": 12, "installs": 30, "requests": []}
+    state = {
+        "downloads": 10,
+        "stars": 12,
+        "installs": 30,
+        "requests": [],
+        "errors": {},
+    }
 
     class Handler(BaseHTTPRequestHandler):
         def send_json(self, payload):
@@ -32,6 +39,9 @@ def api():
         def do_GET(self):
             url = urlsplit(self.path)
             state["requests"].append(self.path)
+            if url.path in state["errors"]:
+                self.send_error(state["errors"][url.path])
+                return
             if url.path == "/users/xadupre/repos":
                 self.send_json(
                     [
@@ -145,6 +155,71 @@ def test_site_discovery_and_star_history(api, tmp_path):
         releases.record_downloads(str(tmp_path))
 
 
+@pytest.mark.parametrize("recorder", [stars, releases])
+def test_unavailable_repository_is_skipped(api, tmp_path, capsys, recorder):
+    kwargs = {"now": dt.datetime(2020, 1, 1, tzinfo=dt.UTC)}
+    recorder_func = (
+        recorder.record_stars if recorder is stars else recorder.record_downloads
+    )
+    recorder_func(str(tmp_path), repositories=["owner/missing"], **kwargs)
+    endpoint = "/repos/owner/missing"
+    if recorder is releases:
+        endpoint += "/releases"
+    api["errors"][endpoint] = 404
+
+    data = recorder_func(
+        str(tmp_path),
+        repositories=["owner/missing", "owner/available"],
+        now=dt.datetime(2020, 1, 2, tzinfo=dt.UTC),
+    )
+    assert "owner/missing" in capsys.readouterr().err
+    if recorder is stars:
+        assert data["history"][0]["stars"] == {"owner/missing": 12}
+        assert data["history"][1]["stars"] == {"owner/available": 12}
+    else:
+        assert data["history"][0]["totals"] == {"owner/missing": 10}
+        assert data["history"][1]["totals"] == {"owner/available": 10}
+        missing = next(
+            item
+            for item in data["repositories"]
+            if item["repository"] == "owner/missing"
+        )
+        assert missing["unavailable"] is True
+        assert missing["total"] == 10
+        assert missing["dates"] == ["2020-01-01"]
+        assert (
+            tmp_path / "github-release-downloads/owner/missing/2020-01-01.json"
+        ).exists()
+
+
+@pytest.mark.parametrize("recorder", [stars, releases])
+def test_repository_errors_do_not_publish_empty_or_partial_data(
+    api, tmp_path, recorder
+):
+    recorder_func = (
+        recorder.record_stars if recorder is stars else recorder.record_downloads
+    )
+    output = (
+        tmp_path / "github-stars.json"
+        if recorder is stars
+        else tmp_path / "github-release-downloads/index.json"
+    )
+    recorder_func(str(tmp_path), repositories=["owner/available"])
+    before = output.read_bytes()
+    endpoint = "/repos/owner/missing"
+    if recorder is releases:
+        endpoint += "/releases"
+    api["errors"][endpoint] = 404
+    with pytest.raises(RuntimeError, match="No accessible repositories"):
+        recorder_func(str(tmp_path), repositories=["owner/missing"])
+    assert output.read_bytes() == before
+
+    api["errors"][endpoint] = 403
+    with pytest.raises(urllib.error.HTTPError, match="403"):
+        recorder_func(str(tmp_path), repositories=["owner/available", "owner/missing"])
+    assert output.read_bytes() == before
+
+
 @pytest.mark.parametrize(
     ("recorder", "output"),
     [
@@ -186,6 +261,36 @@ def release_index(directory: Path, *, include_total=True):
     }
     (directory / "index.json").write_text(json.dumps(data))
     return data
+
+
+def test_unavailable_release_history_can_be_restored(api, tmp_path):
+    directory = tmp_path / "github-release-downloads"
+    previous = release_index(directory)
+    endpoint = "/repos/owner/repo/releases"
+    api["errors"][endpoint] = 404
+    result = releases.record_downloads(
+        str(tmp_path),
+        repositories=["owner/available", "owner/repo"],
+        now=dt.datetime(2020, 1, 3, tzinfo=dt.UTC),
+    )
+    missing = next(
+        item for item in result["repositories"] if item["repository"] == "owner/repo"
+    )
+    assert missing == {**previous["repositories"][0], "unavailable": True}
+    assert result["history"][:2] == previous["history"]
+
+    del api["errors"][endpoint]
+    restored = releases.record_downloads(
+        str(tmp_path),
+        repositories=["owner/repo"],
+        now=dt.datetime(2020, 1, 4, tzinfo=dt.UTC),
+    )
+    item = restored["repositories"][0]
+    assert "unavailable" not in item
+    assert item["dates"] == ["2020-01-01", "2020-01-02", "2020-01-04"]
+    row = json.loads((directory / "owner/repo/2020-01-01.json").read_text())
+    assert row["observed"] is False
+    assert row["total"] == 3
 
 
 @pytest.mark.parametrize("temporary_directory", [False, True])
@@ -266,6 +371,40 @@ def test_pr_collector_preserves_previous_rows_and_writes_open_pulls(api, tmp_pat
     pulls = json.loads((path.parent / "open_pulls.json").read_text())
     assert pulls["latest"][0]["number"] == 42
     assert pulls["oldest"][0]["number"] == 42
+
+
+def test_unavailable_pr_repository_keeps_previous_data(api, tmp_path, capsys):
+    directory = tmp_path / "repo"
+    directory.mkdir()
+    csv_path = directory / "pr_activity.csv"
+    json_path = directory / "open_pulls.json"
+    csv_path.write_text("existing,csv\n")
+    json_path.write_text('{"existing": true}\n')
+    previous_csv = csv_path.read_bytes()
+    previous_json = json_path.read_bytes()
+    api["errors"]["/repos/owner/repo/pulls"] = 404
+
+    assert pr_activity.main(["--cache-dir", str(tmp_path), "--repo", "owner/repo"]) == 0
+    assert "owner/repo" in capsys.readouterr().err
+    assert csv_path.read_bytes() == previous_csv
+    assert json_path.read_bytes() == previous_json
+
+
+def test_other_pr_api_errors_still_fail_without_replacing_data(api, tmp_path):
+    directory = tmp_path / "repo"
+    directory.mkdir()
+    csv_path = directory / "pr_activity.csv"
+    json_path = directory / "open_pulls.json"
+    csv_path.write_text("existing,csv\n")
+    json_path.write_text('{"existing": true}\n')
+    previous_csv = csv_path.read_bytes()
+    previous_json = json_path.read_bytes()
+    api["errors"]["/repos/owner/repo/pulls"] = 403
+
+    with pytest.raises(urllib.error.HTTPError, match="403"):
+        pr_activity.main(["--cache-dir", str(tmp_path), "--repo", "owner/repo"])
+    assert csv_path.read_bytes() == previous_csv
+    assert json_path.read_bytes() == previous_json
 
 
 def test_vscode_collector_uses_site_configuration_and_keeps_history(api, tmp_path):
