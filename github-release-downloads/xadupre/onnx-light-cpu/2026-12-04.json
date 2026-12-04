@@ -1,0 +1,38 @@
+{
+  "date": "2026-12-04",
+  "repository": "xadupre/onnx-light-cpu",
+  "observed": true,
+  "releases": {},
+  "assets": {
+    "612168288": {
+      "downloads": 1
+    },
+    "612170277": {
+      "downloads": 1
+    },
+    "731453691": {
+      "downloads": 3
+    },
+    "731453703": {
+      "downloads": 52
+    },
+    "731453708": {
+      "downloads": 1
+    },
+    "754541125": {
+      "downloads": 3
+    },
+    "754541127": {
+      "downloads": 137
+    },
+    "754566934": {
+      "downloads": 10
+    },
+    "754628201": {
+      "downloads": 12
+    }
+  },
+  "removed_assets": [],
+  "removed_releases": [],
+  "total": 8909
+}

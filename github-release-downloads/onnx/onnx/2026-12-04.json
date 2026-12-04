@@ -1,0 +1,29 @@
+{
+  "date": "2026-12-04",
+  "repository": "onnx/onnx",
+  "observed": true,
+  "releases": {},
+  "assets": {
+    "10733886": {
+      "downloads": 4
+    },
+    "10752993": {
+      "downloads": 2
+    },
+    "15176642": {
+      "downloads": 560
+    },
+    "28030649": {
+      "downloads": 7
+    },
+    "28030866": {
+      "downloads": 3
+    },
+    "8460273": {
+      "downloads": 3
+    }
+  },
+  "removed_assets": [],
+  "removed_releases": [],
+  "total": 36931
+}

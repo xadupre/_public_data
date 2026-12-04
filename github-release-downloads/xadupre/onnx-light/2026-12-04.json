@@ -1,0 +1,137 @@
+{
+  "date": "2026-12-04",
+  "repository": "xadupre/onnx-light",
+  "observed": true,
+  "releases": {
+    "467515343": {
+      "tag": "0.2.9",
+      "published_at": "2026-12-03T09:34:49Z",
+      "prerelease": false
+    }
+  },
+  "assets": {
+    "493802796": {
+      "downloads": 7
+    },
+    "493810486": {
+      "downloads": 2
+    },
+    "667039127": {
+      "downloads": 1
+    },
+    "667128477": {
+      "downloads": 2
+    },
+    "705078156": {
+      "downloads": 1
+    },
+    "729511103": {
+      "downloads": 1
+    },
+    "729511104": {
+      "downloads": 1
+    },
+    "729511105": {
+      "downloads": 1
+    },
+    "729602766": {
+      "downloads": 173
+    },
+    "729602767": {
+      "downloads": 345
+    },
+    "729602770": {
+      "downloads": 102
+    },
+    "729787387": {
+      "downloads": 3
+    },
+    "729787388": {
+      "downloads": 2
+    },
+    "729787389": {
+      "downloads": 1
+    },
+    "729806252": {
+      "downloads": 10
+    },
+    "729806254": {
+      "downloads": 12
+    },
+    "729806257": {
+      "downloads": 3
+    },
+    "729841345": {
+      "downloads": 10
+    },
+    "729841347": {
+      "downloads": 13
+    },
+    "729841356": {
+      "downloads": 3
+    },
+    "752614428": {
+      "downloads": 18
+    },
+    "752620113": {
+      "downloads": 1
+    },
+    "752627480": {
+      "downloads": 12
+    },
+    "752631795": {
+      "downloads": 1
+    },
+    "752664536": {
+      "downloads": 11
+    },
+    "752780439": {
+      "downloads": 1
+    },
+    "752780440": {
+      "downloads": 1
+    },
+    "752780441": {
+      "downloads": 1
+    },
+    "752787324": {
+      "downloads": 311
+    },
+    "752787325": {
+      "downloads": 49
+    },
+    "752787326": {
+      "downloads": 632
+    },
+    "752968061": {
+      "downloads": 1
+    },
+    "752968062": {
+      "downloads": 1
+    },
+    "752968066": {
+      "downloads": 1
+    },
+    "752993719": {
+      "downloads": 13
+    },
+    "752993720": {
+      "downloads": 1
+    },
+    "752993721": {
+      "downloads": 47
+    },
+    "753049173": {
+      "downloads": 32
+    },
+    "753049175": {
+      "downloads": 11
+    },
+    "753049177": {
+      "downloads": 1
+    }
+  },
+  "removed_assets": [],
+  "removed_releases": [],
+  "total": 25878
+}
