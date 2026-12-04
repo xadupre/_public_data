@@ -1,0 +1,264 @@
+{
+  "updated_at": "2026-12-04T16:31:29Z",
+  "extensions": [
+    {
+      "id": "ms-windows-ai-studio.windows-ai-studio",
+      "name": "Foundry Toolkit",
+      "category": "Tools for ONNX models"
+    },
+    {
+      "id": "vincent-templier.vscode-netron",
+      "name": "vscode-netron",
+      "category": "Tools for ONNX models"
+    },
+    {
+      "id": "battlecook.omni-viewer",
+      "name": "Omni Viewer",
+      "category": "Tools for ONNX models"
+    },
+    {
+      "id": "satabios.onnx-model-comparator",
+      "name": "ONNX Model Comparator",
+      "category": "Tools for ONNX models"
+    },
+    {
+      "id": "JackMa-Tools.onnx-model-inspector",
+      "name": "ONNX Model Inspector",
+      "category": "Tools for ONNX models"
+    },
+    {
+      "id": "satabios.fastron",
+      "name": "Fastron",
+      "category": "Tools for ONNX models"
+    },
+    {
+      "id": "satabios.qtron",
+      "name": "QTron",
+      "category": "Tools for ONNX models"
+    },
+    {
+      "id": "LiaoJianjin.remote-model-viewer",
+      "name": "Remote Model Viewer",
+      "category": "Tools for ONNX models"
+    },
+    {
+      "id": "mehrdadh.netronlink",
+      "name": "NetronLink",
+      "category": "Tools for ONNX models"
+    },
+    {
+      "id": "ReoX86.onnx-graph-preview",
+      "name": "ONNX Graph Preview",
+      "category": "Tools for ONNX models"
+    },
+    {
+      "id": "justinchuby.weights-viz",
+      "name": "Weights Viz",
+      "category": "Tools for ONNX models"
+    },
+    {
+      "id": "MariaRajabzadeh.weightscope",
+      "name": "WeightScope",
+      "category": "Tools for ONNX models"
+    },
+    {
+      "id": "hyukize.hnnx",
+      "name": "HNNX",
+      "category": "Tools for ONNX models"
+    },
+    {
+      "id": "zovo.zovo-onnx-viewer",
+      "name": "ONNX Viewer & Model Graph",
+      "category": "Tools for ONNX models"
+    },
+    {
+      "id": "AnDaoAi.yolo-labeling-vs",
+      "name": "YOLO Labeling",
+      "category": "Applications using ONNX"
+    },
+    {
+      "id": "mrniamster.noaxai",
+      "name": "NoaxAI",
+      "category": "Applications using ONNX"
+    },
+    {
+      "id": "sunxingwei.specview",
+      "name": "SpecView",
+      "category": "Applications using ONNX"
+    },
+    {
+      "id": "senssei.foundry-local-chat-provider",
+      "name": "Foundry Local Chat",
+      "category": "Applications using ONNX"
+    },
+    {
+      "id": "VirtusCo.virtus-ai-studio",
+      "name": "Virtus AI Studio",
+      "category": "Applications using ONNX"
+    },
+    {
+      "id": "GitHub.copilot-chat",
+      "name": "GitHub Copilot Chat",
+      "category": "Ollama, llama.cpp and vLLM"
+    },
+    {
+      "id": "saoudrizwan.claude-dev",
+      "name": "Cline",
+      "category": "Ollama, llama.cpp and vLLM"
+    },
+    {
+      "id": "Continue.continue",
+      "name": "Continue",
+      "category": "Ollama, llama.cpp and vLLM"
+    },
+    {
+      "id": "kilocode.Kilo-Code",
+      "name": "Kilo Code",
+      "category": "Ollama, llama.cpp and vLLM"
+    },
+    {
+      "id": "Ollama.ollama",
+      "name": "Ollama",
+      "category": "Ollama, llama.cpp and vLLM"
+    },
+    {
+      "id": "johnny-zhao.oai-compatible-copilot",
+      "name": "OAI Compatible Provider for Copilot",
+      "category": "Ollama, llama.cpp and vLLM"
+    },
+    {
+      "id": "ZooCodeOrganization.zoo-code",
+      "name": "Zoo Code",
+      "category": "Ollama, llama.cpp and vLLM"
+    },
+    {
+      "id": "10nates.ollama-autocoder",
+      "name": "Ollama Autocoder",
+      "category": "Ollama, llama.cpp and vLLM"
+    },
+    {
+      "id": "rjmacarthy.twinny",
+      "name": "twinny",
+      "category": "Ollama, llama.cpp and vLLM"
+    },
+    {
+      "id": "warm3snow.vscode-ollama",
+      "name": "VSCode Ollama",
+      "category": "Ollama, llama.cpp and vLLM"
+    },
+    {
+      "id": "ggml-org.llama-vscode",
+      "name": "llama-vscode",
+      "category": "Ollama, llama.cpp and vLLM"
+    },
+    {
+      "id": "AndrewButson.github-copilot-llm-gateway",
+      "name": "GitHub Copilot LLM Gateway",
+      "category": "Ollama, llama.cpp and vLLM"
+    },
+    {
+      "id": "selfagency.opilot",
+      "name": "Opilot",
+      "category": "Ollama, llama.cpp and vLLM"
+    },
+    {
+      "id": "ashishalex.ollama-chat",
+      "name": "Ollama Chat",
+      "category": "Ollama, llama.cpp and vLLM"
+    },
+    {
+      "id": "namdang.ollama-copilot-vscode",
+      "name": "Ollama Copilot VS Code",
+      "category": "Ollama, llama.cpp and vLLM"
+    },
+    {
+      "id": "nr-codetools.localaipilot",
+      "name": "Local AI Pilot",
+      "category": "Ollama, llama.cpp and vLLM"
+    },
+    {
+      "id": "krevas.local-model-provider",
+      "name": "Local Model Provider",
+      "category": "Ollama, llama.cpp and vLLM"
+    },
+    {
+      "id": "calgan.oai-provider",
+      "name": "OAIProvider",
+      "category": "Ollama, llama.cpp and vLLM"
+    },
+    {
+      "id": "warm3snow.vscode-ollama-modelfile",
+      "name": "VSCode Ollama Modelfile",
+      "category": "Ollama, llama.cpp and vLLM"
+    },
+    {
+      "id": "System-Sciences.vllm-copilot",
+      "name": "vLLM-Copilot",
+      "category": "Ollama, llama.cpp and vLLM"
+    },
+    {
+      "id": "coderoom.Selfcoder",
+      "name": "Selfcoder",
+      "category": "Ollama, llama.cpp and vLLM"
+    },
+    {
+      "id": "erpel-dev.llama-aio-vs",
+      "name": "Llama AIO",
+      "category": "Ollama, llama.cpp and vLLM"
+    },
+    {
+      "id": "Minato3000.llm-monitor-service",
+      "name": "LLM Monitor Service",
+      "category": "Ollama, llama.cpp and vLLM"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-04",
+      "installs": {
+        "GitHub.copilot-chat": 79571258,
+        "saoudrizwan.claude-dev": 6126633,
+        "Continue.continue": 4657326,
+        "kilocode.Kilo-Code": 1789251,
+        "ms-windows-ai-studio.windows-ai-studio": 1624921,
+        "Ollama.ollama": 407132,
+        "johnny-zhao.oai-compatible-copilot": 130356,
+        "ZooCodeOrganization.zoo-code": 128628,
+        "10nates.ollama-autocoder": 106854,
+        "rjmacarthy.twinny": 79642,
+        "warm3snow.vscode-ollama": 72905,
+        "AndrewButson.github-copilot-llm-gateway": 59558,
+        "ggml-org.llama-vscode": 59420,
+        "selfagency.opilot": 46351,
+        "vincent-templier.vscode-netron": 46272,
+        "ashishalex.ollama-chat": 41952,
+        "namdang.ollama-copilot-vscode": 25758,
+        "nr-codetools.localaipilot": 17368,
+        "AnDaoAi.yolo-labeling-vs": 5785,
+        "battlecook.omni-viewer": 4775,
+        "krevas.local-model-provider": 4454,
+        "calgan.oai-provider": 3304,
+        "System-Sciences.vllm-copilot": 2350,
+        "warm3snow.vscode-ollama-modelfile": 2211,
+        "coderoom.Selfcoder": 1740,
+        "mrniamster.noaxai": 1340,
+        "satabios.onnx-model-comparator": 1061,
+        "erpel-dev.llama-aio-vs": 564,
+        "JackMa-Tools.onnx-model-inspector": 479,
+        "sunxingwei.specview": 297,
+        "satabios.fastron": 270,
+        "satabios.qtron": 230,
+        "LiaoJianjin.remote-model-viewer": 191,
+        "senssei.foundry-local-chat-provider": 139,
+        "VirtusCo.virtus-ai-studio": 61,
+        "mehrdadh.netronlink": 53,
+        "ReoX86.onnx-graph-preview": 44,
+        "MariaRajabzadeh.weightscope": 33,
+        "justinchuby.weights-viz": 30,
+        "Minato3000.llm-monitor-service": 16,
+        "hyukize.hnnx": 13,
+        "zovo.zovo-onnx-viewer": 9
+      }
+    }
+  ]
+}
