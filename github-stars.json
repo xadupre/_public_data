@@ -1,0 +1,20 @@
+{
+  "history": [
+    {
+      "date": "2026-12-04",
+      "stars": {
+        "NVIDIA/Megatron-LM": 18617,
+        "ggml-org/llama.cpp": 137231,
+        "ollama/ollama": 189074,
+        "onnx/onnx": 21805,
+        "sgl-project/sglang": 39384,
+        "vllm-project/vllm": 98187,
+        "xadupre/onnx-light": 5,
+        "xadupre/onnx-light-cpu": 4,
+        "xadupre/yet-another-onnx-builder": 1,
+        "xadupre/yet-another-onnxruntime-extensions": 0
+      }
+    }
+  ],
+  "updated_at": "2026-12-04T11:09:37Z"
+}
