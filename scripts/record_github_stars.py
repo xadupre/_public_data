@@ -11,9 +11,10 @@ import datetime as dt
 import json
 import os
 import re
+import urllib.error
 from pathlib import Path
 
-from github_api import _request
+from github_api import _request, warn_if_repository_unavailable
 from record_github_release_downloads import API, discover_repositories
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -38,11 +39,19 @@ def record_stars(
     for repository in selected:
         if not re.fullmatch(r"[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+", repository):
             raise ValueError(f"Invalid repository: {repository!r}")
-        payload, _ = _request(f"{API}/repos/{repository}", token)
+        url = f"{API}/repos/{repository}"
+        try:
+            payload, _ = _request(url, token)
+        except urllib.error.HTTPError as exc:
+            if warn_if_repository_unavailable(exc, url, repository):
+                continue
+            raise
         count = payload.get("stargazers_count")
         if type(count) is not int or count < 0:
             raise ValueError(f"Invalid star count for {repository}: {count!r}")
         counts[repository] = count
+    if not counts:
+        raise RuntimeError("No accessible repositories for star collection")
 
     path = Path(cache_dir) / "github-stars.json"
     previous = json.loads(path.read_text(encoding="utf-8")) if path.exists() else {}

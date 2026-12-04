@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import datetime as dt
 import json
+import sys
 import time
 import urllib.error
 import urllib.request
@@ -32,6 +33,21 @@ def _format_iso(value: dt.datetime) -> str:
 
 class GitHubRateLimitError(urllib.error.HTTPError):
     """The GitHub API still rate-limits requests after bounded retries."""
+
+
+def warn_if_repository_unavailable(
+    exc: urllib.error.HTTPError, url: str, repository: str
+) -> bool:
+    """Skip a missing or inaccessible repository, but not other API failures."""
+    if exc.code != 404 or exc.url.partition("?")[0] != url:
+        return False
+    print(
+        f"WARNING: Repository {repository} is missing or inaccessible "
+        f"(HTTP 404 at {url}); skipping.",
+        file=sys.stderr,
+        flush=True,
+    )
+    return True
 
 
 def _rate_limit_delay(exc: urllib.error.HTTPError, attempt: int) -> float | None:

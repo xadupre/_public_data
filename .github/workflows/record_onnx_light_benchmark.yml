@@ -1,8 +1,8 @@
-name: DATA onnx-light and onnx-light-cpu benchmark
+name: DATA onnx-light coverage and benchmark
 on:
   workflow_dispatch: null
   schedule:
-    - cron: 13 8 * * 1
+    - cron: 41 7 * * 1
 concurrency:
   group: ${{ github.workflow }}
   cancel-in-progress: false
@@ -12,9 +12,14 @@ jobs:
   record:
     if: github.repository == 'xadupre/_public_data' && github.ref == 'refs/heads/main' && (github.event_name == 'schedule' || github.actor == github.repository_owner)
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    timeout-minutes: 240
+    outputs:
+      base-revision: ${{ steps.checkout_data.outputs.commit }}
+      data-paths: ${{ steps.stage.outputs.paths }}
+      uploaded: ${{ steps.upload.outcome }}
     steps:
       - name: Checkout data repository
+        id: checkout_data
         uses: actions/checkout@v7
         with:
           ref: main
@@ -50,7 +55,16 @@ jobs:
       - name: Configure build parallelism
         run: |
           echo "CMAKE_BUILD_PARALLEL_LEVEL=$(nproc)" >> "$GITHUB_ENV"
-      - name: Install onnx, onnxruntime and build onnx-light from source
+      - name: Install common dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install onnx onnxruntime numpy scikit-build-core nanobind
+      - name: Install shape inference dependencies
+        id: shape_dependencies
+        continue-on-error: true
+        run: |
+          pip install onnx_ir "git+https://github.com/justinchuby/onnx-shape-inference.git" sympy
+      - name: Build and install onnx-light from source
         env:
           SCCACHE_GHA_ENABLED: 'true'
         run: |
@@ -63,8 +77,6 @@ jobs:
           # package in one wheel so both extensions use the same libraries.
           # Explicitly use the regular Python ABI in both builds: nanobind
           # cannot share RuntimeContext types across regular and stable ABIs.
-          python -m pip install --upgrade pip
-          pip install onnx onnxruntime numpy scikit-build-core nanobind
           pip install ./onnx-light \
             -C cmake.define.ONNX_LIGHT_INSTALL=ON \
             -C cmake.define.ONNX_LIGHT_PYTHON_STABLE_ABI=OFF \
@@ -75,7 +87,9 @@ jobs:
           echo "CMAKE_PREFIX_PATH=${onnx_light_prefix}${CMAKE_PREFIX_PATH:+:$CMAKE_PREFIX_PATH}" >> "$GITHUB_ENV"
           echo "LD_LIBRARY_PATH=${onnx_light_prefix}/onnx_light/onnx_py:${onnx_light_prefix}/lib${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}" >> "$GITHUB_ENV"
       - name: Build and install onnx-light-cpu with the onnx-light integration
+        id: build_cpu
         working-directory: onnx-light-cpu
+        continue-on-error: true
         env:
           SCCACHE_GHA_ENABLED: 'true'
         run: |
@@ -95,6 +109,9 @@ jobs:
       - name: pip freeze
         run: pip freeze
       - name: Verify onnx-light runtime compatibility
+        id: verify_cpu
+        if: ${{ steps.build_cpu.outcome == 'success' }}
+        continue-on-error: true
         run: |
           PYTHONPATH=data/scripts python - <<'PY'
           import numpy as np
@@ -112,29 +129,99 @@ jobs:
           )
           np.testing.assert_array_equal(result, [1.0, 2.0])
           PY
+      - name: Record shape inference coverage snapshot
+        id: shape_inference
+        if: ${{ steps.shape_dependencies.outcome == 'success' }}
+        continue-on-error: true
+        timeout-minutes: 45
+        run: |
+          python -u data/scripts/record_onnx_shape_inference_coverage.py
+      - name: Record inplace metadata coverage snapshot
+        id: inplace
+        continue-on-error: true
+        timeout-minutes: 45
+        run: |
+          python -u data/scripts/record_onnx_inplace_reuse_coverage.py
+      - name: Record release-after metadata coverage snapshot
+        id: release_after
+        continue-on-error: true
+        timeout-minutes: 45
+        run: |
+          python -u data/scripts/record_onnx_release_after_coverage.py
       - name: Record benchmark snapshot
+        id: benchmark
+        if: ${{ steps.verify_cpu.outcome == 'success' }}
+        continue-on-error: true
+        timeout-minutes: 60
         run: |
           python -u data/scripts/record_onnx_light_benchmark.py
-      - name: Stage data outputs
-        env:
-          DATA_PATHS: |
-            onnx-light/benchmark.json
+      - name: Record shape-tag metadata coverage snapshot
+        id: shape_tag
+        continue-on-error: true
+        timeout-minutes: 45
         run: |
-          python data/scripts/sync_data.py stage data "$RUNNER_TEMP/data-update" --paths "$DATA_PATHS"
+          python -u data/scripts/record_onnx_shape_tag_coverage.py
+      - name: Stage data outputs
+        id: stage
+        env:
+          SHAPE_INFERENCE: ${{ steps.shape_inference.outcome }}
+          INPLACE: ${{ steps.inplace.outcome }}
+          RELEASE_AFTER: ${{ steps.release_after.outcome }}
+          BENCHMARK: ${{ steps.benchmark.outcome }}
+          SHAPE_TAG: ${{ steps.shape_tag.outcome }}
+        run: |
+          paths=()
+          if [[ "$SHAPE_INFERENCE" == success ]]; then paths+=(onnx-light/shape_inference_coverage.json); fi
+          if [[ "$INPLACE" == success ]]; then paths+=(onnx-light/inplace_reuse_coverage.json); fi
+          if [[ "$RELEASE_AFTER" == success ]]; then paths+=(onnx-light/release_after_coverage.json); fi
+          if [[ "$BENCHMARK" == success ]]; then paths+=(onnx-light/benchmark.json); fi
+          if [[ "$SHAPE_TAG" == success ]]; then paths+=(onnx-light/shape_tag_coverage.json); fi
+          if (( ${#paths[@]} == 0 )); then
+            echo "No successful collections to publish."
+            exit 0
+          fi
+          printf -v data_paths '%s\n' "${paths[@]}"
+          python data/scripts/sync_data.py stage data "$RUNNER_TEMP/data-update" --paths "$data_paths"
+          {
+            echo 'paths<<EOF'
+            printf '%s\n' "${paths[@]}"
+            echo EOF
+          } >> "$GITHUB_OUTPUT"
       - name: Upload data outputs
+        id: upload
+        if: ${{ steps.stage.outputs.paths != '' }}
         uses: actions/upload-artifact@v4
         with:
           name: data-update
           path: ${{ runner.temp }}/data-update/
           if-no-files-found: error
           retention-days: 7
+      - name: Report collection failures
+        if: >-
+          steps.shape_inference.outcome != 'success' ||
+          steps.inplace.outcome != 'success' ||
+          steps.release_after.outcome != 'success' ||
+          steps.benchmark.outcome != 'success' ||
+          steps.shape_tag.outcome != 'success'
+        env:
+          SHAPE_INFERENCE: ${{ steps.shape_inference.outcome }}
+          INPLACE: ${{ steps.inplace.outcome }}
+          RELEASE_AFTER: ${{ steps.release_after.outcome }}
+          BENCHMARK: ${{ steps.benchmark.outcome }}
+          SHAPE_TAG: ${{ steps.shape_tag.outcome }}
+        run: |
+          echo "::error::Collection results: shape inference=$SHAPE_INFERENCE, inplace=$INPLACE, release-after=$RELEASE_AFTER, benchmark=$BENCHMARK, shape-tag=$SHAPE_TAG"
+          exit 1
   publish:
     needs: record
-    if: github.repository == 'xadupre/_public_data' && github.ref == 'refs/heads/main' && (github.event_name == 'schedule' || github.actor == github.repository_owner)
+    if: >-
+      ${{ !cancelled() && needs.record.outputs.uploaded == 'success' &&
+          github.repository == 'xadupre/_public_data' && github.ref == 'refs/heads/main' &&
+          (github.event_name == 'schedule' || github.actor == github.repository_owner) }}
     uses: ./.github/workflows/publish_data.yml
     with:
-      data-paths: |
-        onnx-light/benchmark.json
-      message: Update onnx-light and onnx-light-cpu benchmark
+      data-paths: ${{ needs.record.outputs.data-paths }}
+      base-revision: ${{ needs.record.outputs.base-revision }}
+      message: Update onnx-light coverage and benchmark
     secrets:
       BOT_TOKEN: ${{ secrets.BOT_TOKEN }}

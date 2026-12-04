@@ -20,11 +20,19 @@ import csv
 import datetime as dt
 import json
 import os
+import urllib.error
 import urllib.parse
 from collections.abc import Iterator
 from pathlib import Path
 
-from github_api import GITHUB_API, _format_iso, _log, _parse_iso, _request
+from github_api import (
+    GITHUB_API,
+    _format_iso,
+    _log,
+    _parse_iso,
+    _request,
+    warn_if_repository_unavailable,
+)
 
 ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_REPO = "microsoft/onnxruntime"
@@ -255,9 +263,15 @@ def main(argv: list[str] | None = None) -> int:
         csv_path = os.path.join(args.cache_dir, repo_name, "pr_activity.csv")
         json_path = os.path.join(args.cache_dir, repo_name, "open_pulls.json")
         _log(f"collecting daily PR activity for {repo}")
-        open_pulls = list(iter_pulls(repo, "open", token))
-        now = dt.datetime.now(tz=dt.timezone.utc)
-        snapshot = collect_snapshot(repo, token, now=now, open_pulls=open_pulls)
+        try:
+            open_pulls = list(iter_pulls(repo, "open", token))
+            now = dt.datetime.now(tz=dt.timezone.utc)
+            snapshot = collect_snapshot(repo, token, now=now, open_pulls=open_pulls)
+        except urllib.error.HTTPError as exc:
+            url = f"{GITHUB_API}/repos/{repo}/pulls"
+            if not warn_if_repository_unavailable(exc, url, repo):
+                raise
+            continue
         write_snapshot(csv_path, snapshot)
         write_open_pull_tables(json_path, open_pulls, now=now)
         _log(
