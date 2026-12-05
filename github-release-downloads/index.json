@@ -1,19 +1,20 @@
 {
   "format": "daily-delta-v1",
-  "updated_at": "2026-12-04T15:24:46Z",
+  "updated_at": "2026-12-05T15:58:51Z",
   "repositories": [
     {
       "repository": "NVIDIA/Megatron-LM",
-      "total": 785349,
+      "total": 788503,
       "directory": "NVIDIA/Megatron-LM",
       "dates": [
         "2026-11-17",
-        "2026-12-04"
+        "2026-12-04",
+        "2026-12-05"
       ]
     },
     {
       "repository": "ggml-org/llama.cpp",
-      "total": 26672612,
+      "total": 27008229,
       "directory": "ggml-org/llama.cpp",
       "dates": [
         "2026-10-22",
@@ -43,7 +44,8 @@
         "2026-11-15",
         "2026-11-16",
         "2026-11-17",
-        "2026-12-04"
+        "2026-12-04",
+        "2026-12-05"
       ]
     },
     {
@@ -153,16 +155,17 @@
     },
     {
       "repository": "ollama/ollama",
-      "total": 254878455,
+      "total": 255448498,
       "directory": "ollama/ollama",
       "dates": [
         "2026-11-17",
-        "2026-12-04"
+        "2026-12-04",
+        "2026-12-05"
       ]
     },
     {
       "repository": "onnx/onnx",
-      "total": 36931,
+      "total": 36970,
       "directory": "onnx/onnx",
       "dates": [
         "2026-10-22",
@@ -192,7 +195,8 @@
         "2026-11-15",
         "2026-11-16",
         "2026-11-17",
-        "2026-12-04"
+        "2026-12-04",
+        "2026-12-05"
       ]
     },
     {
@@ -201,12 +205,13 @@
       "directory": "sgl-project/sglang",
       "dates": [
         "2026-11-17",
-        "2026-12-04"
+        "2026-12-04",
+        "2026-12-05"
       ]
     },
     {
       "repository": "vllm-project/vllm",
-      "total": 5801724,
+      "total": 5821671,
       "directory": "vllm-project/vllm",
       "dates": [
         "2026-10-22",
@@ -236,7 +241,8 @@
         "2026-11-15",
         "2026-11-16",
         "2026-11-17",
-        "2026-12-04"
+        "2026-12-04",
+        "2026-12-05"
       ]
     },
     {
@@ -254,7 +260,7 @@
     },
     {
       "repository": "xadupre/onnx-light",
-      "total": 25878,
+      "total": 25990,
       "directory": "xadupre/onnx-light",
       "dates": [
         "2026-10-22",
@@ -284,12 +290,13 @@
         "2026-11-15",
         "2026-11-16",
         "2026-11-17",
-        "2026-12-04"
+        "2026-12-04",
+        "2026-12-05"
       ]
     },
     {
       "repository": "xadupre/onnx-light-cpu",
-      "total": 8909,
+      "total": 8916,
       "directory": "xadupre/onnx-light-cpu",
       "dates": [
         "2026-10-22",
@@ -319,7 +326,8 @@
         "2026-11-15",
         "2026-11-16",
         "2026-11-17",
-        "2026-12-04"
+        "2026-12-04",
+        "2026-12-05"
       ]
     },
     {
@@ -459,7 +467,8 @@
         "2026-11-15",
         "2026-11-16",
         "2026-11-17",
-        "2026-12-04"
+        "2026-12-04",
+        "2026-12-05"
       ]
     },
     {
@@ -494,7 +503,8 @@
         "2026-11-15",
         "2026-11-16",
         "2026-11-17",
-        "2026-12-04"
+        "2026-12-04",
+        "2026-12-05"
       ]
     }
   ],
@@ -1027,6 +1037,21 @@
         "vllm-project/vllm": 5801724,
         "xadupre/onnx-light": 25878,
         "xadupre/onnx-light-cpu": 8909,
+        "xadupre/yet-another-onnx-builder": 3,
+        "xadupre/yet-another-onnxruntime-extensions": 0
+      }
+    },
+    {
+      "date": "2026-12-05",
+      "totals": {
+        "NVIDIA/Megatron-LM": 788503,
+        "ggml-org/llama.cpp": 27008229,
+        "ollama/ollama": 255448498,
+        "onnx/onnx": 36970,
+        "sgl-project/sglang": 0,
+        "vllm-project/vllm": 5821671,
+        "xadupre/onnx-light": 25990,
+        "xadupre/onnx-light-cpu": 8916,
         "xadupre/yet-another-onnx-builder": 3,
         "xadupre/yet-another-onnxruntime-extensions": 0
       }
