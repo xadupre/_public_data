@@ -54,6 +54,11 @@ MIGRATED_RECORDERS = {
         "python -u data/scripts/record_pr_activity.py --repo onnx/onnx",
         {"onnx/pr_activity.csv", "onnx/open_pulls.json"},
     ),
+    "record_scikit_learn_pr_activity": (
+        "29 5 * * *",
+        "python -u data/scripts/record_pr_activity.py --repo scikit-learn/scikit-learn",
+        {"scikit-learn/pr_activity.csv", "scikit-learn/open_pulls.json"},
+    ),
     "record_sglang_pr_activity": (
         "26 5 * * *",
         "python -u data/scripts/record_pr_activity.py --repo sgl-project/sglang",

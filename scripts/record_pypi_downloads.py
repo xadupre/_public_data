@@ -71,6 +71,7 @@ DEFAULT_PACKAGES: tuple[str, ...] = (
     "pytorch",
     "xgboost",
     "lightgbm",
+    "polars",
 )
 
 CSV_FIELDS: tuple[str, ...] = (

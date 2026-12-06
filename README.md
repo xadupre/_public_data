@@ -5,7 +5,7 @@ to this repository, without a checkout of `cache_data`. Existing CSV and JSON
 paths and formats are preserved.
 
 Most `record_*.yml` workflows in `.github/workflows` run weekly. The GitHub
-stars, GitHub release downloads, VS Code downloads, and ollama/onnx/sglang/vllm
+stars, GitHub release downloads, VS Code downloads, and ollama/onnx/scikit-learn/sglang/vllm
 PR activity workflows run daily at their original UTC times. All can also be
 started manually by the repository owner, on `main` only.
 
