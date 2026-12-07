@@ -85,3 +85,4 @@ date,filename,name,wheel_size,version,last_opset,n_operators,n_test_cases,n_supp
 2026-11-02T16:01:23Z,onnx-1.23.2-cp314-cp314t-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl,onnx,8886676,1.23.2,28,227,1884,28
 2026-11-09T16:15:16Z,onnx-1.23.2-cp314-cp314t-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl,onnx,8886676,1.23.2,28,227,1884,28
 2026-11-16T15:44:09Z,onnx-1.23.2-cp314-cp314t-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl,onnx,8886676,1.23.2,28,227,1884,28
+2026-12-07T19:53:22Z,onnx-1.23.2-cp314-cp314t-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl,onnx,8886676,1.23.2,28,227,1884,28
