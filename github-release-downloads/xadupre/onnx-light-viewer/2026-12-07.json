@@ -1,0 +1,16 @@
+{
+  "date": "2026-12-07",
+  "repository": "xadupre/onnx-light-viewer",
+  "observed": true,
+  "releases": {
+    "472702391": {
+      "tag": "0.4.0",
+      "published_at": "2026-12-07T18:04:55Z",
+      "prerelease": false
+    }
+  },
+  "assets": {},
+  "removed_assets": [],
+  "removed_releases": [],
+  "total": 0
+}
