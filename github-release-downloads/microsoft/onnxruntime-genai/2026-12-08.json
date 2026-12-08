@@ -1,0 +1,1958 @@
+{
+  "date": "2026-12-08",
+  "repository": "microsoft/onnxruntime-genai",
+  "observed": true,
+  "releases": {
+    "158220095": {
+      "tag": "v0.3.0-rc2",
+      "published_at": "2024-05-30T17:24:54Z",
+      "prerelease": true
+    },
+    "161743503": {
+      "tag": "v0.3.0",
+      "published_at": "2024-06-21T21:23:16Z",
+      "prerelease": false
+    },
+    "171556338": {
+      "tag": "v0.4.0",
+      "published_at": "2024-08-22T20:26:17Z",
+      "prerelease": false
+    },
+    "184255362": {
+      "tag": "v0.5.0",
+      "published_at": "2024-11-08T19:43:59Z",
+      "prerelease": false
+    },
+    "185281472": {
+      "tag": "v0.5.1",
+      "published_at": "2024-11-13T21:26:40Z",
+      "prerelease": false
+    },
+    "187423635": {
+      "tag": "v0.5.2",
+      "published_at": "2024-11-26T18:05:26Z",
+      "prerelease": false
+    },
+    "200441661": {
+      "tag": "v0.6.0",
+      "published_at": "2025-02-14T18:07:51Z",
+      "prerelease": false
+    },
+    "209010160": {
+      "tag": "v0.7.0",
+      "published_at": "2025-03-28T16:58:37Z",
+      "prerelease": false
+    },
+    "213785478": {
+      "tag": "v0.7.1",
+      "published_at": "2025-04-22T02:20:02Z",
+      "prerelease": false
+    },
+    "222173875": {
+      "tag": "v0.8.0",
+      "published_at": "2025-05-30T22:12:02Z",
+      "prerelease": false
+    },
+    "222173974": {
+      "tag": "v0.8.1",
+      "published_at": "2025-05-30T22:14:29Z",
+      "prerelease": false
+    },
+    "223507133": {
+      "tag": "v0.8.2",
+      "published_at": "2025-06-05T23:03:26Z",
+      "prerelease": false
+    },
+    "229851261": {
+      "tag": "v0.8.3",
+      "published_at": "2025-07-03T20:37:56Z",
+      "prerelease": false
+    },
+    "237515513": {
+      "tag": "v0.9.0",
+      "published_at": "2025-08-06T17:30:57Z",
+      "prerelease": false
+    },
+    "245995399": {
+      "tag": "v0.9.1",
+      "published_at": "2025-09-09T22:53:00Z",
+      "prerelease": false
+    },
+    "247527457": {
+      "tag": "v0.9.2",
+      "published_at": "2025-09-16T07:27:58Z",
+      "prerelease": false
+    },
+    "253706552": {
+      "tag": "v0.10.0",
+      "published_at": "2025-10-10T17:26:47Z",
+      "prerelease": false
+    },
+    "262301987": {
+      "tag": "v0.11.0",
+      "published_at": "2025-11-14T02:51:44Z",
+      "prerelease": false
+    },
+    "262834132": {
+      "tag": "v0.11.1",
+      "published_at": "2025-11-17T03:39:36Z",
+      "prerelease": false
+    },
+    "263284989": {
+      "tag": "v0.11.2",
+      "published_at": "2025-11-18T12:53:55Z",
+      "prerelease": false
+    },
+    "268451353": {
+      "tag": "v0.11.3",
+      "published_at": "2025-12-08T20:23:11Z",
+      "prerelease": false
+    },
+    "269765900": {
+      "tag": "v0.11.4",
+      "published_at": "2025-12-12T05:23:01Z",
+      "prerelease": false
+    },
+    "286180787": {
+      "tag": "v0.12.0",
+      "published_at": "2026-02-13T17:38:22Z",
+      "prerelease": false
+    },
+    "292309456": {
+      "tag": "v0.12.1",
+      "published_at": "2026-03-02T23:22:46Z",
+      "prerelease": false
+    },
+    "302484431": {
+      "tag": "v0.12.2",
+      "published_at": "2026-03-27T17:49:15Z",
+      "prerelease": false
+    },
+    "309537694": {
+      "tag": "v0.13.0",
+      "published_at": "2026-04-15T19:56:04Z",
+      "prerelease": false
+    },
+    "309541072": {
+      "tag": "v0.13.1",
+      "published_at": "2026-04-15T20:04:48Z",
+      "prerelease": false
+    },
+    "331687215": {
+      "tag": "v0.13.2",
+      "published_at": "2026-05-29T18:01:34Z",
+      "prerelease": false
+    },
+    "331689453": {
+      "tag": "v0.14.0",
+      "published_at": "2026-05-29T18:06:43Z",
+      "prerelease": false
+    },
+    "362567618": {
+      "tag": "v0.15.0",
+      "published_at": "2026-07-30T16:21:34Z",
+      "prerelease": false
+    },
+    "366548379": {
+      "tag": "v0.15.1",
+      "published_at": "2026-08-07T05:58:22Z",
+      "prerelease": false
+    },
+    "366549812": {
+      "tag": "v0.15.2",
+      "published_at": "2026-08-07T06:06:50Z",
+      "prerelease": false
+    },
+    "388139536": {
+      "tag": "v0.16.0",
+      "published_at": "2026-09-22T19:46:34Z",
+      "prerelease": false
+    },
+    "397989760": {
+      "tag": "v0.17.0",
+      "published_at": "2026-09-28T06:15:36Z",
+      "prerelease": false
+    },
+    "433552231": {
+      "tag": "v0.17.1",
+      "published_at": "2026-11-04T05:38:33Z",
+      "prerelease": false
+    },
+    "433553969": {
+      "tag": "v0.18.0",
+      "published_at": "2026-11-04T05:41:34Z",
+      "prerelease": false
+    },
+    "433556274": {
+      "tag": "v0.19.0",
+      "published_at": "2026-11-04T05:46:06Z",
+      "prerelease": false
+    },
+    "445594694": {
+      "tag": "v0.20.0",
+      "published_at": "2026-11-14T21:20:28Z",
+      "prerelease": false
+    }
+  },
+  "assets": {
+    "170984163": {
+      "release_id": "158220095",
+      "downloads": 22
+    },
+    "170984173": {
+      "release_id": "158220095",
+      "downloads": 28
+    },
+    "170984177": {
+      "release_id": "158220095",
+      "downloads": 26
+    },
+    "170984178": {
+      "release_id": "158220095",
+      "downloads": 34
+    },
+    "170984179": {
+      "release_id": "158220095",
+      "downloads": 23
+    },
+    "175202130": {
+      "release_id": "161743503",
+      "downloads": 119
+    },
+    "175202134": {
+      "release_id": "161743503",
+      "downloads": 141
+    },
+    "175202141": {
+      "release_id": "161743503",
+      "downloads": 36
+    },
+    "175202153": {
+      "release_id": "161743503",
+      "downloads": 113
+    },
+    "175202156": {
+      "release_id": "161743503",
+      "downloads": 30
+    },
+    "175934787": {
+      "release_id": "161743503",
+      "downloads": 29
+    },
+    "175934802": {
+      "release_id": "161743503",
+      "downloads": 27
+    },
+    "187719124": {
+      "release_id": "171556338",
+      "downloads": 38
+    },
+    "187719136": {
+      "release_id": "171556338",
+      "downloads": 109
+    },
+    "187719139": {
+      "release_id": "171556338",
+      "downloads": 39
+    },
+    "187719140": {
+      "release_id": "171556338",
+      "downloads": 135
+    },
+    "187719150": {
+      "release_id": "171556338",
+      "downloads": 162
+    },
+    "187719151": {
+      "release_id": "171556338",
+      "downloads": 37
+    },
+    "187719152": {
+      "release_id": "171556338",
+      "downloads": 88
+    },
+    "204907740": {
+      "release_id": "184255362",
+      "downloads": 24
+    },
+    "204907770": {
+      "release_id": "184255362",
+      "downloads": 16
+    },
+    "204907808": {
+      "release_id": "184255362",
+      "downloads": 13
+    },
+    "204907814": {
+      "release_id": "184255362",
+      "downloads": 23
+    },
+    "204907818": {
+      "release_id": "184255362",
+      "downloads": 11
+    },
+    "204907821": {
+      "release_id": "184255362",
+      "downloads": 11
+    },
+    "204907830": {
+      "release_id": "184255362",
+      "downloads": 17
+    },
+    "204907843": {
+      "release_id": "184255362",
+      "downloads": 15
+    },
+    "204907960": {
+      "release_id": "184255362",
+      "downloads": 19
+    },
+    "206285036": {
+      "release_id": "185281472",
+      "downloads": 26
+    },
+    "206285038": {
+      "release_id": "185281472",
+      "downloads": 11
+    },
+    "206285040": {
+      "release_id": "185281472",
+      "downloads": 17
+    },
+    "206285045": {
+      "release_id": "185281472",
+      "downloads": 25
+    },
+    "206285046": {
+      "release_id": "185281472",
+      "downloads": 16
+    },
+    "206285047": {
+      "release_id": "185281472",
+      "downloads": 10
+    },
+    "206285049": {
+      "release_id": "185281472",
+      "downloads": 20
+    },
+    "206285052": {
+      "release_id": "185281472",
+      "downloads": 18
+    },
+    "206285053": {
+      "release_id": "185281472",
+      "downloads": 31
+    },
+    "209077899": {
+      "release_id": "187423635",
+      "downloads": 1005
+    },
+    "209077938": {
+      "release_id": "187423635",
+      "downloads": 64
+    },
+    "209077977": {
+      "release_id": "187423635",
+      "downloads": 790
+    },
+    "209077990": {
+      "release_id": "187423635",
+      "downloads": 23
+    },
+    "209078000": {
+      "release_id": "187423635",
+      "downloads": 34
+    },
+    "209078005": {
+      "release_id": "187423635",
+      "downloads": 118
+    },
+    "209078014": {
+      "release_id": "187423635",
+      "downloads": 44
+    },
+    "209078050": {
+      "release_id": "187423635",
+      "downloads": 26
+    },
+    "209078058": {
+      "release_id": "187423635",
+      "downloads": 80
+    },
+    "229203617": {
+      "release_id": "200441661",
+      "downloads": 57
+    },
+    "229203630": {
+      "release_id": "200441661",
+      "downloads": 102
+    },
+    "229203631": {
+      "release_id": "200441661",
+      "downloads": 85
+    },
+    "229203633": {
+      "release_id": "200441661",
+      "downloads": 20
+    },
+    "229203635": {
+      "release_id": "200441661",
+      "downloads": 32
+    },
+    "229203637": {
+      "release_id": "200441661",
+      "downloads": 31
+    },
+    "229203640": {
+      "release_id": "200441661",
+      "downloads": 79
+    },
+    "229203643": {
+      "release_id": "200441661",
+      "downloads": 28
+    },
+    "229203647": {
+      "release_id": "200441661",
+      "downloads": 196
+    },
+    "229203649": {
+      "release_id": "200441661",
+      "downloads": 94
+    },
+    "229204904": {
+      "release_id": "200441661",
+      "downloads": 26
+    },
+    "241635488": {
+      "release_id": "209010160",
+      "downloads": 24
+    },
+    "241635497": {
+      "release_id": "209010160",
+      "downloads": 15
+    },
+    "241635510": {
+      "release_id": "209010160",
+      "downloads": 32
+    },
+    "241635513": {
+      "release_id": "209010160",
+      "downloads": 39
+    },
+    "241635516": {
+      "release_id": "209010160",
+      "downloads": 14
+    },
+    "241635518": {
+      "release_id": "209010160",
+      "downloads": 18
+    },
+    "241635520": {
+      "release_id": "209010160",
+      "downloads": 13
+    },
+    "241635523": {
+      "release_id": "209010160",
+      "downloads": 1871
+    },
+    "241635526": {
+      "release_id": "209010160",
+      "downloads": 2773
+    },
+    "241635530": {
+      "release_id": "209010160",
+      "downloads": 14
+    },
+    "241635537": {
+      "release_id": "209010160",
+      "downloads": 59
+    },
+    "248272658": {
+      "release_id": "213785478",
+      "downloads": 14
+    },
+    "248272679": {
+      "release_id": "213785478",
+      "downloads": 17
+    },
+    "248272680": {
+      "release_id": "213785478",
+      "downloads": 33
+    },
+    "248272682": {
+      "release_id": "213785478",
+      "downloads": 47
+    },
+    "248272684": {
+      "release_id": "213785478",
+      "downloads": 19
+    },
+    "248272685": {
+      "release_id": "213785478",
+      "downloads": 56
+    },
+    "248272686": {
+      "release_id": "213785478",
+      "downloads": 30
+    },
+    "248272690": {
+      "release_id": "213785478",
+      "downloads": 14
+    },
+    "248272691": {
+      "release_id": "213785478",
+      "downloads": 44
+    },
+    "248493286": {
+      "release_id": "213785478",
+      "downloads": 48
+    },
+    "248493375": {
+      "release_id": "213785478",
+      "downloads": 14
+    },
+    "259568189": {
+      "release_id": "222173875",
+      "downloads": 22
+    },
+    "259568221": {
+      "release_id": "222173875",
+      "downloads": 13
+    },
+    "259568223": {
+      "release_id": "222173875",
+      "downloads": 9
+    },
+    "259568229": {
+      "release_id": "222173875",
+      "downloads": 13
+    },
+    "259568231": {
+      "release_id": "222173875",
+      "downloads": 12
+    },
+    "259568234": {
+      "release_id": "222173875",
+      "downloads": 10
+    },
+    "259568239": {
+      "release_id": "222173875",
+      "downloads": 10
+    },
+    "259568240": {
+      "release_id": "222173875",
+      "downloads": 10
+    },
+    "259568243": {
+      "release_id": "222173875",
+      "downloads": 16
+    },
+    "259568246": {
+      "release_id": "222173875",
+      "downloads": 14
+    },
+    "259568249": {
+      "release_id": "222173875",
+      "downloads": 86
+    },
+    "259568394": {
+      "release_id": "222173974",
+      "downloads": 23
+    },
+    "259568397": {
+      "release_id": "222173974",
+      "downloads": 13
+    },
+    "259568398": {
+      "release_id": "222173974",
+      "downloads": 11
+    },
+    "259568408": {
+      "release_id": "222173974",
+      "downloads": 23
+    },
+    "259568411": {
+      "release_id": "222173974",
+      "downloads": 14
+    },
+    "259568413": {
+      "release_id": "222173974",
+      "downloads": 10
+    },
+    "259568417": {
+      "release_id": "222173974",
+      "downloads": 13
+    },
+    "259568422": {
+      "release_id": "222173974",
+      "downloads": 12
+    },
+    "259568434": {
+      "release_id": "222173974",
+      "downloads": 22
+    },
+    "259568438": {
+      "release_id": "222173974",
+      "downloads": 41
+    },
+    "259568442": {
+      "release_id": "222173974",
+      "downloads": 35
+    },
+    "261356275": {
+      "release_id": "223507133",
+      "downloads": 49
+    },
+    "261356278": {
+      "release_id": "223507133",
+      "downloads": 11
+    },
+    "261356280": {
+      "release_id": "223507133",
+      "downloads": 18
+    },
+    "261356284": {
+      "release_id": "223507133",
+      "downloads": 62
+    },
+    "261356287": {
+      "release_id": "223507133",
+      "downloads": 14
+    },
+    "261356291": {
+      "release_id": "223507133",
+      "downloads": 13
+    },
+    "261356294": {
+      "release_id": "223507133",
+      "downloads": 14
+    },
+    "261356300": {
+      "release_id": "223507133",
+      "downloads": 73
+    },
+    "261356305": {
+      "release_id": "223507133",
+      "downloads": 18
+    },
+    "261630434": {
+      "release_id": "223507133",
+      "downloads": 28
+    },
+    "261630926": {
+      "release_id": "223507133",
+      "downloads": 8
+    },
+    "269750167": {
+      "release_id": "229851261",
+      "downloads": 14
+    },
+    "269750176": {
+      "release_id": "229851261",
+      "downloads": 28
+    },
+    "269750179": {
+      "release_id": "229851261",
+      "downloads": 17
+    },
+    "269750183": {
+      "release_id": "229851261",
+      "downloads": 60
+    },
+    "269750187": {
+      "release_id": "229851261",
+      "downloads": 33
+    },
+    "269750191": {
+      "release_id": "229851261",
+      "downloads": 43
+    },
+    "269750195": {
+      "release_id": "229851261",
+      "downloads": 15
+    },
+    "269750196": {
+      "release_id": "229851261",
+      "downloads": 30
+    },
+    "269750204": {
+      "release_id": "229851261",
+      "downloads": 19
+    },
+    "269750206": {
+      "release_id": "229851261",
+      "downloads": 26
+    },
+    "269750214": {
+      "release_id": "229851261",
+      "downloads": 77
+    },
+    "282893285": {
+      "release_id": "237515513",
+      "downloads": 43
+    },
+    "282893289": {
+      "release_id": "237515513",
+      "downloads": 17
+    },
+    "282893293": {
+      "release_id": "237515513",
+      "downloads": 29
+    },
+    "282893303": {
+      "release_id": "237515513",
+      "downloads": 62
+    },
+    "282893305": {
+      "release_id": "237515513",
+      "downloads": 22
+    },
+    "282893307": {
+      "release_id": "237515513",
+      "downloads": 10
+    },
+    "282893317": {
+      "release_id": "237515513",
+      "downloads": 14
+    },
+    "282893322": {
+      "release_id": "237515513",
+      "downloads": 21
+    },
+    "282893369": {
+      "release_id": "237515513",
+      "downloads": 36
+    },
+    "291488626": {
+      "release_id": "245995399",
+      "downloads": 35
+    },
+    "291488631": {
+      "release_id": "245995399",
+      "downloads": 18
+    },
+    "291488632": {
+      "release_id": "245995399",
+      "downloads": 14
+    },
+    "291488646": {
+      "release_id": "245995399",
+      "downloads": 23
+    },
+    "291488648": {
+      "release_id": "245995399",
+      "downloads": 21
+    },
+    "291488650": {
+      "release_id": "245995399",
+      "downloads": 11
+    },
+    "291488656": {
+      "release_id": "245995399",
+      "downloads": 13
+    },
+    "291488664": {
+      "release_id": "245995399",
+      "downloads": 12
+    },
+    "291488678": {
+      "release_id": "245995399",
+      "downloads": 14
+    },
+    "293739145": {
+      "release_id": "247527457",
+      "downloads": 40
+    },
+    "293739150": {
+      "release_id": "247527457",
+      "downloads": 17
+    },
+    "293739152": {
+      "release_id": "247527457",
+      "downloads": 44
+    },
+    "293739153": {
+      "release_id": "247527457",
+      "downloads": 32
+    },
+    "293739163": {
+      "release_id": "247527457",
+      "downloads": 21
+    },
+    "293739167": {
+      "release_id": "247527457",
+      "downloads": 11
+    },
+    "293739172": {
+      "release_id": "247527457",
+      "downloads": 20
+    },
+    "293739175": {
+      "release_id": "247527457",
+      "downloads": 17
+    },
+    "293739180": {
+      "release_id": "247527457",
+      "downloads": 45
+    },
+    "302797481": {
+      "release_id": "253706552",
+      "downloads": 50
+    },
+    "302797489": {
+      "release_id": "253706552",
+      "downloads": 15
+    },
+    "302797492": {
+      "release_id": "253706552",
+      "downloads": 33
+    },
+    "302797499": {
+      "release_id": "253706552",
+      "downloads": 72
+    },
+    "302797502": {
+      "release_id": "253706552",
+      "downloads": 29
+    },
+    "302797506": {
+      "release_id": "253706552",
+      "downloads": 14
+    },
+    "302797508": {
+      "release_id": "253706552",
+      "downloads": 18
+    },
+    "302797517": {
+      "release_id": "253706552",
+      "downloads": 25
+    },
+    "302797519": {
+      "release_id": "253706552",
+      "downloads": 24
+    },
+    "302797528": {
+      "release_id": "253706552",
+      "downloads": 17
+    },
+    "302797533": {
+      "release_id": "253706552",
+      "downloads": 115
+    },
+    "316223167": {
+      "release_id": "262301987",
+      "downloads": 39
+    },
+    "316223319": {
+      "release_id": "262301987",
+      "downloads": 11
+    },
+    "316223591": {
+      "release_id": "262301987",
+      "downloads": 12
+    },
+    "316223653": {
+      "release_id": "262301987",
+      "downloads": 12
+    },
+    "316223707": {
+      "release_id": "262301987",
+      "downloads": 12
+    },
+    "316223835": {
+      "release_id": "262301987",
+      "downloads": 25
+    },
+    "316223875": {
+      "release_id": "262301987",
+      "downloads": 13
+    },
+    "316223934": {
+      "release_id": "262301987",
+      "downloads": 13
+    },
+    "316223955": {
+      "release_id": "262301987",
+      "downloads": 32
+    },
+    "316223975": {
+      "release_id": "262301987",
+      "downloads": 13
+    },
+    "316224203": {
+      "release_id": "262301987",
+      "downloads": 91
+    },
+    "317286723": {
+      "release_id": "262834132",
+      "downloads": 10
+    },
+    "317286731": {
+      "release_id": "262834132",
+      "downloads": 23
+    },
+    "317286736": {
+      "release_id": "262834132",
+      "downloads": 14
+    },
+    "317286741": {
+      "release_id": "262834132",
+      "downloads": 15
+    },
+    "317286744": {
+      "release_id": "262834132",
+      "downloads": 12
+    },
+    "317286752": {
+      "release_id": "262834132",
+      "downloads": 15
+    },
+    "317286756": {
+      "release_id": "262834132",
+      "downloads": 12
+    },
+    "317286757": {
+      "release_id": "262834132",
+      "downloads": 12
+    },
+    "317286763": {
+      "release_id": "262834132",
+      "downloads": 15
+    },
+    "317286784": {
+      "release_id": "262834132",
+      "downloads": 23
+    },
+    "317286787": {
+      "release_id": "262834132",
+      "downloads": 16
+    },
+    "317914533": {
+      "release_id": "263284989",
+      "downloads": 62
+    },
+    "317914562": {
+      "release_id": "263284989",
+      "downloads": 24
+    },
+    "317914630": {
+      "release_id": "263284989",
+      "downloads": 16
+    },
+    "317914633": {
+      "release_id": "263284989",
+      "downloads": 26
+    },
+    "317914656": {
+      "release_id": "263284989",
+      "downloads": 12
+    },
+    "317914753": {
+      "release_id": "263284989",
+      "downloads": 84
+    },
+    "317914833": {
+      "release_id": "263284989",
+      "downloads": 34
+    },
+    "317914848": {
+      "release_id": "263284989",
+      "downloads": 22
+    },
+    "317914921": {
+      "release_id": "263284989",
+      "downloads": 18
+    },
+    "317914935": {
+      "release_id": "263284989",
+      "downloads": 117
+    },
+    "317914949": {
+      "release_id": "263284989",
+      "downloads": 30
+    },
+    "326041402": {
+      "release_id": "268451353",
+      "downloads": 14
+    },
+    "326041410": {
+      "release_id": "268451353",
+      "downloads": 12
+    },
+    "326041417": {
+      "release_id": "268451353",
+      "downloads": 11
+    },
+    "326041437": {
+      "release_id": "268451353",
+      "downloads": 16
+    },
+    "326041444": {
+      "release_id": "268451353",
+      "downloads": 13
+    },
+    "326041452": {
+      "release_id": "268451353",
+      "downloads": 13
+    },
+    "326041454": {
+      "release_id": "268451353",
+      "downloads": 13
+    },
+    "326041470": {
+      "release_id": "268451353",
+      "downloads": 17
+    },
+    "326041474": {
+      "release_id": "268451353",
+      "downloads": 16
+    },
+    "326041488": {
+      "release_id": "268451353",
+      "downloads": 11
+    },
+    "326041509": {
+      "release_id": "268451353",
+      "downloads": 22
+    },
+    "327716835": {
+      "release_id": "269765900",
+      "downloads": 30
+    },
+    "327716922": {
+      "release_id": "269765900",
+      "downloads": 123
+    },
+    "327717063": {
+      "release_id": "269765900",
+      "downloads": 57
+    },
+    "327717205": {
+      "release_id": "269765900",
+      "downloads": 780
+    },
+    "327717327": {
+      "release_id": "269765900",
+      "downloads": 115
+    },
+    "327717336": {
+      "release_id": "269765900",
+      "downloads": 139
+    },
+    "327717386": {
+      "release_id": "269765900",
+      "downloads": 39
+    },
+    "327717440": {
+      "release_id": "269765900",
+      "downloads": 87
+    },
+    "327717499": {
+      "release_id": "269765900",
+      "downloads": 96
+    },
+    "327717568": {
+      "release_id": "269765900",
+      "downloads": 67
+    },
+    "327717607": {
+      "release_id": "269765900",
+      "downloads": 30
+    },
+    "355460991": {
+      "release_id": "286180787",
+      "downloads": 175
+    },
+    "355461006": {
+      "release_id": "286180787",
+      "downloads": 14
+    },
+    "355461019": {
+      "release_id": "286180787",
+      "downloads": 29
+    },
+    "355461040": {
+      "release_id": "286180787",
+      "downloads": 58
+    },
+    "355461052": {
+      "release_id": "286180787",
+      "downloads": 23
+    },
+    "355461056": {
+      "release_id": "286180787",
+      "downloads": 56
+    },
+    "355461071": {
+      "release_id": "286180787",
+      "downloads": 151
+    },
+    "355461075": {
+      "release_id": "286180787",
+      "downloads": 216
+    },
+    "355461106": {
+      "release_id": "286180787",
+      "downloads": 24
+    },
+    "355461126": {
+      "release_id": "286180787",
+      "downloads": 555
+    },
+    "355462455": {
+      "release_id": "286180787",
+      "downloads": 68
+    },
+    "355462468": {
+      "release_id": "286180787",
+      "downloads": 41
+    },
+    "365645745": {
+      "release_id": "292309456",
+      "downloads": 214
+    },
+    "365645770": {
+      "release_id": "292309456",
+      "downloads": 10
+    },
+    "365645901": {
+      "release_id": "292309456",
+      "downloads": 1817
+    },
+    "365646413": {
+      "release_id": "292309456",
+      "downloads": 63
+    },
+    "365646679": {
+      "release_id": "292309456",
+      "downloads": 899
+    },
+    "365646688": {
+      "release_id": "292309456",
+      "downloads": 20
+    },
+    "365646766": {
+      "release_id": "292309456",
+      "downloads": 34
+    },
+    "365646773": {
+      "release_id": "292309456",
+      "downloads": 18
+    },
+    "365646812": {
+      "release_id": "292309456",
+      "downloads": 15
+    },
+    "365646826": {
+      "release_id": "292309456",
+      "downloads": 25
+    },
+    "365648155": {
+      "release_id": "292309456",
+      "downloads": 15
+    },
+    "365648232": {
+      "release_id": "292309456",
+      "downloads": 11
+    },
+    "383036893": {
+      "release_id": "302484431",
+      "downloads": 164
+    },
+    "383036907": {
+      "release_id": "302484431",
+      "downloads": 39
+    },
+    "383036944": {
+      "release_id": "302484431",
+      "downloads": 24
+    },
+    "383036947": {
+      "release_id": "302484431",
+      "downloads": 177
+    },
+    "383036962": {
+      "release_id": "302484431",
+      "downloads": 13
+    },
+    "383036977": {
+      "release_id": "302484431",
+      "downloads": 22
+    },
+    "383036992": {
+      "release_id": "302484431",
+      "downloads": 64
+    },
+    "383036993": {
+      "release_id": "302484431",
+      "downloads": 41
+    },
+    "383037005": {
+      "release_id": "302484431",
+      "downloads": 12
+    },
+    "383037016": {
+      "release_id": "302484431",
+      "downloads": 49
+    },
+    "383037020": {
+      "release_id": "302484431",
+      "downloads": 16
+    },
+    "383037026": {
+      "release_id": "302484431",
+      "downloads": 26
+    },
+    "397232872": {
+      "release_id": "309537694",
+      "downloads": 12
+    },
+    "397232912": {
+      "release_id": "309537694",
+      "downloads": 10
+    },
+    "397232965": {
+      "release_id": "309537694",
+      "downloads": 12
+    },
+    "397232970": {
+      "release_id": "309537694",
+      "downloads": 10
+    },
+    "397232980": {
+      "release_id": "309537694",
+      "downloads": 9
+    },
+    "397232995": {
+      "release_id": "309537694",
+      "downloads": 10
+    },
+    "397233011": {
+      "release_id": "309537694",
+      "downloads": 16
+    },
+    "397233044": {
+      "release_id": "309537694",
+      "downloads": 9
+    },
+    "397233104": {
+      "release_id": "309537694",
+      "downloads": 13
+    },
+    "397233163": {
+      "release_id": "309537694",
+      "downloads": 17
+    },
+    "397233187": {
+      "release_id": "309537694",
+      "downloads": 58
+    },
+    "397233219": {
+      "release_id": "309537694",
+      "downloads": 9
+    },
+    "397238445": {
+      "release_id": "309541072",
+      "downloads": 243
+    },
+    "397238468": {
+      "release_id": "309541072",
+      "downloads": 103
+    },
+    "397238529": {
+      "release_id": "309541072",
+      "downloads": 82
+    },
+    "397238537": {
+      "release_id": "309541072",
+      "downloads": 33
+    },
+    "397238545": {
+      "release_id": "309541072",
+      "downloads": 19
+    },
+    "397238563": {
+      "release_id": "309541072",
+      "downloads": 29
+    },
+    "397238575": {
+      "release_id": "309541072",
+      "downloads": 111
+    },
+    "397238596": {
+      "release_id": "309541072",
+      "downloads": 33
+    },
+    "397238639": {
+      "release_id": "309541072",
+      "downloads": 70
+    },
+    "397238678": {
+      "release_id": "309541072",
+      "downloads": 56
+    },
+    "397238702": {
+      "release_id": "309541072",
+      "downloads": 154
+    },
+    "397238721": {
+      "release_id": "309541072",
+      "downloads": 28
+    },
+    "433224936": {
+      "release_id": "331687215",
+      "downloads": 12
+    },
+    "433224994": {
+      "release_id": "331687215",
+      "downloads": 8
+    },
+    "433225230": {
+      "release_id": "331687215",
+      "downloads": 10
+    },
+    "433225244": {
+      "release_id": "331687215",
+      "downloads": 8
+    },
+    "433225318": {
+      "release_id": "331687215",
+      "downloads": 9
+    },
+    "433225387": {
+      "release_id": "331687215",
+      "downloads": 9
+    },
+    "433225415": {
+      "release_id": "331687215",
+      "downloads": 12
+    },
+    "433225598": {
+      "release_id": "331687215",
+      "downloads": 9
+    },
+    "433225846": {
+      "release_id": "331687215",
+      "downloads": 8
+    },
+    "433226003": {
+      "release_id": "331687215",
+      "downloads": 9
+    },
+    "433226048": {
+      "release_id": "331687215",
+      "downloads": 35
+    },
+    "433227606": {
+      "release_id": "331689453",
+      "downloads": 95
+    },
+    "433227627": {
+      "release_id": "331689453",
+      "downloads": 1980
+    },
+    "433227654": {
+      "release_id": "331689453",
+      "downloads": 75
+    },
+    "433227687": {
+      "release_id": "331689453",
+      "downloads": 1227
+    },
+    "433227691": {
+      "release_id": "331689453",
+      "downloads": 48
+    },
+    "433227711": {
+      "release_id": "331689453",
+      "downloads": 23
+    },
+    "433227731": {
+      "release_id": "331689453",
+      "downloads": 18
+    },
+    "433227762": {
+      "release_id": "331689453",
+      "downloads": 1087
+    },
+    "433227783": {
+      "release_id": "331689453",
+      "downloads": 57
+    },
+    "433227923": {
+      "release_id": "331689453",
+      "downloads": 133
+    },
+    "433228010": {
+      "release_id": "331689453",
+      "downloads": 127
+    },
+    "433228031": {
+      "release_id": "331689453",
+      "downloads": 1944
+    },
+    "433228097": {
+      "release_id": "331689453",
+      "downloads": 1352
+    },
+    "495585297": {
+      "release_id": "362567618",
+      "downloads": 23
+    },
+    "495585329": {
+      "release_id": "362567618",
+      "downloads": 13
+    },
+    "495585360": {
+      "release_id": "362567618",
+      "downloads": 14
+    },
+    "495585362": {
+      "release_id": "362567618",
+      "downloads": 13
+    },
+    "495585413": {
+      "release_id": "362567618",
+      "downloads": 744
+    },
+    "495585439": {
+      "release_id": "362567618",
+      "downloads": 23
+    },
+    "495585456": {
+      "release_id": "362567618",
+      "downloads": 18
+    },
+    "495585506": {
+      "release_id": "362567618",
+      "downloads": 27
+    },
+    "495585522": {
+      "release_id": "362567618",
+      "downloads": 19
+    },
+    "495585537": {
+      "release_id": "362567618",
+      "downloads": 18
+    },
+    "495585547": {
+      "release_id": "362567618",
+      "downloads": 17
+    },
+    "495585551": {
+      "release_id": "362567618",
+      "downloads": 14
+    },
+    "495585558": {
+      "release_id": "362567618",
+      "downloads": 37
+    },
+    "495585582": {
+      "release_id": "362567618",
+      "downloads": 54
+    },
+    "495585595": {
+      "release_id": "362567618",
+      "downloads": 17
+    },
+    "495585604": {
+      "release_id": "362567618",
+      "downloads": 16
+    },
+    "504733070": {
+      "release_id": "366548379",
+      "downloads": 8
+    },
+    "504733108": {
+      "release_id": "366548379",
+      "downloads": 8
+    },
+    "504733148": {
+      "release_id": "366548379",
+      "downloads": 12
+    },
+    "504733160": {
+      "release_id": "366548379",
+      "downloads": 8
+    },
+    "504733198": {
+      "release_id": "366548379",
+      "downloads": 424
+    },
+    "504733247": {
+      "release_id": "366548379",
+      "downloads": 15
+    },
+    "504733299": {
+      "release_id": "366548379",
+      "downloads": 13
+    },
+    "504733343": {
+      "release_id": "366548379",
+      "downloads": 13
+    },
+    "504733360": {
+      "release_id": "366548379",
+      "downloads": 13
+    },
+    "504733400": {
+      "release_id": "366548379",
+      "downloads": 13
+    },
+    "504733424": {
+      "release_id": "366548379",
+      "downloads": 9
+    },
+    "504733439": {
+      "release_id": "366548379",
+      "downloads": 13
+    },
+    "504733475": {
+      "release_id": "366548379",
+      "downloads": 6
+    },
+    "504733579": {
+      "release_id": "366548379",
+      "downloads": 7
+    },
+    "504733621": {
+      "release_id": "366548379",
+      "downloads": 11
+    },
+    "504737449": {
+      "release_id": "366549812",
+      "downloads": 18
+    },
+    "504737481": {
+      "release_id": "366549812",
+      "downloads": 1079
+    },
+    "504737527": {
+      "release_id": "366549812",
+      "downloads": 65
+    },
+    "504737576": {
+      "release_id": "366549812",
+      "downloads": 50
+    },
+    "504737606": {
+      "release_id": "366549812",
+      "downloads": 307
+    },
+    "504737628": {
+      "release_id": "366549812",
+      "downloads": 27
+    },
+    "504737655": {
+      "release_id": "366549812",
+      "downloads": 19
+    },
+    "504737679": {
+      "release_id": "366549812",
+      "downloads": 113
+    },
+    "504737702": {
+      "release_id": "366549812",
+      "downloads": 162
+    },
+    "504737720": {
+      "release_id": "366549812",
+      "downloads": 82
+    },
+    "504737777": {
+      "release_id": "366549812",
+      "downloads": 925
+    },
+    "504737841": {
+      "release_id": "366549812",
+      "downloads": 118
+    },
+    "504737927": {
+      "release_id": "366549812",
+      "downloads": 50
+    },
+    "504738343": {
+      "release_id": "366549812",
+      "downloads": 229
+    },
+    "504739124": {
+      "release_id": "366549812",
+      "downloads": 20
+    },
+    "582120726": {
+      "release_id": "388139536",
+      "downloads": 31
+    },
+    "582120773": {
+      "release_id": "388139536",
+      "downloads": 19
+    },
+    "582120790": {
+      "release_id": "388139536",
+      "downloads": 13
+    },
+    "582120815": {
+      "release_id": "388139536",
+      "downloads": 18
+    },
+    "582120838": {
+      "release_id": "388139536",
+      "downloads": 14
+    },
+    "582120852": {
+      "release_id": "388139536",
+      "downloads": 10
+    },
+    "582120872": {
+      "release_id": "388139536",
+      "downloads": 31
+    },
+    "582120896": {
+      "release_id": "388139536",
+      "downloads": 11
+    },
+    "582120921": {
+      "release_id": "388139536",
+      "downloads": 29
+    },
+    "582120941": {
+      "release_id": "388139536",
+      "downloads": 17
+    },
+    "582120969": {
+      "release_id": "388139536",
+      "downloads": 83
+    },
+    "582120998": {
+      "release_id": "388139536",
+      "downloads": 8
+    },
+    "582121041": {
+      "release_id": "388139536",
+      "downloads": 12
+    },
+    "582121058": {
+      "release_id": "388139536",
+      "downloads": 11
+    },
+    "582121102": {
+      "release_id": "388139536",
+      "downloads": 10
+    },
+    "594664994": {
+      "release_id": "397989760",
+      "downloads": 37
+    },
+    "594665033": {
+      "release_id": "397989760",
+      "downloads": 579
+    },
+    "594665062": {
+      "release_id": "397989760",
+      "downloads": 50
+    },
+    "594665103": {
+      "release_id": "397989760",
+      "downloads": 290
+    },
+    "594665122": {
+      "release_id": "397989760",
+      "downloads": 31
+    },
+    "594665132": {
+      "release_id": "397989760",
+      "downloads": 18
+    },
+    "594665143": {
+      "release_id": "397989760",
+      "downloads": 71
+    },
+    "594665162": {
+      "release_id": "397989760",
+      "downloads": 132
+    },
+    "594665169": {
+      "release_id": "397989760",
+      "downloads": 52
+    },
+    "594665180": {
+      "release_id": "397989760",
+      "downloads": 139
+    },
+    "594665198": {
+      "release_id": "397989760",
+      "downloads": 371
+    },
+    "594665219": {
+      "release_id": "397989760",
+      "downloads": 16
+    },
+    "594665229": {
+      "release_id": "397989760",
+      "downloads": 14
+    },
+    "594665277": {
+      "release_id": "397989760",
+      "downloads": 357
+    },
+    "594665354": {
+      "release_id": "397989760",
+      "downloads": 37
+    },
+    "708374717": {
+      "release_id": "433552231",
+      "downloads": 4
+    },
+    "708374939": {
+      "release_id": "433552231",
+      "downloads": 4
+    },
+    "708374960": {
+      "release_id": "433552231",
+      "downloads": 4
+    },
+    "708374992": {
+      "release_id": "433552231",
+      "downloads": 4
+    },
+    "708375021": {
+      "release_id": "433552231",
+      "downloads": 4
+    },
+    "708375047": {
+      "release_id": "433552231",
+      "downloads": 4
+    },
+    "708375073": {
+      "release_id": "433552231",
+      "downloads": 4
+    },
+    "708375100": {
+      "release_id": "433552231",
+      "downloads": 4
+    },
+    "708375119": {
+      "release_id": "433552231",
+      "downloads": 6
+    },
+    "708375152": {
+      "release_id": "433552231",
+      "downloads": 4
+    },
+    "708375173": {
+      "release_id": "433552231",
+      "downloads": 7
+    },
+    "708375208": {
+      "release_id": "433552231",
+      "downloads": 4
+    },
+    "708375228": {
+      "release_id": "433552231",
+      "downloads": 4
+    },
+    "708375272": {
+      "release_id": "433552231",
+      "downloads": 5
+    },
+    "708375351": {
+      "release_id": "433552231",
+      "downloads": 4
+    },
+    "708380978": {
+      "release_id": "433553969",
+      "downloads": 5
+    },
+    "708381016": {
+      "release_id": "433553969",
+      "downloads": 5
+    },
+    "708381074": {
+      "release_id": "433553969",
+      "downloads": 7
+    },
+    "708381128": {
+      "release_id": "433553969",
+      "downloads": 4
+    },
+    "708381161": {
+      "release_id": "433553969",
+      "downloads": 5
+    },
+    "708381185": {
+      "release_id": "433553969",
+      "downloads": 5
+    },
+    "708381206": {
+      "release_id": "433553969",
+      "downloads": 5
+    },
+    "708381238": {
+      "release_id": "433553969",
+      "downloads": 5
+    },
+    "708381283": {
+      "release_id": "433553969",
+      "downloads": 6
+    },
+    "708381323": {
+      "release_id": "433553969",
+      "downloads": 6
+    },
+    "708381362": {
+      "release_id": "433553969",
+      "downloads": 5
+    },
+    "708381394": {
+      "release_id": "433553969",
+      "downloads": 10
+    },
+    "708381474": {
+      "release_id": "433553969",
+      "downloads": 5
+    },
+    "708381484": {
+      "release_id": "433553969",
+      "downloads": 5
+    },
+    "708381549": {
+      "release_id": "433553969",
+      "downloads": 7
+    },
+    "708381623": {
+      "release_id": "433553969",
+      "downloads": 5
+    },
+    "708390751": {
+      "release_id": "433556274",
+      "downloads": 12
+    },
+    "708390788": {
+      "release_id": "433556274",
+      "downloads": 8
+    },
+    "708390842": {
+      "release_id": "433556274",
+      "downloads": 103
+    },
+    "708390876": {
+      "release_id": "433556274",
+      "downloads": 76
+    },
+    "708390914": {
+      "release_id": "433556274",
+      "downloads": 63
+    },
+    "708390939": {
+      "release_id": "433556274",
+      "downloads": 11
+    },
+    "708390963": {
+      "release_id": "433556274",
+      "downloads": 8
+    },
+    "708390984": {
+      "release_id": "433556274",
+      "downloads": 9
+    },
+    "708391019": {
+      "release_id": "433556274",
+      "downloads": 91
+    },
+    "708391055": {
+      "release_id": "433556274",
+      "downloads": 64
+    },
+    "708391082": {
+      "release_id": "433556274",
+      "downloads": 32
+    },
+    "708391123": {
+      "release_id": "433556274",
+      "downloads": 110
+    },
+    "708391159": {
+      "release_id": "433556274",
+      "downloads": 9
+    },
+    "708391182": {
+      "release_id": "433556274",
+      "downloads": 13
+    },
+    "708391226": {
+      "release_id": "433556274",
+      "downloads": 26
+    },
+    "708391323": {
+      "release_id": "433556274",
+      "downloads": 51
+    },
+    "748807916": {
+      "release_id": "445594694",
+      "downloads": 7
+    },
+    "748808010": {
+      "release_id": "445594694",
+      "downloads": 5
+    },
+    "748808067": {
+      "release_id": "445594694",
+      "downloads": 18
+    },
+    "748808099": {
+      "release_id": "445594694",
+      "downloads": 19
+    },
+    "748808147": {
+      "release_id": "445594694",
+      "downloads": 37
+    },
+    "748808201": {
+      "release_id": "445594694",
+      "downloads": 4
+    },
+    "748808256": {
+      "release_id": "445594694",
+      "downloads": 5
+    },
+    "748808285": {
+      "release_id": "445594694",
+      "downloads": 5
+    },
+    "748808383": {
+      "release_id": "445594694",
+      "downloads": 17
+    },
+    "748808518": {
+      "release_id": "445594694",
+      "downloads": 4
+    },
+    "748808642": {
+      "release_id": "445594694",
+      "downloads": 4
+    },
+    "748808683": {
+      "release_id": "445594694",
+      "downloads": 22
+    },
+    "748808736": {
+      "release_id": "445594694",
+      "downloads": 5
+    },
+    "748808816": {
+      "release_id": "445594694",
+      "downloads": 9
+    },
+    "748808881": {
+      "release_id": "445594694",
+      "downloads": 13
+    },
+    "748808928": {
+      "release_id": "445594694",
+      "downloads": 4
+    }
+  },
+  "removed_assets": [],
+  "removed_releases": [],
+  "total": 37557
+}

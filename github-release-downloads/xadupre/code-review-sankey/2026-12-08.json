@@ -1,0 +1,21 @@
+{
+  "date": "2026-12-08",
+  "repository": "xadupre/code-review-sankey",
+  "observed": true,
+  "releases": {
+    "466338292": {
+      "tag": "0.1.0",
+      "published_at": "2026-12-02T13:21:26Z",
+      "prerelease": false
+    }
+  },
+  "assets": {
+    "822348885": {
+      "release_id": "466338292",
+      "downloads": 2
+    }
+  },
+  "removed_assets": [],
+  "removed_releases": [],
+  "total": 2
+}

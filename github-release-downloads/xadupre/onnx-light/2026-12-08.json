@@ -1,0 +1,220 @@
+{
+  "date": "2026-12-08",
+  "repository": "xadupre/onnx-light",
+  "observed": true,
+  "releases": {
+    "472996601": {
+      "tag": "0.2.13",
+      "published_at": "2026-12-07T22:55:45Z",
+      "prerelease": false
+    }
+  },
+  "assets": {
+    "519837510": {
+      "downloads": 3
+    },
+    "550577289": {
+      "downloads": 1
+    },
+    "752787324": {
+      "downloads": 49
+    },
+    "752787325": {
+      "downloads": 8
+    },
+    "752787326": {
+      "downloads": 96
+    },
+    "752993721": {
+      "downloads": 8
+    },
+    "753049173": {
+      "downloads": 6
+    },
+    "841575451": {
+      "downloads": 1
+    },
+    "841575456": {
+      "downloads": 1
+    },
+    "841575463": {
+      "downloads": 1
+    },
+    "841575468": {
+      "downloads": 1
+    },
+    "841575470": {
+      "downloads": 13
+    },
+    "841575553": {
+      "downloads": 1
+    },
+    "841587502": {
+      "downloads": 12
+    },
+    "841587503": {
+      "downloads": 1
+    },
+    "841587505": {
+      "downloads": 1
+    },
+    "841587506": {
+      "downloads": 13
+    },
+    "841587514": {
+      "downloads": 1
+    },
+    "842112555": {
+      "downloads": 13
+    },
+    "842112557": {
+      "downloads": 1
+    },
+    "842112558": {
+      "downloads": 12
+    },
+    "842112559": {
+      "downloads": 1
+    },
+    "842112566": {
+      "downloads": 13
+    },
+    "842112644": {
+      "downloads": 1
+    },
+    "842112646": {
+      "downloads": 1
+    },
+    "842112664": {
+      "downloads": 2
+    },
+    "842112670": {
+      "downloads": 1
+    },
+    "842112672": {
+      "downloads": 1
+    },
+    "842112733": {
+      "downloads": 1
+    },
+    "842112755": {
+      "downloads": 1
+    },
+    "842112756": {
+      "downloads": 1
+    },
+    "842112760": {
+      "downloads": 1
+    },
+    "842112762": {
+      "downloads": 1
+    },
+    "847829840": {
+      "release_id": "472996601",
+      "downloads": 11
+    },
+    "847829841": {
+      "release_id": "472996601",
+      "downloads": 4
+    },
+    "847829842": {
+      "release_id": "472996601",
+      "downloads": 11
+    },
+    "847829844": {
+      "release_id": "472996601",
+      "downloads": 4
+    },
+    "847829847": {
+      "release_id": "472996601",
+      "downloads": 6
+    },
+    "847834588": {
+      "release_id": "472996601",
+      "downloads": 1
+    },
+    "847834589": {
+      "release_id": "472996601",
+      "downloads": 1
+    },
+    "847834590": {
+      "release_id": "472996601",
+      "downloads": 1
+    },
+    "847834591": {
+      "release_id": "472996601",
+      "downloads": 9
+    },
+    "847834595": {
+      "release_id": "472996601",
+      "downloads": 1
+    },
+    "847834657": {
+      "release_id": "472996601",
+      "downloads": 1
+    },
+    "848252001": {
+      "release_id": "472996601",
+      "downloads": 2
+    },
+    "848252002": {
+      "release_id": "472996601",
+      "downloads": 7
+    },
+    "848252010": {
+      "release_id": "472996601",
+      "downloads": 11
+    },
+    "848252013": {
+      "release_id": "472996601",
+      "downloads": 2
+    },
+    "848252014": {
+      "release_id": "472996601",
+      "downloads": 9
+    },
+    "848252140": {
+      "release_id": "472996601",
+      "downloads": 2
+    },
+    "848252151": {
+      "release_id": "472996601",
+      "downloads": 2
+    },
+    "848252154": {
+      "release_id": "472996601",
+      "downloads": 5
+    },
+    "848252175": {
+      "release_id": "472996601",
+      "downloads": 2
+    },
+    "848252187": {
+      "release_id": "472996601",
+      "downloads": 2
+    },
+    "848252240": {
+      "release_id": "472996601",
+      "downloads": 2
+    },
+    "848252252": {
+      "release_id": "472996601",
+      "downloads": 2
+    },
+    "848252257": {
+      "release_id": "472996601",
+      "downloads": 2
+    },
+    "848252262": {
+      "release_id": "472996601",
+      "downloads": 2
+    },
+    "848252271": {
+      "release_id": "472996601",
+      "downloads": 2
+    }
+  },
+  "removed_assets": [],
+  "removed_releases": [],
+  "total": 26785
+}
