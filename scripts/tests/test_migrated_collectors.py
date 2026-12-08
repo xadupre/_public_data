@@ -25,6 +25,13 @@ def api():
         "installs": 30,
         "requests": [],
         "errors": {},
+        "repositories": [
+            {
+                "full_name": "xadupre/onnx-light-dynamic",
+                "name": "onnx-light-dynamic",
+                "private": False,
+            }
+        ],
     }
 
     class Handler(BaseHTTPRequestHandler):
@@ -43,15 +50,7 @@ def api():
                 self.send_error(state["errors"][url.path])
                 return
             if url.path == "/users/xadupre/repos":
-                self.send_json(
-                    [
-                        {
-                            "full_name": "xadupre/onnx-light-dynamic",
-                            "name": "onnx-light-dynamic",
-                            "private": False,
-                        }
-                    ]
-                )
+                self.send_json(state["repositories"])
             elif url.path.endswith("/releases"):
                 self.send_json(
                     [
@@ -135,6 +134,38 @@ def api():
         server.shutdown()
         server.server_close()
         thread.join()
+
+
+@pytest.mark.parametrize("linked", [False, True])
+def test_release_discovery_updates_selected_projects(api, tmp_path, linked):
+    added = {"code-review-sankey", "repro-data-viewer"}
+    excluded = {
+        "devdash-agents",
+        "yet-another-onnxruntime-extensions",
+        "onnx-light-com-microsoft",
+        "code-review-sankey-extra",
+        "repro-data-viewer-extra",
+    }
+    for name in sorted(added | excluded):
+        api["repositories"].append(
+            {"full_name": f"xadupre/{name}", "name": name, "private": False}
+        )
+    home = tmp_path / "index.html"
+    home.write_text(
+        "".join(
+            f'<a href="https://github.com/xadupre/{name}">project</a>'
+            for name in sorted(added | excluded)
+        )
+        if linked
+        else ""
+    )
+    selected = releases.discover_repositories("", home)
+    assert {f"xadupre/{name}" for name in added} <= set(selected)
+    assert not {f"xadupre/{name}" for name in excluded} & set(selected)
+    assert "xadupre/onnx-light-dynamic" in selected
+    assert "onnx/onnx" in selected
+    for name in added:
+        assert releases.is_owner_project(name)
 
 
 def test_site_discovery_and_star_history(api, tmp_path):

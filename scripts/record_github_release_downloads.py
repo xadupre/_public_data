@@ -1,7 +1,8 @@
 """Record daily GitHub release download counts for ONNX and LLM repositories.
 
-Discover public xadupre onnx-light, yet-another and devdash-agents projects,
-and include ONNX upstreams, Ollama, llama.cpp, vLLM, SGLang and Megatron-LM.
+Discover selected public xadupre projects, including onnx-light, yet-another,
+code-review-sankey and repro-data-viewer, plus ONNX upstreams, Ollama, llama.cpp,
+vLLM, SGLang and Megatron-LM.
 Only attached release assets have counters; GitHub-generated source archives
 are excluded.
 """
@@ -34,21 +35,27 @@ EXTRA_UPSTREAMS = (
 )
 # Keep collecting projects no longer linked from the home page.
 EXTRA_OWNER_REPOSITORIES = (
-    "xadupre/devdash-agents",
+    "xadupre/code-review-sankey",
     "xadupre/onnx-light-kernel-images",
     "xadupre/onnx-light-ort",
     "xadupre/onnx-light-viewer",
-    "xadupre/yet-another-onnxruntime-extensions",
+    "xadupre/repro-data-viewer",
 )
 
 
 def is_owner_project(name: str) -> bool:
     """Limit owner discovery to the requested project families."""
-    if name == "onnx-light-com-microsoft":
+    if name in (
+        "onnx-light-com-microsoft",
+        "devdash-agents",
+        "yet-another-onnxruntime-extensions",
+    ):
         return False
-    return name in ("onnx-light", "devdash-agents") or name.startswith(
-        ("onnx-light-", "yet-another-")
-    )
+    return name in (
+        "onnx-light",
+        "code-review-sankey",
+        "repro-data-viewer",
+    ) or name.startswith(("onnx-light-", "yet-another-"))
 
 
 def discover_repositories(token: str, home: Path) -> list[str]:
