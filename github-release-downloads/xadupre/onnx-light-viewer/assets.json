@@ -12,5 +12,11 @@
   "755490959": "onnx-light-viewer-darwin-arm64.vsix",
   "755490960": "onnx-light-viewer-linux-arm64.vsix",
   "755490961": "onnx-light-viewer-darwin-x64.vsix",
-  "755491005": "onnx-light-viewer-win32-x64.vsix"
+  "755491005": "onnx-light-viewer-win32-x64.vsix",
+  "852512912": "onnx-light-viewer-linux-arm64.vsix",
+  "852512916": "onnx-light-viewer-linux-x64.vsix",
+  "852512920": "onnx-light-viewer-darwin-arm64.vsix",
+  "852512921": "onnx-light-viewer-darwin-x64.vsix",
+  "852512922": "onnx-light-viewer-win32-arm64.vsix",
+  "852513012": "onnx-light-viewer-win32-x64.vsix"
 }
