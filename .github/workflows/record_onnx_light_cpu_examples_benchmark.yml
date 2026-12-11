@@ -88,75 +88,24 @@ jobs:
         uses: actions/setup-python@v7
         with:
           python-version: '3.12'
-      - name: Set up CMake
-        run: |
-          python -m pip install --upgrade "cmake>=4.0"
-          cmake_bin="$(python -c 'import cmake; print(cmake.CMAKE_BIN_DIR)')"
-          echo "$cmake_bin" >> "$GITHUB_PATH"
-          export PATH="$cmake_bin:$PATH"
-          cmake --version
-      - name: Checkout onnx-light
-        uses: actions/checkout@v7
-        with:
-          repository: xadupre/onnx-light
-          path: onnx-light
-          persist-credentials: false
-          ref: main
-      - name: Checkout onnx-light-cpu
-        uses: actions/checkout@v7
-        with:
-          repository: xadupre/onnx-light-cpu
-          path: onnx-light-cpu
-          persist-credentials: false
-          ref: main
-      - name: Set up sccache
-        uses: mozilla-actions/sccache-action@v0.0.11
-      - name: Configure build parallelism
-        run: |
-          echo "CMAKE_BUILD_PARALLEL_LEVEL=$(nproc)" >> "$GITHUB_ENV"
-      - name: Install onnx, onnxruntime and build onnx-light from source
+      - name: Install latest GitHub release wheels
         env:
-          SCCACHE_GHA_ENABLED: 'true'
+          GH_TOKEN: ${{ github.token }}
         run: |
-          # The onnx-light-cpu ``register_kernels()`` call used by the benchmark
-          # lives in the compiled ``_cpuregister`` extension, which is only built
-          # when onnx-light-cpu is compiled with
-          # ``ONNX_LIGHT_CPU_WITH_ONNX_LIGHT=ON``. That build links onnx-light's
-          # ``lib_onnx_core`` located via ``find_package(onnx_light)``. Build
-          # the Python runtime and the C++ package in the same wheel so their
-          # nanobind RuntimeContext types match.
-          # Both extensions must also use the same (regular) Python ABI.
-          python -m pip install --upgrade pip
-          pip install onnx onnxruntime numpy scikit-build-core nanobind
-          pip install ./onnx-light \
-            -C cmake.define.ONNX_LIGHT_INSTALL=ON \
-            -C cmake.define.ONNX_LIGHT_PYTHON_STABLE_ABI=OFF \
-            -C cmake.define.CMAKE_C_COMPILER_LAUNCHER=sccache \
-            -C cmake.define.CMAKE_CXX_COMPILER_LAUNCHER=sccache
-          onnx_light_prefix="$(python -c 'import sysconfig; print(sysconfig.get_path("platlib"))')"
-          test -f "${onnx_light_prefix}/lib/cmake/onnx_light/onnx_lightConfig.cmake"
-          echo "CMAKE_PREFIX_PATH=${onnx_light_prefix}${CMAKE_PREFIX_PATH:+:$CMAKE_PREFIX_PATH}" >> "$GITHUB_ENV"
-          # Load the runtime's copy first; the C++ install has the same libraries
-          # but lives under lib/ for find_package(onnx_light).
-          echo "LD_LIBRARY_PATH=${onnx_light_prefix}/onnx_light/onnx_py:${onnx_light_prefix}/lib${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}" >> "$GITHUB_ENV"
-      - name: Build and install onnx-light-cpu with the onnx-light integration
-        working-directory: onnx-light-cpu
-        env:
-          SCCACHE_GHA_ENABLED: 'true'
-        run: |
-          # Enable the onnx-light integration so the ``_cpuregister`` extension -
-          # and therefore ``onnx_light_cpu.register_kernels()`` used by the
-          # benchmark - is compiled and links the same shared ``lib_onnx_core``
-          # that the running ``onnx_light`` uses.
-          pip install \
-            --no-deps \
-            -C build-dir=build \
-            -C cmake.build-type=Release \
-            -C cmake.define.ONNX_LIGHT_CPU_WITH_ONNX_LIGHT=ON \
-            -C cmake.define.ONNX_LIGHT_CPU_PYTHON_STABLE_ABI=OFF \
-            -C cmake.define.CMAKE_C_COMPILER_LAUNCHER=sccache \
-            -C cmake.define.CMAKE_CXX_COMPILER_LAUNCHER=sccache \
-            . -v
+          release_wheel() {
+            local project="$1"
+            local distribution="${project//-/_}"
+            # Match full wheels only; reduced wheels carry an extra build tag.
+            gh api "repos/xadupre/${project}/releases/latest" --jq "
+              [.assets[] | select(.name | test(\"^${distribution}-[^-]+-cp312-cp312-manylinux.*_x86_64[.]whl$\"))]
+              | if length == 1 then .[0].browser_download_url
+                else error(\"Expected one full CPython 3.12 manylinux x86_64 wheel for ${project}\")
+                end"
+          }
+          onnx_light_wheel="$(release_wheel onnx-light)"
+          onnx_light_cpu_wheel="$(release_wheel onnx-light-cpu)"
+          python -m pip install --only-binary=:all: \
+            "$onnx_light_wheel" "$onnx_light_cpu_wheel" onnx onnxruntime
       - name: pip freeze
         run: pip freeze
       - name: Verify onnx-light runtime compatibility
