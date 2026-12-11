@@ -54,6 +54,24 @@ MIGRATED_RECORDERS = {
         "python -u data/scripts/record_pr_activity.py --repo onnx/onnx",
         {"onnx/pr_activity.csv", "onnx/open_pulls.json"},
     ),
+    "record_onnxruntime_pr_activity": (
+        "11 5 * * *",
+        "python -u data/scripts/record_pr_activity.py --repo microsoft/onnxruntime",
+        {"onnxruntime/pr_activity.csv", "onnxruntime/open_pulls.json"},
+    ),
+    "record_onnxruntime_genai_pr_activity": (
+        "15 5 * * *",
+        "python -u data/scripts/record_pr_activity.py --repo microsoft/onnxruntime-genai",
+        {"onnxruntime-genai/pr_activity.csv", "onnxruntime-genai/open_pulls.json"},
+    ),
+    "record_onnxruntime_extensions_pr_activity": (
+        "19 5 * * *",
+        "python -u data/scripts/record_pr_activity.py --repo microsoft/onnxruntime-extensions",
+        {
+            "onnxruntime-extensions/pr_activity.csv",
+            "onnxruntime-extensions/open_pulls.json",
+        },
+    ),
     "record_scikit_learn_pr_activity": (
         "29 5 * * *",
         "python -u data/scripts/record_pr_activity.py --repo scikit-learn/scikit-learn",

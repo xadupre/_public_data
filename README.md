@@ -5,8 +5,9 @@ to this repository, without a checkout of `cache_data`. Existing CSV and JSON
 paths and formats are preserved.
 
 Most `record_*.yml` workflows in `.github/workflows` run weekly. The GitHub
-stars, GitHub release downloads, VS Code downloads, and ollama/onnx/scikit-learn/sglang/vllm
-PR activity workflows run daily at their original UTC times. All can also be
+stars, GitHub release downloads, and VS Code downloads workflows run daily,
+as do the PR activity workflows for Ollama, ONNX, ONNX Runtime, ONNX Runtime
+GenAI, ONNX Runtime Extensions, scikit-learn, SGLang, and vLLM. All can also be
 started manually by the repository owner, on `main` only.
 
 The stars and release-download collectors check out `xadupre.github.io` read-only
@@ -48,7 +49,7 @@ Build jobs have read-only GitHub permissions, do not persist checkout
 credentials and never receive `BOT_TOKEN`. They upload only their declared data
 outputs. A separate, reusable publication job checks out trusted scripts from
 `main`, validates those outputs, verifies the token owner's identity, and
-commits only the declared paths. The seven daily collectors and the combined
+commits only the declared paths. The daily collectors and the combined
 onnx-light workflow also reject publication if their declared outputs changed
 since collection began. Missing credentials or conflicting updates fail explicitly.
 
