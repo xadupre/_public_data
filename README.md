@@ -27,12 +27,18 @@ totals are preserved as unobserved historical entries, with a warning; missing
 per-asset historical counts cannot be reconstructed. A partially present project
 history remains an error.
 
+The onnx-light coverage and backend benchmark workflows install full wheels
+from the latest GitHub releases. The load/save timings workflow uses the wheel,
+C++ SDK and timing sources from the same release; a manual run can select a
+different release tag. The package-size workflows still measure their selected
+source revisions.
+
 Two comparative benchmarks are included:
 
 * `record_onnx_light_benchmark.yml`: ONNX Runtime, onnx-light and onnx-light-cpu
   on the ONNX backend tests; writes `onnx-light/benchmark.json`. It also records
   shape inference, inplace, release-after and shape-tag coverage using the same
-  builds. It runs on Mondays at 07:41 UTC; successful collections can still be
+  releases. It runs on Mondays at 07:41 UTC; successful collections can still be
   published if another collection fails, and the run reports the failure.
 * `record_onnx_light_cpu_examples_benchmark.yml`: ONNX Runtime versus
   onnx-light-cpu on the CPU benchmark-tagged C++ tests. It installs the full

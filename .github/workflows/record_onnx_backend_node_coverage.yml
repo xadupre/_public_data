@@ -24,20 +24,6 @@ jobs:
         uses: actions/setup-python@v7
         with:
           python-version: '3.12'
-      - name: Set up CMake
-        run: |
-          python -m pip install --upgrade "cmake>=4.0"
-          cmake_bin="$(python -c 'import cmake; print(cmake.CMAKE_BIN_DIR)')"
-          echo "$cmake_bin" >> "$GITHUB_PATH"
-          export PATH="$cmake_bin:$PATH"
-          cmake --version
-      - name: Checkout onnx-light
-        uses: actions/checkout@v7
-        with:
-          repository: xadupre/onnx-light
-          path: onnx-light
-          persist-credentials: false
-          ref: main
       - name: Checkout yet-another-onnx-builder
         uses: actions/checkout@v7
         with:
@@ -45,24 +31,12 @@ jobs:
           path: yet-another-onnx-builder
           persist-credentials: false
           ref: main
-      - name: Detect CPU cores
-        run: |
-          echo "CMAKE_BUILD_PARALLEL_LEVEL=$(nproc)" >> "$GITHUB_ENV"
-      - name: Resolve onnx-light release dependencies
+      - name: Install the onnx-light release wheel and yobx
         env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_TOKEN: ${{ github.token }}
         run: |
-          python -m pip install --upgrade pip packaging
-          python "$GITHUB_WORKSPACE/data/scripts/resolve_onnx_light_dependencies.py" \
-            --project "$GITHUB_WORKSPACE/onnx-light" \
-            --project "$GITHUB_WORKSPACE/yet-another-onnx-builder" \
-            --wheelhouse "$RUNNER_TEMP/onnx-light-wheels"
-      - name: Install onnx, onnxruntime, onnx-light and yobx
-        run: |
-          python -m pip install --upgrade pip
-          pip install onnx onnxruntime numpy scikit-build-core nanobind
-          pip install ./onnx-light -v
-          pip install ./yet-another-onnx-builder -v
+          wheel="$(python data/scripts/onnx_release.py onnx-light)"
+          python -m pip install "$wheel" onnx onnxruntime ./yet-another-onnx-builder
       - name: pip freeze
         run: pip freeze
       - name: Record backend node test coverage snapshot

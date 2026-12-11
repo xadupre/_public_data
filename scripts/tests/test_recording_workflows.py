@@ -222,7 +222,7 @@ def test_both_comparative_benchmarks_are_migrated():
     assert len(triggers["schedule"]) == len(examples.BENCHMARK_TYPES)
 
 
-def test_combined_onnx_light_workflow_builds_once_and_runs_all_collectors():
+def test_combined_onnx_light_workflow_preserves_partial_publication():
     workflow = yaml.safe_load(
         (WORKFLOWS / "record_onnx_light_benchmark.yml").read_text()
     )
@@ -245,18 +245,20 @@ def test_combined_onnx_light_workflow_builds_once_and_runs_all_collectors():
     for step_id in ("inplace", "release_after", "shape_tag"):
         assert "if" not in by_id[step_id]
     assert by_id["shape_dependencies"]["continue-on-error"] is True
-    assert by_id["build_cpu"]["continue-on-error"] is True
+    assert by_id["install_cpu"]["continue-on-error"] is True
     assert by_id["verify_cpu"]["continue-on-error"] is True
+    assert by_id["verify_cpu"]["if"] == (
+        "${{ steps.install_cpu.outcome == 'success' }}"
+    )
     assert "onnx_ir" in by_id["shape_dependencies"]["run"]
     assert "onnx-shape-inference" in by_id["shape_dependencies"]["run"]
     assert "git+" not in by_id["shape_dependencies"]["run"]
     assert "sympy" in by_id["shape_dependencies"]["run"]
-    all_commands = "\n".join(step.get("run", "") for step in steps)
-    assert all_commands.count("pip install ./onnx-light ") == 1
-    assert sum(step.get("working-directory") == "onnx-light-cpu" for step in steps) == 1
-    assert (
-        "-C cmake.define.ONNX_LIGHT_CPU_WITH_ONNX_LIGHT=ON" in by_id["build_cpu"]["run"]
-    )
+    for step_id in ("shape_dependencies", "install_cpu"):
+        assert by_id[step_id]["env"]["ONNX_LIGHT_WHEEL"] == (
+            "${{ steps.install_light.outputs.wheel }}"
+        )
+        assert '"$ONNX_LIGHT_WHEEL"' in by_id[step_id]["run"]
     assert record["outputs"]["base-revision"] == (
         "${{ steps.checkout_data.outputs.commit }}"
     )

@@ -113,12 +113,8 @@ jobs:
           # Build a distributable wheel from the onnx-light checkout and
           # append one CSV row per .whl file produced to
           # data/onnx-light/wheel_sizes.csv inside the
-          # data checkout. This is the primary source of data
-          # for the wheel-size series on
-          # dashboard/onnx-light/package-size.html: it does not depend on
-          # the upstream ``build_release.yml`` workflow (which has had no
-          # successful artifact-producing run, leaving the chart empty
-          # before this step was added). The CSV columns
+          # data checkout. This measures the selected source revision
+          # alongside the upstream release artifacts. The CSV columns
           # (date,commit,run_id,size,name) match the schema produced by
           # scripts/record_wheel_sizes.py so the dashboard can consume rows
           # from either source interchangeably.
@@ -200,13 +196,13 @@ jobs:
             echo "No reduced wheel was produced by 'pip wheel .'; nothing to record." >&2
             exit 1
           fi
-      - name: Record wheel and shared library sizes from build_release.yml artifacts
+      - name: Record wheel and shared library sizes from build_release_wheel.yml artifacts
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           # Complement the locally-built wheel and shared-library snapshots
           # recorded above with the per-platform/per-Python sizes published by
-          # successful runs of the upstream ``build_release.yml`` workflow in
+          # successful runs of the upstream ``build_release_wheel.yml`` workflow in
           # xadupre/onnx-light, when any are available. A single download of
           # each artifact feeds both series: ``.whl`` sizes are appended to
           # data/onnx-light/wheel_sizes.csv (deduplicated by ``run_id``)
@@ -219,7 +215,7 @@ jobs:
           python -u "${GITHUB_WORKSPACE}/data/scripts/record_wheel_sizes.py" \
             --cache-dir "${GITHUB_WORKSPACE}/data" \
             --repo xadupre/onnx-light \
-            --workflow build_release.yml \
+            --workflow build_release_wheel.yml \
             --months 6
       - name: Record reduced wheel sizes from build_reduced_wheel.yml artifacts
         env:
