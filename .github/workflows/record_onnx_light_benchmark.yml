@@ -29,88 +29,35 @@ jobs:
         uses: actions/setup-python@v7
         with:
           python-version: '3.12'
-      - name: Set up CMake
+      - name: Install the onnx-light release wheel
+        id: install_light
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
-          python -m pip install --upgrade "cmake>=4.0"
-          cmake_bin="$(python -c 'import cmake; print(cmake.CMAKE_BIN_DIR)')"
-          echo "$cmake_bin" >> "$GITHUB_PATH"
-          export PATH="$cmake_bin:$PATH"
-          cmake --version
-      - name: Checkout onnx-light
-        uses: actions/checkout@v7
-        with:
-          repository: xadupre/onnx-light
-          path: onnx-light
-          persist-credentials: false
-          ref: main
-      - name: Checkout onnx-light-cpu
-        uses: actions/checkout@v7
-        with:
-          repository: xadupre/onnx-light-cpu
-          path: onnx-light-cpu
-          persist-credentials: false
-          ref: main
-      - name: Set up sccache
-        uses: mozilla-actions/sccache-action@v0.0.11
-      - name: Configure build parallelism
-        run: |
-          echo "CMAKE_BUILD_PARALLEL_LEVEL=$(nproc)" >> "$GITHUB_ENV"
-      - name: Install common dependencies
-        run: |
-          python -m pip install --upgrade pip
-          pip install onnx onnxruntime numpy scikit-build-core nanobind
+          wheel="$(python data/scripts/onnx_release.py onnx-light)"
+          python -m pip install --only-binary=:all: "$wheel" onnx onnxruntime
+          echo "wheel=$wheel" >> "$GITHUB_OUTPUT"
       - name: Install shape inference dependencies
         id: shape_dependencies
         continue-on-error: true
-        run: |
-          pip install onnx_ir onnx-shape-inference sympy
-      - name: Build and install onnx-light from source
         env:
-          SCCACHE_GHA_ENABLED: 'true'
+          ONNX_LIGHT_WHEEL: ${{ steps.install_light.outputs.wheel }}
         run: |
-          # The ``onnx_light_cpu`` benchmark backend calls
-          # ``onnx_light_cpu.register_kernels()``, which lives in the compiled
-          # ``_cpuregister`` extension. That extension is only built when
-          # onnx-light-cpu is compiled with ``ONNX_LIGHT_CPU_WITH_ONNX_LIGHT=ON``,
-          # and that build links onnx-light's ``lib_onnx_core`` located via
-          # ``find_package(onnx_light)``. Build the Python runtime and CMake
-          # package in one wheel so both extensions use the same libraries.
-          # Explicitly use the regular Python ABI in both builds: nanobind
-          # cannot share RuntimeContext types across regular and stable ABIs.
-          pip install ./onnx-light \
-            -C cmake.define.ONNX_LIGHT_INSTALL=ON \
-            -C cmake.define.ONNX_LIGHT_PYTHON_STABLE_ABI=OFF \
-            -C cmake.define.CMAKE_C_COMPILER_LAUNCHER=sccache \
-            -C cmake.define.CMAKE_CXX_COMPILER_LAUNCHER=sccache
-          onnx_light_prefix="$(python -c 'import sysconfig; print(sysconfig.get_path("platlib"))')"
-          test -f "${onnx_light_prefix}/lib/cmake/onnx_light/onnx_lightConfig.cmake"
-          echo "CMAKE_PREFIX_PATH=${onnx_light_prefix}${CMAKE_PREFIX_PATH:+:$CMAKE_PREFIX_PATH}" >> "$GITHUB_ENV"
-          echo "LD_LIBRARY_PATH=${onnx_light_prefix}/onnx_light/onnx_py:${onnx_light_prefix}/lib${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}" >> "$GITHUB_ENV"
-      - name: Build and install onnx-light-cpu with the onnx-light integration
-        id: build_cpu
-        working-directory: onnx-light-cpu
+          python -m pip install "$ONNX_LIGHT_WHEEL" onnx_ir onnx-shape-inference sympy
+      - name: Install the onnx-light-cpu release wheel
+        id: install_cpu
         continue-on-error: true
         env:
-          SCCACHE_GHA_ENABLED: 'true'
+          GH_TOKEN: ${{ github.token }}
+          ONNX_LIGHT_WHEEL: ${{ steps.install_light.outputs.wheel }}
         run: |
-          # Enable the onnx-light integration so the ``_cpuregister`` extension -
-          # and therefore ``onnx_light_cpu.register_kernels()`` used by the
-          # benchmark - is compiled and links the same shared ``lib_onnx_core``
-          # that the running ``onnx_light`` uses.
-          pip install \
-            --no-deps \
-            -C build-dir=build \
-            -C cmake.build-type=Release \
-            -C cmake.define.ONNX_LIGHT_CPU_WITH_ONNX_LIGHT=ON \
-            -C cmake.define.ONNX_LIGHT_CPU_PYTHON_STABLE_ABI=OFF \
-            -C cmake.define.CMAKE_C_COMPILER_LAUNCHER=sccache \
-            -C cmake.define.CMAKE_CXX_COMPILER_LAUNCHER=sccache \
-            . -v
+          cpu_wheel="$(python data/scripts/onnx_release.py onnx-light-cpu)"
+          python -m pip install --only-binary=:all: "$ONNX_LIGHT_WHEEL" "$cpu_wheel"
       - name: pip freeze
         run: pip freeze
       - name: Verify onnx-light runtime compatibility
         id: verify_cpu
-        if: ${{ steps.build_cpu.outcome == 'success' }}
+        if: ${{ steps.install_cpu.outcome == 'success' }}
         continue-on-error: true
         run: |
           PYTHONPATH=data/scripts python - <<'PY'

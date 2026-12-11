@@ -3,9 +3,9 @@ on:
   workflow_dispatch:
     inputs:
       ref:
-        description: Git ref (branch, tag or SHA) of xadupre/onnx-light to benchmark
+        description: GitHub release tag of xadupre/onnx-light to benchmark (defaults to latest)
         required: false
-        default: main
+        type: string
   schedule:
     - cron: 23 8 * * 1
 concurrency:
@@ -25,17 +25,24 @@ jobs:
           ref: main
           path: data
           persist-credentials: false
-      - name: Checkout onnx-light
-        uses: actions/checkout@v7
-        with:
-          repository: xadupre/onnx-light
-          ref: ${{ inputs.ref || 'main' }}
-          path: onnx-light
-          persist-credentials: false
       - name: Set up Python
         uses: actions/setup-python@v7
         with:
           python-version: '3.12'
+      - name: Resolve onnx-light release assets
+        id: release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RELEASE_TAG: ${{ inputs.ref }}
+        run: |
+          python data/scripts/onnx_release.py onnx-light --tag "$RELEASE_TAG" --with-sdk >> "$GITHUB_OUTPUT"
+      - name: Checkout timing examples at the release tag
+        uses: actions/checkout@v7
+        with:
+          repository: xadupre/onnx-light
+          ref: refs/tags/${{ steps.release.outputs.tag }}
+          path: onnx-light
+          persist-credentials: false
       - name: Set up CMake
         run: |
           python -m pip install --upgrade "cmake>=4.0"
@@ -46,24 +53,27 @@ jobs:
       - name: Detect CPU cores
         run: |
           echo "CMAKE_BUILD_PARALLEL_LEVEL=$(nproc)" >> "$GITHUB_ENV"
-      - name: Install onnx-light with documentation dependencies
+      - name: Install the onnx-light release wheel with documentation dependencies
+        env:
+          ONNX_LIGHT_WHEEL: ${{ steps.release.outputs.wheel }}
         run: |
-          python -m pip install --upgrade pip
-          pip install "./onnx-light[docs]" -v
-      - name: Build C++ load benchmark for onnx-light
+          python -m pip install "onnx-light[docs] @ $ONNX_LIGHT_WHEEL"
+      - name: Install the onnx-light C++ SDK
+        env:
+          ONNX_LIGHT_SDK: ${{ steps.release.outputs.sdk }}
+        run: |
+          curl --fail --silent --show-error --location "$ONNX_LIGHT_SDK" \
+            --output "$RUNNER_TEMP/onnx-light-cpp.tar.gz"
+          tar -xzf "$RUNNER_TEMP/onnx-light-cpp.tar.gz" -C "$RUNNER_TEMP"
+      - name: Link the C++ load and save benchmarks against the release SDK
         working-directory: onnx-light
         run: |
-          bash examples/load_onnx_light_time/build.sh \
-            "${PWD}/build/install-examples" \
-            "${PWD}/build/examples-lib" \
-            "${PWD}/build/examples/load_onnx_light_time"
-      - name: Build C++ save benchmark for onnx-light
-        working-directory: onnx-light
-        run: |
-          bash examples/save_onnx_light_time/build.sh \
-            "${PWD}/build/install-examples" \
-            "${PWD}/build/examples-lib" \
-            "${PWD}/build/examples/save_onnx_light_time"
+          for example in load_onnx_light_time save_onnx_light_time; do
+            cmake -S "examples/$example" -B "build/examples/$example" \
+              -DCMAKE_BUILD_TYPE=Release \
+              -DCMAKE_PREFIX_PATH="$RUNNER_TEMP/onnx-light-cpp"
+            cmake --build "build/examples/$example" --config Release --parallel "$CMAKE_BUILD_PARALLEL_LEVEL"
+          done
       - name: Build C++ load benchmark for ONNX
         working-directory: onnx-light
         run: |

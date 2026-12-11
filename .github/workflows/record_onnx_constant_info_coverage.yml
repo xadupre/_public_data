@@ -24,28 +24,12 @@ jobs:
         uses: actions/setup-python@v7
         with:
           python-version: '3.12'
-      - name: Set up CMake
+      - name: Install the onnx-light release wheel
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
-          python -m pip install --upgrade "cmake>=4.0"
-          cmake_bin="$(python -c 'import cmake; print(cmake.CMAKE_BIN_DIR)')"
-          echo "$cmake_bin" >> "$GITHUB_PATH"
-          export PATH="$cmake_bin:$PATH"
-          cmake --version
-      - name: Checkout onnx-light
-        uses: actions/checkout@v7
-        with:
-          repository: xadupre/onnx-light
-          path: onnx-light
-          persist-credentials: false
-          ref: main
-      - name: Detect CPU cores
-        run: |
-          echo "CMAKE_BUILD_PARALLEL_LEVEL=$(nproc)" >> "$GITHUB_ENV"
-      - name: Install onnx and onnx-light
-        run: |
-          python -m pip install --upgrade pip
-          pip install onnx numpy scikit-build-core nanobind
-          pip install ./onnx-light -v
+          wheel="$(python data/scripts/onnx_release.py onnx-light)"
+          python -m pip install --only-binary=:all: "$wheel" onnx
       - name: pip freeze
         run: pip freeze
       - name: Record constant information coverage snapshot
