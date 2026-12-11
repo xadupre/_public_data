@@ -35,8 +35,10 @@ Two comparative benchmarks are included:
   builds. It runs on Mondays at 07:41 UTC; successful collections can still be
   published if another collection fails, and the run reports the failure.
 * `record_onnx_light_cpu_examples_benchmark.yml`: ONNX Runtime versus
-  onnx-light-cpu on the CPU benchmark-tagged C++ tests. Each of the 12 data types
-  has one weekly slot; writes `onnx-light-cpu/examples_benchmark.json`.
+  onnx-light-cpu on the CPU benchmark-tagged C++ tests. It installs the full
+  wheels from the latest GitHub releases of onnx-light and onnx-light-cpu.
+  Each of the 12 data types has one weekly slot; writes
+  `onnx-light-cpu/examples_benchmark.json`.
 
 ## Publishing
 
