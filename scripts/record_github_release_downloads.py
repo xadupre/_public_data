@@ -2,7 +2,7 @@
 
 Discover selected public xadupre projects, including onnx-light, yet-another,
 code-review-sankey and repro-data-viewer, plus ONNX upstreams, Ollama, llama.cpp,
-vLLM, SGLang and Megatron-LM.
+vLLM, vllm.cpp, SGLang and Megatron-LM.
 Only attached release assets have counters; GitHub-generated source archives
 are excluded.
 """
@@ -33,6 +33,7 @@ EXTRA_UPSTREAMS = (
     "sgl-project/sglang",
     "NVIDIA/Megatron-LM",
 )
+RELEASE_ONLY_UPSTREAMS = ("localai-org/vllm.cpp",)
 # Keep collecting projects no longer linked from the home page.
 EXTRA_OWNER_REPOSITORIES = (
     "xadupre/code-review-sankey",
@@ -210,7 +211,7 @@ def record_downloads(
     if repositories is None:
         if home is None:
             raise ValueError("Provide the website index.html with --home for discovery")
-        repositories = discover_repositories(token, home)
+        repositories = [*discover_repositories(token, home), *RELEASE_ONLY_UPSTREAMS]
     selected = sorted(set(repositories))
     if not selected:
         raise RuntimeError("No ONNX repositories selected")

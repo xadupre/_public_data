@@ -1,0 +1,160 @@
+{
+  "latest": [
+    {
+      "number": 3628,
+      "title": "fix(BACKEND-TENSTORRENT): release keep-quant word shadows with the borrowed mmap",
+      "user": "lu-zero",
+      "created_at": "2026-12-11T22:06:25Z"
+    },
+    {
+      "number": 3627,
+      "title": "feat(BACKEND-TENSTORRENT-QWEN4-EXP): the W0-W6 TT waves (grouped IQ1_S decode served)",
+      "user": "lu-zero",
+      "created_at": "2026-12-10T11:57:38Z"
+    },
+    {
+      "number": 3626,
+      "title": "records(MODEL-MM-QWEN4-EXP): re-pin the llama.cpp oracle to 8e821c7",
+      "user": "lu-zero",
+      "created_at": "2026-12-10T06:32:37Z"
+    },
+    {
+      "number": 3625,
+      "title": "fix(BACKEND-TENSTORRENT-KEEPQUANT-OUT-SLICE): bound the int8dot out write",
+      "user": "lu-zero",
+      "created_at": "2026-12-09T10:15:08Z"
+    },
+    {
+      "number": 3624,
+      "title": "perf(FLINT-CPU-ROPE-CACHE): gather Flint's sliding RoPE from one shared cos|sin table",
+      "user": "lu-zero",
+      "created_at": "2026-12-09T07:01:23Z"
+    },
+    {
+      "number": 3623,
+      "title": "backend(BACKEND-TENSTORRENT-RMSNORM-COMPOSED-STALE): stop the stale row-scale read",
+      "user": "lu-zero",
+      "created_at": "2026-12-08T23:59:40Z"
+    },
+    {
+      "number": 3622,
+      "title": "perf(KERNEL-ATTN-PAGED-GQA-REUSE): reject K/V reuse across q-heads, keep the GQA dtype case",
+      "user": "lu-zero",
+      "created_at": "2026-12-08T20:18:05Z"
+    },
+    {
+      "number": 3621,
+      "title": "fix(KERNEL-ATTN-PAGED-NEON-EXACT): make the NEON paged-attn lane bit-exact",
+      "user": "lu-zero",
+      "created_at": "2026-12-08T18:03:35Z"
+    },
+    {
+      "number": 3620,
+      "title": "perf(FLINT-KQ-ROUTED-GROUPED): route routed experts through the grouped GEMM",
+      "user": "lu-zero",
+      "created_at": "2026-12-08T12:15:55Z"
+    },
+    {
+      "number": 3619,
+      "title": "test(FLINT-P150-ATTENTION): record the arm-order permutation matrix of the device-attention band",
+      "user": "lu-zero",
+      "created_at": "2026-12-08T08:44:07Z"
+    }
+  ],
+  "oldest": [
+    {
+      "number": 3333,
+      "title": "fix(records): add a scoped .gitattributes line-ending policy so the byte-exact issue index can pass",
+      "user": "phantomic12",
+      "created_at": "2026-09-27T23:20:40Z"
+    },
+    {
+      "number": 3334,
+      "title": "fix(BACKEND-VULKAN): correct three false records about the B60; VK-I's staging half is answered by ReBAR",
+      "user": "phantomic12",
+      "created_at": "2026-09-27T23:20:55Z"
+    },
+    {
+      "number": 3342,
+      "title": "fix(GATE-ISSUE-INDEX-TABLE-SHAPE): declare the three rows their own specs name, so the issue index can validate a record again",
+      "user": "phantomic12",
+      "created_at": "2026-09-28T01:58:05Z"
+    },
+    {
+      "number": 3344,
+      "title": "fix(ENG-RECORD-ANCHOR-RATCHET): restore the 35 definitions c12b376b2 deleted, unwired, and measure the rot they had been hiding",
+      "user": "phantomic12",
+      "created_at": "2026-09-28T06:48:52Z"
+    },
+    {
+      "number": 3354,
+      "title": "record(ENG-RECORD-CONFLICT-SURFACES): retire the dangling check-agent-record.py line 1973 citation from row 898 and ISSUE-GH-2317",
+      "user": "phantomic12",
+      "created_at": "2026-09-29T17:10:57Z"
+    },
+    {
+      "number": 3356,
+      "title": "feat(ENG-HOST-EMBEDDING): gather the token table on the host",
+      "user": "iiLaurens",
+      "created_at": "2026-09-29T21:06:16Z"
+    },
+    {
+      "number": 3360,
+      "title": "perf(KV-FP8): serve fp8 KV prefill through the bf16 dense dequant",
+      "user": "iiLaurens",
+      "created_at": "2026-09-29T21:17:29Z"
+    },
+    {
+      "number": 3363,
+      "title": "fix(tokenizer): resolve eos/bos ids from tokenizer_config.json (MODEL-QWEN35-EXL3)",
+      "user": "ghazni101",
+      "created_at": "2026-09-30T16:48:18Z"
+    },
+    {
+      "number": 3367,
+      "title": "record(ENG-RECORD-CONFLICT-SURFACES): retire eleven dangling checker-line citations, five to symbol anchors and six to retirement prose",
+      "user": "phantomic12",
+      "created_at": "2026-10-01T05:56:56Z"
+    },
+    {
+      "number": 3368,
+      "title": "feat(vulkan): native kCausalConv1dFwd, the GDN prefill conv",
+      "user": "allenk",
+      "created_at": "2026-10-01T11:38:47Z"
+    }
+  ],
+  "ages_days": [
+    75.75191876216435,
+    75.75174515105324,
+    75.64260163253472,
+    75.44066876216435,
+    74.00866644734953,
+    73.84525209549768,
+    73.83746274364583,
+    73.0243956140162,
+    72.47673357697916,
+    72.23933774364583,
+    70.59599283623842,
+    69.58570348438657,
+    69.5237706140162,
+    67.61563403994212,
+    66.34748589179398,
+    55.53304144734953,
+    55.402022928831016,
+    42.73867802142361,
+    42.65844653994213,
+    42.05193033623843,
+    41.88983542883102,
+    41.482983576979166,
+    4.36063403994213,
+    4.213550706608796,
+    3.972115521423611,
+    3.8787127436458335,
+    3.7248354288310184,
+    3.431976632534722,
+    3.297428021423611,
+    2.451953484386574,
+    2.2262474658680556,
+    0.8034812621643518
+  ]
+}
