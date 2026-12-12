@@ -151,7 +151,30 @@
         "xadupre/repro-data-viewer": 0,
         "xadupre/yet-another-onnx-builder": 1
       }
+    },
+    {
+      "date": "2026-12-12",
+      "stars": {
+        "NVIDIA/Megatron-LM": 18709,
+        "ggml-org/llama.cpp": 138983,
+        "localai-org/vllm.cpp": 507,
+        "microsoft/onnxruntime": 146,
+        "microsoft/onnxruntime-extensions": 2,
+        "microsoft/onnxruntime-genai": 6,
+        "ollama/ollama": 189991,
+        "onnx/onnx": 21842,
+        "sgl-project/sglang": 39752,
+        "vllm-project/vllm": 98739,
+        "xadupre/code-review-sankey": 0,
+        "xadupre/onnx-light": 5,
+        "xadupre/onnx-light-cpu": 4,
+        "xadupre/onnx-light-cuda": 0,
+        "xadupre/onnx-light-kernel-images": 0,
+        "xadupre/onnx-light-viewer": 1,
+        "xadupre/repro-data-viewer": 0,
+        "xadupre/yet-another-onnx-builder": 1
+      }
     }
   ],
-  "updated_at": "2026-12-11T23:58:25Z"
+  "updated_at": "2026-12-12T22:47:31Z"
 }
