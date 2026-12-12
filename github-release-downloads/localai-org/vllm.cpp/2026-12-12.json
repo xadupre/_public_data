@@ -1,0 +1,136 @@
+{
+  "date": "2026-12-12",
+  "repository": "localai-org/vllm.cpp",
+  "observed": true,
+  "releases": {
+    "356449687": {
+      "tag": "v0.0.1-m03-parity-27b-35b",
+      "published_at": "2026-07-19T22:47:24Z",
+      "prerelease": false
+    },
+    "365583961": {
+      "tag": "v0.0.2-alpha",
+      "published_at": "2026-08-05T14:22:51Z",
+      "prerelease": false
+    },
+    "367429794": {
+      "tag": "v0.0.2-alpha1-ci-test",
+      "published_at": "2026-08-09T08:58:19Z",
+      "prerelease": false
+    },
+    "368476705": {
+      "tag": "v0.0.2",
+      "published_at": "2026-08-11T10:05:38Z",
+      "prerelease": false
+    }
+  },
+  "assets": {
+    "509973881": {
+      "release_id": "368476705",
+      "downloads": 46
+    },
+    "509973883": {
+      "release_id": "368476705",
+      "downloads": 15
+    },
+    "509973885": {
+      "release_id": "368476705",
+      "downloads": 12
+    },
+    "509973886": {
+      "release_id": "368476705",
+      "downloads": 30
+    },
+    "509973887": {
+      "release_id": "368476705",
+      "downloads": 17
+    },
+    "509973892": {
+      "release_id": "368476705",
+      "downloads": 15
+    },
+    "509973894": {
+      "release_id": "368476705",
+      "downloads": 69
+    },
+    "509973897": {
+      "release_id": "368476705",
+      "downloads": 18
+    },
+    "509973900": {
+      "release_id": "368476705",
+      "downloads": 26
+    },
+    "509973901": {
+      "release_id": "368476705",
+      "downloads": 126
+    },
+    "509973903": {
+      "release_id": "368476705",
+      "downloads": 14
+    },
+    "509973912": {
+      "release_id": "368476705",
+      "downloads": 24
+    },
+    "509973913": {
+      "release_id": "368476705",
+      "downloads": 74
+    },
+    "509973926": {
+      "release_id": "368476705",
+      "downloads": 10
+    },
+    "509973927": {
+      "release_id": "368476705",
+      "downloads": 13
+    },
+    "509973929": {
+      "release_id": "368476705",
+      "downloads": 19
+    },
+    "509973930": {
+      "release_id": "368476705",
+      "downloads": 7
+    },
+    "509973931": {
+      "release_id": "368476705",
+      "downloads": 9
+    },
+    "509973935": {
+      "release_id": "368476705",
+      "downloads": 18
+    },
+    "509973939": {
+      "release_id": "368476705",
+      "downloads": 9
+    },
+    "509973942": {
+      "release_id": "368476705",
+      "downloads": 7
+    },
+    "509973954": {
+      "release_id": "368476705",
+      "downloads": 17
+    },
+    "509973956": {
+      "release_id": "368476705",
+      "downloads": 5
+    },
+    "509973958": {
+      "release_id": "368476705",
+      "downloads": 7
+    },
+    "509973967": {
+      "release_id": "368476705",
+      "downloads": 42
+    },
+    "509973969": {
+      "release_id": "368476705",
+      "downloads": 28
+    }
+  },
+  "removed_assets": [],
+  "removed_releases": [],
+  "total": 677
+}
