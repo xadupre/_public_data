@@ -1,4 +1,4 @@
-"""Record weekly PyPI download statistics for ONNX-related packages.
+"""Record weekly PyPI download statistics for tracked packages.
 
 The script queries `pypistats.org <https://pypistats.org>`_ for each of the
 packages listed in :data:`DEFAULT_PACKAGES` and appends one row per package
@@ -63,6 +63,7 @@ DEFAULT_PACKAGES: tuple[str, ...] = (
     "llama-cpp-python",
     "ollama",
     "megatron-core",
+    "vllm",
     "sglang",
     "gguf",
     "protobuf",
@@ -209,7 +210,7 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
         dest="packages",
         help=(
             "PyPI package to inspect. May be passed multiple times. "
-            "Defaults to the ONNX-related packages listed in the script."
+            "Defaults to the packages listed in the script."
         ),
     )
     parser.add_argument(

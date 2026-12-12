@@ -265,10 +265,11 @@ def test_cli_discovers_projects_from_website_checkout(api, tmp_path, recorder, o
     data = json.loads((tmp_path / output).read_text())
     if recorder is stars:
         assert "other/onnx-extra" in data["history"][-1]["stars"]
+        assert "localai-org/vllm.cpp" not in data["history"][-1]["stars"]
     else:
-        assert any(
-            item["repository"] == "other/onnx-extra" for item in data["repositories"]
-        )
+        assert {"other/onnx-extra", "localai-org/vllm.cpp"} <= {
+            item["repository"] for item in data["repositories"]
+        }
 
 
 def release_index(directory: Path, *, include_total=True):

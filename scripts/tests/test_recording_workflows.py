@@ -87,6 +87,11 @@ MIGRATED_RECORDERS = {
         "python -u data/scripts/record_pr_activity.py --repo vllm-project/vllm",
         {"vllm/pr_activity.csv", "vllm/open_pulls.json"},
     ),
+    "record_vllm_cpp_pr_activity": (
+        "32 5 * * *",
+        "python -u data/scripts/record_pr_activity.py --repo localai-org/vllm.cpp",
+        {"vllm.cpp/pr_activity.csv", "vllm.cpp/open_pulls.json"},
+    ),
     "record_vscode_downloads": (
         "37 7 * * *",
         "python -u data/scripts/record_vscode_downloads.py --extensions site/assets/vscode-extensions.json",
