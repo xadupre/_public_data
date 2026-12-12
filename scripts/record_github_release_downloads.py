@@ -30,10 +30,10 @@ EXTRA_UPSTREAMS = (
     "ggml-org/llama.cpp",
     "ollama/ollama",
     "vllm-project/vllm",
+    "localai-org/vllm.cpp",
     "sgl-project/sglang",
     "NVIDIA/Megatron-LM",
 )
-RELEASE_ONLY_UPSTREAMS = ("localai-org/vllm.cpp",)
 # Keep collecting projects no longer linked from the home page.
 EXTRA_OWNER_REPOSITORIES = (
     "xadupre/code-review-sankey",
@@ -211,7 +211,7 @@ def record_downloads(
     if repositories is None:
         if home is None:
             raise ValueError("Provide the website index.html with --home for discovery")
-        repositories = [*discover_repositories(token, home), *RELEASE_ONLY_UPSTREAMS]
+        repositories = discover_repositories(token, home)
     selected = sorted(set(repositories))
     if not selected:
         raise RuntimeError("No ONNX repositories selected")
