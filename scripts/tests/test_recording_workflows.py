@@ -4,6 +4,7 @@ import importlib
 import os
 from pathlib import Path
 import re
+import shlex
 import shutil
 import subprocess
 import sys
@@ -225,6 +226,27 @@ def test_both_comparative_benchmarks_are_migrated():
     )
     triggers = workflow.get("on", workflow.get(True))
     assert len(triggers["schedule"]) == len(examples.BENCHMARK_TYPES)
+
+
+def test_torch_coverage_installs_onnxscript_before_recording():
+    workflow = yaml.safe_load((WORKFLOWS / "record_torch_coverage.yml").read_text())
+    steps = workflow["jobs"]["record"]["steps"]
+    install = next(
+        step
+        for step in steps
+        if step["name"] == "Install yet-another-onnx-builder and exporter dependencies"
+    )
+    commands = [shlex.split(line) for line in install["run"].splitlines()]
+    assert ["pip", "install", ".[torch,transformers]", "onnxscript"] in commands
+    verify = ["python", "-c", "import onnxscript; print(onnxscript.__version__)"]
+    assert verify in commands
+    assert commands.index(verify) > commands.index(
+        ["pip", "install", ".[torch,transformers]", "onnxscript"]
+    )
+    record = next(
+        step for step in steps if step["name"] == "Record torch coverage snapshot"
+    )
+    assert steps.index(install) < steps.index(record)
 
 
 def test_combined_onnx_light_workflow_preserves_partial_publication():
