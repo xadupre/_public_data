@@ -52,16 +52,18 @@ jobs:
         run: |
           python -m pip install --upgrade pip packaging
           python "$GITHUB_WORKSPACE/data/scripts/resolve_onnx_light_dependencies.py" \
-            --project "$GITHUB_WORKSPACE/yet-another-onnx-builder[torch,transformers,onnxscript]" \
+            --project "$GITHUB_WORKSPACE/yet-another-onnx-builder[torch,transformers]" \
             --wheelhouse "$RUNNER_TEMP/onnx-light-wheels"
-      - name: Install yet-another-onnx-builder with torch+transformers extras
+      - name: Install yet-another-onnx-builder and exporter dependencies
         working-directory: yet-another-onnx-builder
         run: |
           python -m pip install --upgrade pip
           # ``torch`` and ``transformers`` are required to import the test
           # cases shipped with yobx and run the alternative exporters next
           # to ``yobx-new-tracing``.
-          pip install ".[torch,transformers,onnxscript]"
+          # onnxscript is a direct dependency of the dynamo exporter, not a yobx extra.
+          pip install ".[torch,transformers]" onnxscript
+          python -c "import onnxscript; print(onnxscript.__version__)"
       - name: pip freeze
         run: pip freeze
       - name: Record torch coverage snapshot
