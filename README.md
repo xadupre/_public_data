@@ -46,6 +46,33 @@ Two comparative benchmarks are included:
   Each of the 12 data types has one weekly slot; writes
   `onnx-light-cpu/examples_benchmark.json`.
 
+## Model manipulation benchmarks
+
+`record_onnx_model_benchmark.yml` compares ONNX and onnx-light every Monday at
+08:43 UTC and writes `onnx-light/model_benchmark.json` (append-only run history).
+It times protobuf metadata traversal/editing, shape inference, ModelProto file
+reading/writing, in-memory serialization/parsing, construction with GraphBuilder
+versus `onnx.helper`, and onnx-light graph annotation and optimization passes.
+ONNX has no native equivalent for the latter two; these are explicitly
+unsupported rather than zero-time measurements.
+
+The Qwen3 four-layer backend fixture retains metadata-only large weights: no
+download or multi-GB allocation is needed. It is not a pretrained model I/O
+benchmark. Additional 100/500/2000-node graphs carry a real 1 MiB inline payload.
+Both libraries receive identical serialized inputs. Each timed mutation starts
+from a fresh model; setup, imports, conversions, shape-context preparation for
+annotations and builder import for optimization are excluded. Construction
+includes finalization, optimization includes export, file reads use a warmed OS
+cache and writes do not call `fsync`. ONNX shape inference uses strict mode and
+data propagation; annotation/optimization feature sets are not equivalent.
+Shape inference clears intermediate and computed-output shapes; direct initializer
+outputs retain their declared descriptors. Raw samples, seconds-based statistics,
+versions, input hashes and runner details
+are recorded. Run locally with
+`python scripts/record_onnx_model_benchmark.py --nodes 100 --n-measure 3`.
+For a source checkout, use `--onnx-light-revision COMMIT` to record its revision.
+Any collection/validation failure prevents publication of the snapshot.
+
 ## Publishing
 
 Configure the repository Actions secret **`BOT_TOKEN`** with a token belonging
