@@ -112,6 +112,7 @@ RECORDERS = [
     "record_onnx_backend_node_coverage",
     "record_onnx_light_benchmark",
     "record_onnx_time",
+    "record_onnx_model_benchmark",
     "record_onnx_light_cpu_examples_benchmark",
 ] + list(MIGRATED_RECORDERS)
 

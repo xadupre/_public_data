@@ -1,0 +1,67 @@
+name: DATA onnx-light model manipulation benchmark
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: 43 8 * * 1
+concurrency:
+  group: ${{ github.workflow }}
+  cancel-in-progress: false
+permissions:
+  contents: read
+jobs:
+  record:
+    if: github.repository == 'xadupre/_public_data' && github.ref == 'refs/heads/main' && (github.event_name == 'schedule' || github.actor == github.repository_owner)
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    outputs:
+      base-revision: ${{ steps.checkout_data.outputs.commit }}
+    steps:
+      - name: Checkout data repository
+        id: checkout_data
+        uses: actions/checkout@v7
+        with:
+          ref: main
+          path: data
+          persist-credentials: false
+      - name: Set up Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+      - name: Install release wheel and ONNX
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          wheel="$(python data/scripts/onnx_release.py onnx-light)"
+          python -m pip install --only-binary=:all: "$wheel" onnx numpy
+          echo "ONNX_LIGHT_RELEASE=$wheel" >> "$GITHUB_ENV"
+      - name: pip freeze
+        run: python -m pip freeze
+      - name: Record model manipulation benchmarks
+        run: |
+          machine="${{ runner.os }} ${{ runner.arch }} / $(lscpu | sed -n 's/^Model name:[[:space:]]*//p' | head -1)"
+          python -u data/scripts/record_onnx_model_benchmark.py \
+            --run-id "${{ github.run_id }}" --machine "$machine"
+      - name: Stage data outputs
+        env:
+          DATA_PATHS: |
+            onnx-light/model_benchmark.json
+        run: |
+          python data/scripts/sync_data.py stage data "$RUNNER_TEMP/data-update" --paths "$DATA_PATHS"
+      - name: Upload data outputs
+        uses: actions/upload-artifact@v4
+        with:
+          name: data-update
+          path: ${{ runner.temp }}/data-update/
+          if-no-files-found: error
+          retention-days: 7
+  publish:
+    needs: record
+    if: github.repository == 'xadupre/_public_data' && github.ref == 'refs/heads/main' && (github.event_name == 'schedule' || github.actor == github.repository_owner)
+    uses: ./.github/workflows/publish_data.yml
+    with:
+      data-paths: |
+        onnx-light/model_benchmark.json
+      base-revision: ${{ needs.record.outputs.base-revision }}
+      message: Update onnx-light model manipulation benchmarks
+    secrets:
+      BOT_TOKEN: ${{ secrets.BOT_TOKEN }}
