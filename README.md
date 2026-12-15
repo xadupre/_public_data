@@ -46,32 +46,37 @@ Two comparative benchmarks are included:
   Each of the 12 data types has one weekly slot; writes
   `onnx-light-cpu/examples_benchmark.json`.
 
-## Model manipulation benchmarks
+## Native C++ model benchmarks
 
-`record_onnx_model_benchmark.yml` compares ONNX and onnx-light every Monday at
-08:43 UTC and writes `onnx-light/model_benchmark.json` (append-only run history).
-It times protobuf metadata traversal/editing, shape inference, ModelProto file
-reading/writing, in-memory serialization/parsing, construction with GraphBuilder
-versus `onnx.helper`, and onnx-light graph annotation and optimization passes.
-ONNX has no native equivalent for the latter two; these are explicitly
-unsupported rather than zero-time measurements.
+`record_onnx_model_benchmark.yml` runs Mondays at 08:43 UTC and appends
+`onnx-light/model_benchmark_cpp.json`. It builds two standalone C++ programs,
+using the released onnx-light SDK and a pinned ONNX reference. A manual run can
+choose an onnx-light release tag (`ref`) supported by the native benchmark APIs.
+The history and size-scaling dashboards read these same snapshots. The previous
+Python-only model manipulation data remains in `onnx-light/model_benchmark.json`
+and is not mixed with the new results.
 
-The Qwen3 four-layer backend fixture retains metadata-only large weights: no
-download or multi-GB allocation is needed. It is not a pretrained model I/O
-benchmark. Additional 100/500/2000-node graphs carry a real 1 MiB inline payload.
-Both libraries receive identical serialized inputs. Each timed mutation starts
-from a fresh model; setup, imports, conversions, shape-context preparation for
-annotations and builder import for optimization are excluded. Construction
-includes finalization, optimization includes export, file reads use a warmed OS
-cache and writes do not call `fsync`. ONNX shape inference uses strict mode and
-data propagation; annotation/optimization feature sets are not equivalent.
-Shape inference clears intermediate and computed-output shapes; direct initializer
-outputs retain their declared descriptors. Raw samples, seconds-based statistics,
-versions, input hashes and runner details
-are recorded. Run locally with
-`python scripts/record_onnx_model_benchmark.py --nodes 100 --n-measure 3`.
-For a source checkout, use `--onnx-light-revision COMMIT` to record its revision.
-Any collection/validation failure prevents publication of the snapshot.
+Each run uses one graph topology and sweeps 4, 16, 64, 256 and 640 MiB of
+materialized weights. Both libraries load the same one-file and two-file
+fixtures. Load times include reading weights from a warmed OS cache, without
+zero-copy. Save times include `fsync` on each freshly created output file.
+onnx-light runs each file mode with 1 and 4 requested threads; the ONNX reference
+uses Protobuf C++ and a sequential adapter for external tensor data. The ONNX
+four-thread cells are unsupported, not copied from the single-thread results.
+
+The in-memory tests cover metadata, shape inference (from a graph without
+computed shapes), native GraphBuilder vs ONNX ModelProto construction, and
+serialization/parsing. Annotations and optimization are onnx-light only. The
+annotation operation includes shape computation; optimization includes model
+import and export. Fixture generation, preparation and validation are outside
+the timed operations. Samples, version labels, input hashes and the measurement
+protocol are saved. A failed operation or incomplete matrix prevents publication.
+
+To collect locally, configure `benchmarks/model_cpp` twice with
+`MODEL_BENCHMARK_BACKEND=onnx` and `MODEL_BENCHMARK_BACKEND=onnx-light` (the latter
+requires the released SDK in `CMAKE_PREFIX_PATH`). Build `model_benchmark` in
+each build directory, then pass both binaries and their versions to
+`python scripts/record_onnx_model_cpp.py`; `--sizes 4` selects a small smoke run.
 
 ## Publishing
 

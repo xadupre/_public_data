@@ -1,6 +1,11 @@
-name: DATA onnx-light model manipulation benchmark
+name: DATA onnx-light native C++ model benchmark
 on:
   workflow_dispatch:
+    inputs:
+      ref:
+        description: onnx-light release tag (defaults to latest)
+        required: false
+        type: string
   schedule:
     - cron: 43 8 * * 1
 concurrency:
@@ -12,7 +17,7 @@ jobs:
   record:
     if: github.repository == 'xadupre/_public_data' && github.ref == 'refs/heads/main' && (github.event_name == 'schedule' || github.actor == github.repository_owner)
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 90
     outputs:
       base-revision: ${{ steps.checkout_data.outputs.commit }}
     steps:
@@ -27,24 +32,25 @@ jobs:
         uses: actions/setup-python@v7
         with:
           python-version: '3.12'
-      - name: Install release wheel and ONNX
+      - uses: ./data/.github/actions/build-model-benchmark
+        id: build
+        with:
+          release: ${{ inputs.ref }}
+      - name: Record native model benchmarks
         env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          wheel="$(python data/scripts/onnx_release.py onnx-light)"
-          python -m pip install --only-binary=:all: "$wheel" onnx numpy
-          echo "ONNX_LIGHT_RELEASE=$wheel" >> "$GITHUB_ENV"
-      - name: pip freeze
-        run: python -m pip freeze
-      - name: Record model manipulation benchmarks
+          ONNX_VERSION: ${{ steps.build.outputs.onnx-version }}
+          RELEASE_TAG: ${{ steps.build.outputs.onnx-light-version }}
         run: |
           machine="${{ runner.os }} ${{ runner.arch }} / $(lscpu | sed -n 's/^Model name:[[:space:]]*//p' | head -1)"
-          python -u data/scripts/record_onnx_model_benchmark.py \
+          python -u data/scripts/record_onnx_model_cpp.py \
+            --onnx "$RUNNER_TEMP/bench-onnx/model_benchmark" \
+            --onnx-light "$RUNNER_TEMP/bench-light/model_benchmark" \
+            --onnx-version "$ONNX_VERSION" --onnx-light-version "$RELEASE_TAG" \
             --run-id "${{ github.run_id }}" --machine "$machine"
       - name: Stage data outputs
         env:
           DATA_PATHS: |
-            onnx-light/model_benchmark.json
+            onnx-light/model_benchmark_cpp.json
         run: |
           python data/scripts/sync_data.py stage data "$RUNNER_TEMP/data-update" --paths "$DATA_PATHS"
       - name: Upload data outputs
@@ -60,8 +66,8 @@ jobs:
     uses: ./.github/workflows/publish_data.yml
     with:
       data-paths: |
-        onnx-light/model_benchmark.json
+        onnx-light/model_benchmark_cpp.json
       base-revision: ${{ needs.record.outputs.base-revision }}
-      message: Update onnx-light model manipulation benchmarks
+      message: Update onnx-light native C++ model benchmarks
     secrets:
       BOT_TOKEN: ${{ secrets.BOT_TOKEN }}

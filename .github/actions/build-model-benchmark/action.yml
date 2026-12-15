@@ -1,0 +1,50 @@
+name: Build native ONNX model benchmarks
+description: Build the reference and SDK benchmark executables on a Linux x64 runner.
+inputs:
+  release:
+    description: onnx-light release tag (empty for latest)
+    required: false
+    default: ''
+outputs:
+  onnx-version:
+    description: ONNX reference tag
+    value: ${{ steps.build.outputs.onnx-version }}
+  onnx-light-version:
+    description: onnx-light SDK release tag
+    value: ${{ steps.release.outputs.tag }}
+runs:
+  using: composite
+  steps:
+    - name: Resolve release SDK
+      id: release
+      shell: bash
+      env:
+        GH_TOKEN: ${{ github.token }}
+        RELEASE_TAG: ${{ inputs.release }}
+      run: python "$GITHUB_ACTION_PATH/../../../scripts/onnx_release.py" onnx-light --tag "$RELEASE_TAG" --with-sdk >> "$GITHUB_OUTPUT"
+    - name: Install native build prerequisites
+      shell: bash
+      env:
+        SDK_URL: ${{ steps.release.outputs.sdk }}
+      run: |
+        python -m pip install 'cmake>=4.0'
+        if ! pkg-config --exists libcrypto; then
+          sudo apt-get update
+          sudo apt-get install -y libssl-dev
+        fi
+        curl --fail --silent --show-error --location "$SDK_URL" -o "$RUNNER_TEMP/onnx-light-cpp.tar.gz"
+        tar -xzf "$RUNNER_TEMP/onnx-light-cpp.tar.gz" -C "$RUNNER_TEMP"
+    - name: Build native benchmark executables
+      id: build
+      shell: bash
+      env:
+        ONNX_VERSION: v1.23.2
+      run: |
+        source_dir="$GITHUB_ACTION_PATH/../../../benchmarks/model_cpp"
+        cmake -S "$source_dir" -B "$RUNNER_TEMP/bench-onnx" \
+          -DCMAKE_BUILD_TYPE=Release -DMODEL_BENCHMARK_BACKEND=onnx -DONNX_GIT_TAG="$ONNX_VERSION"
+        cmake --build "$RUNNER_TEMP/bench-onnx" --target model_benchmark --parallel "$(nproc)"
+        cmake -S "$source_dir" -B "$RUNNER_TEMP/bench-light" \
+          -DCMAKE_BUILD_TYPE=Release -DCMAKE_PREFIX_PATH="$RUNNER_TEMP/onnx-light-cpp"
+        cmake --build "$RUNNER_TEMP/bench-light" --target model_benchmark --parallel "$(nproc)"
+        echo "onnx-version=$ONNX_VERSION" >> "$GITHUB_OUTPUT"
