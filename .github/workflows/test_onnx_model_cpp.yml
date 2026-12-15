@@ -1,0 +1,42 @@
+name: Test native ONNX model benchmarks
+
+on:
+  pull_request:
+    paths:
+      - '.github/actions/build-model-benchmark/**'
+      - '.github/workflows/record_onnx_model_benchmark.yml'
+      - '.github/workflows/test_onnx_model_cpp.yml'
+      - 'benchmarks/model_cpp/**'
+      - 'scripts/onnx_release.py'
+      - 'scripts/record_onnx_model_cpp.py'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+      - uses: ./.github/actions/build-model-benchmark
+        id: build
+        with:
+          release: '0.2.14'
+      - name: Run the complete native matrix on small fixtures
+        env:
+          ONNX_VERSION: ${{ steps.build.outputs.onnx-version }}
+          ONNX_LIGHT_VERSION: ${{ steps.build.outputs.onnx-light-version }}
+        run: |
+          python -u scripts/record_onnx_model_cpp.py \
+            --onnx "$RUNNER_TEMP/bench-onnx/model_benchmark" \
+            --onnx-light "$RUNNER_TEMP/bench-light/model_benchmark" \
+            --onnx-version "$ONNX_VERSION" --onnx-light-version "$ONNX_LIGHT_VERSION" \
+            --machine "CI smoke test" --sizes 1 4 --repeats 1 --warmup 1 \
+            --cache-dir "$RUNNER_TEMP/model-benchmark-smoke"
