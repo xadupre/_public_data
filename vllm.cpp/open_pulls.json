@@ -25,24 +25,6 @@
       "created_at": "2026-12-10T11:57:38Z"
     },
     {
-      "number": 3626,
-      "title": "records(MODEL-MM-QWEN4-EXP): re-pin the llama.cpp oracle to 8e821c7",
-      "user": "lu-zero",
-      "created_at": "2026-12-10T06:32:37Z"
-    },
-    {
-      "number": 3625,
-      "title": "fix(BACKEND-TENSTORRENT-KEEPQUANT-OUT-SLICE): bound the int8dot out write",
-      "user": "lu-zero",
-      "created_at": "2026-12-09T10:15:08Z"
-    },
-    {
-      "number": 3624,
-      "title": "perf(FLINT-CPU-ROPE-CACHE): gather Flint's sliding RoPE from one shared cos|sin table",
-      "user": "lu-zero",
-      "created_at": "2026-12-09T07:01:23Z"
-    },
-    {
       "number": 3540,
       "title": "fix(MODEL-MM): load Gemma4 packed INT4 and INT8 checkpoints on CPU",
       "user": "DFveloper",
@@ -59,6 +41,24 @@
       "title": "perf(QUANT-GGUF-CIQ-GEMM): port the x86 AVX2 K-quant vec_dot tier",
       "user": "DFveloper",
       "created_at": "2026-10-31T16:08:39Z"
+    },
+    {
+      "number": 3530,
+      "title": "Name the shadowed loop variables and the memcpy that red the Windows Vulkan lane",
+      "user": "phantomic12",
+      "created_at": "2026-10-31T01:35:16Z"
+    },
+    {
+      "number": 3529,
+      "title": "fix(GATE-PR-BODY-TRAILERS): read a fork checkout's pull request from upstream",
+      "user": "phantomic12",
+      "created_at": "2026-10-30T23:39:44Z"
+    },
+    {
+      "number": 3476,
+      "title": "feat(gemma4): Google Gemma-4-E4B-it multimodal baseline",
+      "user": "mudler-agent",
+      "created_at": "2026-10-18T07:44:31Z"
     }
   ],
   "oldest": [
@@ -124,34 +124,31 @@
     }
   ],
   "ages_days": [
-    79.08757897517361,
-    79.0874053640625,
-    78.97826184554398,
-    78.77632897517361,
-    77.3443266603588,
-    77.18091230850695,
-    77.17312295665509,
-    76.36005582702546,
-    75.81239378998843,
-    75.5749979566551,
-    73.93165304924769,
-    72.92136369739583,
-    72.85943082702546,
-    70.9512942529514,
-    69.68314610480324,
-    58.8687016603588,
-    58.73768314184028,
-    46.074338234432865,
-    45.99410675295139,
-    45.38759054924768,
-    45.225495641840276,
-    44.81864378998842,
-    6.767636845543981,
-    6.633088234432869,
-    5.787613697395833,
-    5.561907678877315,
-    4.139141475173611,
-    3.0924632344328704,
-    1.1389678640625
+    79.70551858141204,
+    79.70534497030093,
+    79.5962014517824,
+    79.39426858141204,
+    77.96226626659723,
+    77.79885191474537,
+    77.79106256289352,
+    76.97799543326389,
+    76.43033339622684,
+    76.19293756289352,
+    74.54959265548611,
+    73.53930330363426,
+    73.47737043326389,
+    71.56923385918981,
+    70.30108571104167,
+    59.48664126659722,
+    59.3556227480787,
+    46.6922778406713,
+    46.61204635918982,
+    46.00553015548611,
+    45.843435248078706,
+    45.43658339622685,
+    6.17984728511574,
+    4.757081081412037,
+    3.710402840671296,
+    1.756907470300926
   ]
 }
