@@ -224,16 +224,16 @@
     {
       "date": "2026-12-16",
       "stars": {
-        "NVIDIA/Megatron-LM": 18781,
-        "ggml-org/llama.cpp": 139329,
-        "localai-org/vllm.cpp": 508,
-        "microsoft/onnxruntime": 192,
+        "NVIDIA/Megatron-LM": 18787,
+        "ggml-org/llama.cpp": 139420,
+        "localai-org/vllm.cpp": 509,
+        "microsoft/onnxruntime": 200,
         "microsoft/onnxruntime-extensions": 2,
-        "microsoft/onnxruntime-genai": 9,
-        "ollama/ollama": 190308,
-        "onnx/onnx": 21855,
-        "sgl-project/sglang": 39887,
-        "vllm-project/vllm": 98909,
+        "microsoft/onnxruntime-genai": 12,
+        "ollama/ollama": 190383,
+        "onnx/onnx": 21857,
+        "sgl-project/sglang": 39910,
+        "vllm-project/vllm": 98956,
         "xadupre/code-review-sankey": 0,
         "xadupre/onnx-light": 5,
         "xadupre/onnx-light-cpu": 4,
@@ -245,5 +245,5 @@
       }
     }
   ],
-  "updated_at": "2026-12-16T02:41:29Z"
+  "updated_at": "2026-12-16T17:40:43Z"
 }
