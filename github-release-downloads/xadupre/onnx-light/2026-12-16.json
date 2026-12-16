@@ -13,6 +13,9 @@
     "729511104": {
       "downloads": 1
     },
+    "729602767": {
+      "downloads": 1
+    },
     "729806257": {
       "downloads": 1
     },
@@ -26,7 +29,7 @@
       "downloads": 1
     },
     "848252010": {
-      "downloads": 8
+      "downloads": 9
     },
     "848252013": {
       "downloads": 1
@@ -41,7 +44,7 @@
       "downloads": 1
     },
     "848252154": {
-      "downloads": 4
+      "downloads": 6
     },
     "848252175": {
       "downloads": 4
@@ -56,7 +59,7 @@
       "downloads": 1
     },
     "848252257": {
-      "downloads": 1
+      "downloads": 2
     },
     "848252262": {
       "downloads": 1
@@ -103,7 +106,7 @@
     },
     "884699423": {
       "release_id": "482848576",
-      "downloads": 312
+      "downloads": 428
     },
     "884699431": {
       "release_id": "482848576"
@@ -116,18 +119,18 @@
     },
     "884699555": {
       "release_id": "482848576",
-      "downloads": 18
+      "downloads": 24
     },
     "884699571": {
       "release_id": "482848576"
     },
     "884699580": {
       "release_id": "482848576",
-      "downloads": 155
+      "downloads": 214
     },
     "884699610": {
       "release_id": "482848576",
-      "downloads": 25
+      "downloads": 33
     },
     "884699628": {
       "release_id": "482848576"
@@ -140,7 +143,7 @@
     },
     "884699691": {
       "release_id": "482848576",
-      "downloads": 27
+      "downloads": 35
     },
     "884699707": {
       "release_id": "482848576"
@@ -151,5 +154,5 @@
   },
   "removed_assets": [],
   "removed_releases": [],
-  "total": 29130
+  "total": 29332
 }
