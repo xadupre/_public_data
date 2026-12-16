@@ -1,0 +1,59 @@
+{
+  "date": "2026-12-16",
+  "repository": "localai-org/vllm.cpp",
+  "observed": true,
+  "releases": {},
+  "assets": {
+    "509973881": {
+      "downloads": 1
+    },
+    "509973883": {
+      "downloads": 1
+    },
+    "509973886": {
+      "downloads": 1
+    },
+    "509973887": {
+      "downloads": 1
+    },
+    "509973894": {
+      "downloads": 2
+    },
+    "509973897": {
+      "downloads": 1
+    },
+    "509973901": {
+      "downloads": 5
+    },
+    "509973903": {
+      "downloads": 1
+    },
+    "509973912": {
+      "downloads": 3
+    },
+    "509973913": {
+      "downloads": 2
+    },
+    "509973927": {
+      "downloads": 1
+    },
+    "509973929": {
+      "downloads": 1
+    },
+    "509973930": {
+      "downloads": 1
+    },
+    "509973931": {
+      "downloads": 1
+    },
+    "509973956": {
+      "downloads": 1
+    },
+    "509973969": {
+      "downloads": 3
+    }
+  },
+  "removed_assets": [],
+  "removed_releases": [],
+  "total": 707
+}
