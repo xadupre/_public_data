@@ -13,12 +13,6 @@
       "created_at": "2026-12-12T23:13:38Z"
     },
     {
-      "number": 3628,
-      "title": "fix(BACKEND-TENSTORRENT): release keep-quant word shadows with the borrowed mmap",
-      "user": "lu-zero",
-      "created_at": "2026-12-11T22:06:25Z"
-    },
-    {
       "number": 3627,
       "title": "feat(BACKEND-TENSTORRENT-QWEN4-EXP): the W0-W6 TT waves (grouped IQ1_S decode served)",
       "user": "lu-zero",
@@ -43,12 +37,6 @@
       "created_at": "2026-10-31T16:08:39Z"
     },
     {
-      "number": 3530,
-      "title": "Name the shadowed loop variables and the memcpy that red the Windows Vulkan lane",
-      "user": "phantomic12",
-      "created_at": "2026-10-31T01:35:16Z"
-    },
-    {
       "number": 3529,
       "title": "fix(GATE-PR-BODY-TRAILERS): read a fork checkout's pull request from upstream",
       "user": "phantomic12",
@@ -59,6 +47,18 @@
       "title": "feat(gemma4): Google Gemma-4-E4B-it multimodal baseline",
       "user": "mudler-agent",
       "created_at": "2026-10-18T07:44:31Z"
+    },
+    {
+      "number": 3474,
+      "title": "record(ENG-RECORD-CONFLICT-SURFACES): triage the last nine _intake records, so a frozen-archive edit stops reding the gate",
+      "user": "phantomic12",
+      "created_at": "2026-10-18T04:35:51Z"
+    },
+    {
+      "number": 3408,
+      "title": "feat(BACKEND-XPU-EXL3-SERVING): add native EXL3 text and image serving",
+      "user": "Danmoreng",
+      "created_at": "2026-10-07T09:03:03Z"
     }
   ],
   "oldest": [
@@ -124,31 +124,29 @@
     }
   ],
   "ages_days": [
-    79.70551858141204,
-    79.70534497030093,
-    79.5962014517824,
-    79.39426858141204,
-    77.96226626659723,
-    77.79885191474537,
-    77.79106256289352,
-    76.97799543326389,
-    76.43033339622684,
-    76.19293756289352,
-    74.54959265548611,
-    73.53930330363426,
-    73.47737043326389,
-    71.56923385918981,
-    70.30108571104167,
-    59.48664126659722,
-    59.3556227480787,
-    46.6922778406713,
-    46.61204635918982,
-    46.00553015548611,
-    45.843435248078706,
-    45.43658339622685,
-    6.17984728511574,
-    4.757081081412037,
-    3.710402840671296,
-    1.756907470300926
+    80.52083790787037,
+    80.52066429675926,
+    80.41152077824074,
+    80.20958790787037,
+    78.77758559305556,
+    78.6141712412037,
+    78.60638188935185,
+    77.79331475972222,
+    77.2456527226852,
+    77.00825688935186,
+    75.36491198194445,
+    74.35462263009259,
+    74.29268975972222,
+    72.38455318564816,
+    71.1164050375,
+    60.30196059305556,
+    60.170942074537045,
+    47.50759716712963,
+    46.82084948194444,
+    46.658754574537035,
+    46.25190272268519,
+    6.995166611574074,
+    4.525722167129629,
+    2.5722267967592596
   ]
 }
