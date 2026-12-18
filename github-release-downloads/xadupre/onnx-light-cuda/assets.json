@@ -1,1 +1,10 @@
-{}
+{
+  "898199255": "onnx-light-cuda-cpp-linux-aarch64.tar.gz",
+  "898203804": "onnx-light-cuda-cpp-linux-x86_64.tar.gz",
+  "898235408": "onnx_light_cuda-0.2.15-cp312-cp312-manylinux_2_27_aarch64.manylinux_2_28_aarch64.whl",
+  "898235409": "onnx_light_cuda-0.2.15-cp314-cp314-manylinux_2_27_aarch64.manylinux_2_28_aarch64.whl",
+  "898235410": "onnx_light_cuda-0.2.15-cp313-cp313-manylinux_2_27_aarch64.manylinux_2_28_aarch64.whl",
+  "898240461": "onnx_light_cuda-0.2.15-cp313-cp313-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl",
+  "898240463": "onnx_light_cuda-0.2.15-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl",
+  "898240464": "onnx_light_cuda-0.2.15-cp314-cp314-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl"
+}

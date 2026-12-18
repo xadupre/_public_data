@@ -1,0 +1,42 @@
+{
+  "date": "2026-12-18",
+  "repository": "xadupre/onnx-light-cuda",
+  "observed": true,
+  "releases": {
+    "487125850": {
+      "tag": "0.2.15",
+      "published_at": "2026-12-17T22:38:22Z",
+      "prerelease": false
+    }
+  },
+  "assets": {
+    "898199255": {
+      "release_id": "487125850",
+      "downloads": 1
+    },
+    "898203804": {
+      "release_id": "487125850"
+    },
+    "898235408": {
+      "release_id": "487125850"
+    },
+    "898235409": {
+      "release_id": "487125850"
+    },
+    "898235410": {
+      "release_id": "487125850"
+    },
+    "898240461": {
+      "release_id": "487125850"
+    },
+    "898240463": {
+      "release_id": "487125850"
+    },
+    "898240464": {
+      "release_id": "487125850"
+    }
+  },
+  "removed_assets": [],
+  "removed_releases": [],
+  "total": 1
+}

@@ -1182,5 +1182,20 @@
   "895206402": "onnx-light-cpp-macos-universal2.tar.gz",
   "895206403": "onnx-light-cpp-windows-AMD64.zip",
   "895206404": "onnx-light-cpp-linux-aarch64.tar.gz",
-  "895206406": "onnx-light-cpp-windows-ARM64.zip"
+  "895206406": "onnx-light-cpp-windows-ARM64.zip",
+  "896598345": "onnx_light-0.2.15-cp312-cp312-win_arm64.whl",
+  "896598348": "onnx_light-0.2.15-cp312-cp312-manylinux_2_27_aarch64.manylinux_2_28_aarch64.whl",
+  "896598349": "onnx_light-0.2.15-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl",
+  "896598350": "onnx_light-0.2.15-cp312-cp312-win_amd64.whl",
+  "896598352": "onnx_light-0.2.15-cp312-cp312-macosx_13_0_universal2.whl",
+  "896598409": "onnx_light-0.2.15-cp313-cp313-manylinux_2_27_aarch64.manylinux_2_28_aarch64.whl",
+  "896598414": "onnx_light-0.2.15-cp313-cp313-macosx_13_0_universal2.whl",
+  "896598430": "onnx_light-0.2.15-cp313-cp313-win_amd64.whl",
+  "896598431": "onnx_light-0.2.15-cp313-cp313-win_arm64.whl",
+  "896598432": "onnx_light-0.2.15-cp313-cp313-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl",
+  "896598477": "onnx_light-0.2.15-cp314-cp314-macosx_13_0_universal2.whl",
+  "896598493": "onnx_light-0.2.15-cp314-cp314-manylinux_2_27_aarch64.manylinux_2_28_aarch64.whl",
+  "896598498": "onnx_light-0.2.15-cp314-cp314-win_amd64.whl",
+  "896598501": "onnx_light-0.2.15-cp314-cp314-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl",
+  "896598509": "onnx_light-0.2.15-cp314-cp314-win_arm64.whl"
 }

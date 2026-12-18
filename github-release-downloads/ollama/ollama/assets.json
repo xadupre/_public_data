@@ -3331,5 +3331,21 @@
   "893057034": "Ollama.dmg",
   "893057098": "install.ps1",
   "893057171": "install.sh",
-  "893061009": "sha256sum.txt"
+  "893061009": "sha256sum.txt",
+  "899644645": "Ollama-darwin.zip",
+  "899644690": "ollama-windows-amd64-mlx.zip",
+  "899644747": "ollama-windows-amd64-rocm.zip",
+  "899644818": "ollama-windows-amd64.zip",
+  "899644868": "ollama-windows-arm64.zip",
+  "899644943": "ollama-darwin.tgz",
+  "899645005": "ollama-linux-amd64-mlx.tar.zst",
+  "899645056": "ollama-linux-amd64-rocm.tar.zst",
+  "899645111": "ollama-linux-amd64.tar.zst",
+  "899645162": "ollama-linux-arm64-jetpack6.tar.zst",
+  "899645210": "ollama-linux-arm64.tar.zst",
+  "899645265": "OllamaSetup.exe",
+  "899645328": "Ollama.dmg",
+  "899645394": "install.ps1",
+  "899645450": "install.sh",
+  "899649310": "sha256sum.txt"
 }

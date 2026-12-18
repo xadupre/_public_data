@@ -1,0 +1,122 @@
+{
+  "date": "2026-12-18",
+  "repository": "xadupre/onnx-light",
+  "observed": true,
+  "releases": {},
+  "assets": {
+    "729787388": {
+      "downloads": 1
+    },
+    "729787389": {
+      "downloads": 1
+    },
+    "729806252": {
+      "downloads": 1
+    },
+    "729806257": {
+      "downloads": 1
+    },
+    "848252010": {
+      "downloads": 1
+    },
+    "884699423": {
+      "downloads": 110
+    },
+    "884699555": {
+      "downloads": 5
+    },
+    "884699580": {
+      "downloads": 55
+    },
+    "884699610": {
+      "downloads": 9
+    },
+    "884699691": {
+      "downloads": 9
+    },
+    "895172611": {
+      "downloads": 1
+    },
+    "895172612": {
+      "downloads": 2
+    },
+    "895206400": {
+      "downloads": 3
+    },
+    "895206402": {
+      "downloads": 1
+    },
+    "895206403": {
+      "downloads": 2
+    },
+    "895206404": {
+      "downloads": 2
+    },
+    "895206406": {
+      "downloads": 2
+    },
+    "896598345": {
+      "release_id": "486102962",
+      "downloads": 3
+    },
+    "896598348": {
+      "release_id": "486102962",
+      "downloads": 5
+    },
+    "896598349": {
+      "release_id": "486102962",
+      "downloads": 214
+    },
+    "896598350": {
+      "release_id": "486102962",
+      "downloads": 3
+    },
+    "896598352": {
+      "release_id": "486102962",
+      "downloads": 3
+    },
+    "896598409": {
+      "release_id": "486102962",
+      "downloads": 5
+    },
+    "896598414": {
+      "release_id": "486102962",
+      "downloads": 18
+    },
+    "896598430": {
+      "release_id": "486102962",
+      "downloads": 26
+    },
+    "896598431": {
+      "release_id": "486102962",
+      "downloads": 3
+    },
+    "896598432": {
+      "release_id": "486102962",
+      "downloads": 127
+    },
+    "896598477": {
+      "release_id": "486102962",
+      "downloads": 2
+    },
+    "896598493": {
+      "release_id": "486102962",
+      "downloads": 4
+    },
+    "896598498": {
+      "release_id": "486102962",
+      "downloads": 2
+    },
+    "896598501": {
+      "release_id": "486102962",
+      "downloads": 22
+    },
+    "896598509": {
+      "release_id": "486102962",
+      "downloads": 2
+    }
+  },
+  "removed_assets": [],
+  "removed_releases": [],
+  "total": 30200
+}

@@ -1,0 +1,53 @@
+{
+  "date": "2026-12-18",
+  "repository": "xadupre/onnx-light-kernel-images",
+  "observed": true,
+  "releases": {
+    "487711141": {
+      "tag": "0.2.15",
+      "published_at": "2026-12-18T10:14:44Z",
+      "prerelease": false
+    }
+  },
+  "assets": {
+    "900652519": {
+      "release_id": "487711141"
+    },
+    "900652520": {
+      "release_id": "487711141"
+    },
+    "900652521": {
+      "release_id": "487711141"
+    },
+    "900652523": {
+      "release_id": "487711141"
+    },
+    "900652524": {
+      "release_id": "487711141"
+    },
+    "900652565": {
+      "release_id": "487711141"
+    },
+    "900652567": {
+      "release_id": "487711141"
+    },
+    "900652569": {
+      "release_id": "487711141"
+    },
+    "900659167": {
+      "release_id": "487711141"
+    },
+    "900659168": {
+      "release_id": "487711141"
+    },
+    "900659173": {
+      "release_id": "487711141"
+    },
+    "900659176": {
+      "release_id": "487711141"
+    }
+  },
+  "removed_assets": [],
+  "removed_releases": [],
+  "total": 0
+}
