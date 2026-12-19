@@ -28,7 +28,6 @@ from packaging.utils import canonicalize_name, parse_wheel_filename
 PACKAGES = (
     "onnx-light",
     "onnx-light-cpu",
-    "onnx-light-ort",
     "onnx-light-kernel-images",
     "onnx-light-viewer",
 )
