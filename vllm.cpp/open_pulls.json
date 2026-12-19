@@ -1,6 +1,18 @@
 {
   "latest": [
     {
+      "number": 3641,
+      "title": "test(BACKEND-TENSTORRENT): adjudicate the TT anchor-drift gates - two pairs re-captured, one absence filed",
+      "user": "lu-zero",
+      "created_at": "2026-12-18T18:58:28Z"
+    },
+    {
+      "number": 3640,
+      "title": "build(tenstorrent): advance the tt-metal pin to 9cca6a3e893",
+      "user": "lu-zero",
+      "created_at": "2026-12-18T13:17:04Z"
+    },
+    {
       "number": 3638,
       "title": "feat(NEW-CANDIDATE-PORTS): run NemoChonk's CPU text forward - GDP, wide residual, latent/shortcut MoE",
       "user": "lu-zero",
@@ -17,12 +29,6 @@
       "title": "feat(NEW-CANDIDATE-PORTS): load NemoChonk's Tekken v15 tokenizer, refuse the chat template by name",
       "user": "lu-zero",
       "created_at": "2026-12-18T05:24:50Z"
-    },
-    {
-      "number": 3635,
-      "title": "records(NEW-CANDIDATE-PORTS): plan the NemoChonk Tenstorrent lane",
-      "user": "lu-zero",
-      "created_at": "2026-12-18T03:08:50Z"
     },
     {
       "number": 3540,
@@ -53,12 +59,6 @@
       "title": "feat(gemma4): Google Gemma-4-E4B-it multimodal baseline",
       "user": "mudler-agent",
       "created_at": "2026-10-18T07:44:31Z"
-    },
-    {
-      "number": 3474,
-      "title": "record(ENG-RECORD-CONFLICT-SURFACES): triage the last nine _intake records, so a frozen-archive edit stops reding the gate",
-      "user": "phantomic12",
-      "created_at": "2026-10-18T04:35:51Z"
     }
   ],
   "oldest": [
@@ -124,30 +124,31 @@
     }
   ],
   "ages_days": [
-    81.51314450078704,
-    81.51297088967593,
-    81.40382737115742,
-    81.20189450078705,
-    79.76989218597222,
-    79.60647783412037,
-    79.59868848226853,
-    78.7856213526389,
-    78.23795931560186,
-    78.00056348226852,
-    76.35721857486112,
-    75.34692922300927,
-    75.2849963526389,
-    73.37685977856482,
-    72.10871163041668,
-    61.294267185972224,
-    61.16324866745371,
-    48.499903760046294,
-    47.81315607486111,
-    47.651061167453705,
-    47.24420931560185,
-    0.35469542671296295,
-    0.2602509822685185,
-    0.19770468597222224,
-    0.19095700078703703
+    82.48290706324075,
+    82.48273345212964,
+    82.37358993361111,
+    82.17165706324074,
+    80.73965474842592,
+    80.57624039657408,
+    80.56845104472222,
+    79.7553839150926,
+    79.20772187805555,
+    78.97032604472223,
+    77.32698113731482,
+    76.31669178546296,
+    76.2547589150926,
+    74.34662234101852,
+    73.07847419287037,
+    62.264029748425926,
+    62.13301122990741,
+    49.469666322500004,
+    48.782918637314815,
+    48.62082372990741,
+    48.21397187805556,
+    1.2300135447222222,
+    1.1674672484259259,
+    1.1607195632407408,
+    0.9020737299074074,
+    0.6649903965740741
   ]
 }
