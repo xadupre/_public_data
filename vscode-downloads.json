@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-19T13:34:55Z",
+  "updated_at": "2026-12-20T13:42:18Z",
   "extensions": [
     {
       "id": "ms-windows-ai-studio.windows-ai-studio",
@@ -868,6 +868,53 @@
         "justinchuby.weights-viz": 35,
         "Minato3000.llm-monitor-service": 19,
         "zovo.zovo-onnx-viewer": 17,
+        "hyukize.hnnx": 14
+      }
+    },
+    {
+      "date": "2026-12-20",
+      "installs": {
+        "GitHub.copilot-chat": 79777376,
+        "saoudrizwan.claude-dev": 6277130,
+        "Continue.continue": 4727664,
+        "kilocode.Kilo-Code": 1836278,
+        "ms-windows-ai-studio.windows-ai-studio": 1654659,
+        "Ollama.ollama": 436339,
+        "ZooCodeOrganization.zoo-code": 134680,
+        "johnny-zhao.oai-compatible-copilot": 132956,
+        "10nates.ollama-autocoder": 107349,
+        "rjmacarthy.twinny": 80868,
+        "warm3snow.vscode-ollama": 73645,
+        "AndrewButson.github-copilot-llm-gateway": 62968,
+        "ggml-org.llama-vscode": 61815,
+        "selfagency.opilot": 47333,
+        "vincent-templier.vscode-netron": 46755,
+        "ashishalex.ollama-chat": 42678,
+        "namdang.ollama-copilot-vscode": 26320,
+        "nr-codetools.localaipilot": 17403,
+        "AnDaoAi.yolo-labeling-vs": 5834,
+        "battlecook.omni-viewer": 4976,
+        "krevas.local-model-provider": 4650,
+        "calgan.oai-provider": 3386,
+        "System-Sciences.vllm-copilot": 2550,
+        "warm3snow.vscode-ollama-modelfile": 2231,
+        "coderoom.Selfcoder": 1828,
+        "mrniamster.noaxai": 1351,
+        "satabios.onnx-model-comparator": 1077,
+        "erpel-dev.llama-aio-vs": 640,
+        "JackMa-Tools.onnx-model-inspector": 508,
+        "sunxingwei.specview": 319,
+        "satabios.fastron": 275,
+        "satabios.qtron": 232,
+        "LiaoJianjin.remote-model-viewer": 194,
+        "senssei.foundry-local-chat-provider": 151,
+        "VirtusCo.virtus-ai-studio": 62,
+        "ReoX86.onnx-graph-preview": 58,
+        "mehrdadh.netronlink": 57,
+        "MariaRajabzadeh.weightscope": 38,
+        "justinchuby.weights-viz": 35,
+        "Minato3000.llm-monitor-service": 19,
+        "zovo.zovo-onnx-viewer": 18,
         "hyukize.hnnx": 14
       }
     }
