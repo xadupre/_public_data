@@ -1,34 +1,10 @@
 {
   "latest": [
     {
-      "number": 3641,
-      "title": "test(BACKEND-TENSTORRENT): adjudicate the TT anchor-drift gates - two pairs re-captured, one absence filed",
-      "user": "lu-zero",
-      "created_at": "2026-12-18T18:58:28Z"
-    },
-    {
       "number": 3640,
       "title": "build(tenstorrent): advance the tt-metal pin to 9cca6a3e893",
       "user": "lu-zero",
       "created_at": "2026-12-18T13:17:04Z"
-    },
-    {
-      "number": 3638,
-      "title": "feat(NEW-CANDIDATE-PORTS): run NemoChonk's CPU text forward - GDP, wide residual, latent/shortcut MoE",
-      "user": "lu-zero",
-      "created_at": "2026-12-18T07:04:37Z"
-    },
-    {
-      "number": 3637,
-      "title": "feat(NEW-CANDIDATE-PORTS): run NemoChonk's first TT wave - clamp-square, k=10 router, NoPE MQA, MXFP4 dense arm",
-      "user": "lu-zero",
-      "created_at": "2026-12-18T06:54:54Z"
-    },
-    {
-      "number": 3636,
-      "title": "feat(NEW-CANDIDATE-PORTS): load NemoChonk's Tekken v15 tokenizer, refuse the chat template by name",
-      "user": "lu-zero",
-      "created_at": "2026-12-18T05:24:50Z"
     },
     {
       "number": 3540,
@@ -59,6 +35,30 @@
       "title": "feat(gemma4): Google Gemma-4-E4B-it multimodal baseline",
       "user": "mudler-agent",
       "created_at": "2026-10-18T07:44:31Z"
+    },
+    {
+      "number": 3474,
+      "title": "record(ENG-RECORD-CONFLICT-SURFACES): triage the last nine _intake records, so a frozen-archive edit stops reding the gate",
+      "user": "phantomic12",
+      "created_at": "2026-10-18T04:35:51Z"
+    },
+    {
+      "number": 3408,
+      "title": "feat(BACKEND-XPU-EXL3-SERVING): add native EXL3 text and image serving",
+      "user": "Danmoreng",
+      "created_at": "2026-10-07T09:03:03Z"
+    },
+    {
+      "number": 3400,
+      "title": "perf(BACKEND-ROCM): gfx11 EXL3 decode kernels, sampler/loader fixes \u2014 19.5 to 41.4 tok/s on RX 7900 XTX",
+      "user": "ghazni101",
+      "created_at": "2026-10-06T02:36:55Z"
+    },
+    {
+      "number": 3391,
+      "title": "fix(ORACLE-PIN-SURFACES): restate the a7c23ac96d pin, and re-anchor every claim the substitution made false",
+      "user": "phantomic12",
+      "created_at": "2026-10-04T04:49:12Z"
     }
   ],
   "oldest": [
@@ -124,31 +124,27 @@
     }
   ],
   "ages_days": [
-    82.48290706324075,
-    82.48273345212964,
-    82.37358993361111,
-    82.17165706324074,
-    80.73965474842592,
-    80.57624039657408,
-    80.56845104472222,
-    79.7553839150926,
-    79.20772187805555,
-    78.97032604472223,
-    77.32698113731482,
-    76.31669178546296,
-    76.2547589150926,
-    74.34662234101852,
-    73.07847419287037,
-    62.264029748425926,
-    62.13301122990741,
-    49.469666322500004,
-    48.782918637314815,
-    48.62082372990741,
-    48.21397187805556,
-    1.2300135447222222,
-    1.1674672484259259,
-    1.1607195632407408,
-    0.9020737299074074,
-    0.6649903965740741
+    83.48950751570602,
+    83.48933390459491,
+    83.38019038607639,
+    83.17825751570602,
+    81.74625520089121,
+    81.58284084903936,
+    81.5750514971875,
+    80.76198436755787,
+    80.21432233052083,
+    79.9769264971875,
+    78.3335815897801,
+    77.32329223792824,
+    77.26135936755787,
+    75.3532227934838,
+    74.08507464533565,
+    63.270630200891205,
+    63.13961168237269,
+    50.47626677496528,
+    49.78951908978009,
+    49.627424182372685,
+    49.22057233052084,
+    1.9086741823726852
   ]
 }
