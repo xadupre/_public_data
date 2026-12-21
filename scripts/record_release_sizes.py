@@ -8,13 +8,14 @@ x86_64 one, or the aarch64 one when no x86_64 wheel is published; aarch64
 library names are suffixed with ``(aarch64)``. Only the zip central directory
 is read, through HTTP range requests, so large wheels are not downloaded.
 
+Pure Python projects (Yobx) only record their ``py3-none-any`` wheel.
 Projects publishing a reduced wheel (``0reduced`` build tag) also get
 ``<project>/wheel_sizes_reduced.csv``. Releases published before the newest
 recorded row are skipped, so an existing history is extended rather than
-interleaved, except for onnx-light whose every release is kept; its library
-names are suffixed with ``(release)`` to stay apart from source builds. Rows are dated with the release
-publication date and the commit is the one the
-release tag points to. Lines of code are counted on a shallow clone of the
+interleaved, except for onnx-light and Yobx whose every release is kept. The
+library names of onnx-light are then suffixed with ``(release)`` to stay apart
+from source builds. Rows are dated with the release publication date and the
+commit is the one the release tag points to. Lines of code are counted on a shallow clone of the
 newest release when it is more recent than the last row of ``loc.csv``.
 
 Usage::
@@ -44,12 +45,16 @@ PROJECTS = (
     "onnx-light-cpu",
     "onnx-light-cuda",
     "onnx-light-kernel-images",
+    "yet-another-onnx-builder",
 )
+# Pure Python projects: one ``py3-none-any`` wheel, no shared library, and the
+# historical ``date,commit,size,name`` layout of ``wheel_sizes.csv``.
+PURE_PYTHON_PROJECTS = ("yet-another-onnx-builder",)
 # Projects also publishing a reduced wheel, identified by its ``0reduced`` build tag.
 REDUCED_PROJECTS = ("onnx-light",)
 # Projects whose every release is recorded, including releases older than rows
 # already present in the history.
-ALL_RELEASE_PROJECTS = ("onnx-light",)
+ALL_RELEASE_PROJECTS = ("onnx-light", "yet-another-onnx-builder")
 WHEEL_HEADER = ("date", "commit", "run_id", "size", "name")
 SO_HEADER = ("date", "commit", "size", "name")
 SHARED_SUFFIXES = (".so", ".dylib", ".pyd")
@@ -69,6 +74,9 @@ def list_releases(project: str, api: Callable[[str], Any] = gh_api) -> List[dict
 def linux_wheels(project: str, release: dict, reduced: bool = False) -> List[dict]:
     """Return the Linux CPython 3.12 wheels of ``release`` (x86_64 first)."""
     distribution = re.escape(project.replace("-", "_"))
+    if project in PURE_PYTHON_PROJECTS:
+        pattern = re.compile(rf"{distribution}-[^-]+-py3-none-any\.whl")
+        return [a for a in release.get("assets", []) if pattern.fullmatch(a["name"])]
     build_tag = "-0reduced" if reduced else ""
     pattern = re.compile(
         rf"{distribution}-[^-]+{build_tag}-cp312-cp312-(?:manylinux|linux)[^-]*_(x86_64|aarch64)\.whl"
@@ -205,11 +213,24 @@ def record_sizes(
     wheel_path = os.path.join(folder, "wheel_sizes.csv")
     so_path = os.path.join(folder, "so_sizes.csv")
     all_releases = project in ALL_RELEASE_PROJECTS
+    pure_python = project in PURE_PYTHON_PROJECTS
     recorded = []
     for release, wheels in _new_wheels(
         wheel_path, releases, lambda r: linux_wheels(project, r), all_releases
     ):
         commit = commit_of(release["tag_name"])
+        if pure_python:
+            _append_rows(
+                wheel_path,
+                SO_HEADER,
+                [
+                    (release["published_at"], commit, w["size"], w["name"])
+                    for w in wheels
+                ],
+            )
+            recorded.append(release)
+            print(f"Recorded {project} {release['tag_name']}: {wheels[0]['name']}")
+            continue
         _append_rows(
             wheel_path, WHEEL_HEADER, _wheel_rows(release, wheels, commit, run_id)
         )

@@ -122,3 +122,32 @@ def test_onnx_light_records_releases_older_than_its_history(tmp_path):
     assert [r["name"] for r in _rows(folder / "wheel_sizes.csv")][1:] == [
         "onnx_light-0.1.0-cp312-cp312-manylinux_2_28_x86_64.whl"
     ]
+
+
+def test_yobx_records_its_pure_python_wheel_with_the_historical_layout(tmp_path):
+    project = "yet-another-onnx-builder"
+    folder = tmp_path / project
+    folder.mkdir()
+    (folder / "wheel_sizes.csv").write_text(
+        "date,commit,size,name\n"
+        "2026-12-15T00:00:00Z,abc,90,yet_another_onnx_builder-0.2.4-py3-none-any.whl\n"
+    )
+    release = _release(
+        "0.2.0",
+        "2026-10-24T00:00:00Z",
+        "yet_another_onnx_builder-0.2.0.tar.gz",
+        "yet_another_onnx_builder-0.2.0-py3-none-any.whl",
+    )
+
+    def no_library(asset):
+        raise AssertionError("pure Python wheels have no shared library")
+
+    rrs.record_sizes(project, str(tmp_path), [release], lambda tag: "sha", no_library)
+
+    assert _rows(folder / "wheel_sizes.csv")[-1] == {
+        "date": "2026-10-24T00:00:00Z",
+        "commit": "sha",
+        "size": "101",
+        "name": "yet_another_onnx_builder-0.2.0-py3-none-any.whl",
+    }
+    assert not (folder / "so_sizes.csv").exists()

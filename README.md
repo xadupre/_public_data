@@ -30,8 +30,8 @@ history remains an error.
 The onnx-light coverage and backend benchmark workflows install full wheels
 from the latest GitHub releases. The load/save timings workflow uses the wheel,
 C++ SDK and timing sources from the same release; a manual run can select a
-different release tag. The Yobx package-size workflow still measures its
-selected source revision.
+different release tag. The package-size workflows read the wheels attached to
+the GitHub releases and compile nothing.
 
 Two comparative benchmarks are included:
 
@@ -49,12 +49,13 @@ Two comparative benchmarks are included:
 ## onnx-light extensions
 
 `record_size_onnx_light.yml`, `record_size_onnx_light_cpu.yml`,
-`record_size_onnx_light_cuda.yml` and `record_size_onnx_light_kernel_images.yml`
-run on Mondays without compiling anything. `scripts/record_release_sizes.py` appends the size of the Linux
+`record_size_onnx_light_cuda.yml`, `record_size_onnx_light_kernel_images.yml`
+and `record_size_yobx.yml` run on Mondays without compiling anything. `scripts/record_release_sizes.py` appends the size of the Linux
 CPython 3.12 wheels of each release newer than the last recorded row (every
-release for onnx-light, including older ones), and the
+release for onnx-light and Yobx, including older ones), and the
 uncompressed size of the shared libraries of the x86_64 wheel (or the aarch64
-one when no x86_64 wheel is published). It reads only the zip central directory
+one when no x86_64 wheel is published). Yobx only has a pure Python wheel, so
+its workflow records the wheel size and lines of code. It reads only the zip central directory
 through HTTP range requests. Lines of code are counted on the newest release tag.
 The onnx-light reduced wheels (`0reduced` build tag) go to
 `onnx-light/wheel_sizes_reduced.csv`; the onnx-light workflow also computes the
