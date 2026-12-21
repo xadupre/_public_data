@@ -543,7 +543,7 @@ int main(int argc, char **argv) {
         "Usage: model_benchmark generate DIR MIB | run DIR MIB REPEATS WARMUP");
     const std::string_view command(argv[1]);
     const fs::path dir(argv[2]);
-    const int width = 64 * integer(argv[3], 1, 1024);
+    const int width = 64 * integer(argv[3], 1, 2000);
 #ifdef BENCH_ONNX_LIGHT
     ox::onnx_shapes::RegisterShapeFunctions();
     ox::onnx_patterns::RegisterPatterns();
