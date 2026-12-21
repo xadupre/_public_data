@@ -50,6 +50,11 @@ MIGRATED_RECORDERS = {
         "python -u data/scripts/record_pr_activity.py --repo ollama/ollama",
         {"ollama/pr_activity.csv", "ollama/open_pulls.json"},
     ),
+    "record_data_cube_pr_activity": (
+        "35 5 * * *",
+        "python -u data/scripts/record_pr_activity.py --repo xadupre/data-cube",
+        {"data-cube/pr_activity.csv", "data-cube/open_pulls.json"},
+    ),
     "record_onnx_pr_activity": (
         "7 5 * * *",
         "python -u data/scripts/record_pr_activity.py --repo onnx/onnx",
@@ -107,6 +112,7 @@ RECORDERS = [
     "record_size_onnx_light_cpu",
     "record_size_onnx_light_cuda",
     "record_size_onnx_light_kernel_images",
+    "record_size_data_cube",
     "record_onnx_constant_info_coverage",
     "record_torch_coverage",
     "record_yobx_sklearn_coverage",
