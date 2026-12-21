@@ -51,7 +51,8 @@ Two comparative benchmarks are included:
 `record_size_onnx_light.yml`, `record_size_onnx_light_cpu.yml`,
 `record_size_onnx_light_cuda.yml` and `record_size_onnx_light_kernel_images.yml`
 run on Mondays without compiling anything. `scripts/record_release_sizes.py` appends the size of the Linux
-CPython 3.12 wheels of each release newer than the last recorded row, and the
+CPython 3.12 wheels of each release newer than the last recorded row (every
+release for onnx-light, including older ones), and the
 uncompressed size of the shared libraries of the x86_64 wheel (or the aarch64
 one when no x86_64 wheel is published). It reads only the zip central directory
 through HTTP range requests. Lines of code are counted on the newest release tag.

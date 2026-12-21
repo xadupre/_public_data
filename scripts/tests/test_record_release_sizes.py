@@ -99,3 +99,26 @@ def test_onnx_light_reduced_wheels_get_their_own_history(tmp_path):
     assert [r["name"] for r in _rows(folder / "wheel_sizes_reduced.csv")] == [
         "onnx_light-0.2.16-0reduced-cp312-cp312-manylinux_2_28_x86_64.whl"
     ]
+
+
+def test_onnx_light_records_releases_older_than_its_history(tmp_path):
+    folder = tmp_path / "onnx-light"
+    folder.mkdir()
+    (folder / "wheel_sizes.csv").write_text(
+        "date,commit,run_id,size,name\n"
+        "2026-12-10T00:00:00Z,abc,1,90,onnx_light-0.2.14-cp312-cp312-linux_x86_64.whl\n"
+    )
+    old = _release(
+        "0.1.0",
+        "2026-06-01T00:00:00Z",
+        "onnx_light-0.1.0-cp312-cp312-manylinux_2_28_x86_64.whl",
+    )
+
+    for _ in range(2):
+        rrs.record_sizes(
+            "onnx-light", str(tmp_path), [old], lambda tag: "sha", _libraries
+        )
+
+    assert [r["name"] for r in _rows(folder / "wheel_sizes.csv")][1:] == [
+        "onnx_light-0.1.0-cp312-cp312-manylinux_2_28_x86_64.whl"
+    ]

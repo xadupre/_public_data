@@ -11,7 +11,8 @@ is read, through HTTP range requests, so large wheels are not downloaded.
 Projects publishing a reduced wheel (``0reduced`` build tag) also get
 ``<project>/wheel_sizes_reduced.csv``. Releases published before the newest
 recorded row are skipped, so an existing history is extended rather than
-interleaved. Rows are dated with the release
+interleaved, except for onnx-light whose every release is kept; its library
+names are suffixed with ``(release)`` to stay apart from source builds. Rows are dated with the release
 publication date and the commit is the one the
 release tag points to. Lines of code are counted on a shallow clone of the
 newest release when it is more recent than the last row of ``loc.csv``.
@@ -46,6 +47,9 @@ PROJECTS = (
 )
 # Projects also publishing a reduced wheel, identified by its ``0reduced`` build tag.
 REDUCED_PROJECTS = ("onnx-light",)
+# Projects whose every release is recorded, including releases older than rows
+# already present in the history.
+ALL_RELEASE_PROJECTS = ("onnx-light",)
 WHEEL_HEADER = ("date", "commit", "run_id", "size", "name")
 SO_HEADER = ("date", "commit", "size", "name")
 SHARED_SUFFIXES = (".so", ".dylib", ".pyd")
@@ -153,16 +157,20 @@ def _append_rows(path: str, header: Tuple[str, ...], rows: Iterable[tuple]) -> N
 
 
 def _new_wheels(
-    path: str, releases: List[dict], select: Callable[[dict], List[dict]]
+    path: str,
+    releases: List[dict],
+    select: Callable[[dict], List[dict]],
+    all_releases: bool = False,
 ) -> List[Tuple[dict, List[dict]]]:
     """Return ``(release, wheels)`` for the wheels missing from ``path``.
 
-    Releases published before the newest row of ``path`` are skipped so an
-    existing history is extended rather than interleaved.
+    Unless ``all_releases`` is set, releases published before the newest row of
+    ``path`` are skipped so an existing history is extended rather than
+    interleaved.
     """
     previous = _read_rows(path)
     known: Set[str] = {row["name"] for row in previous}
-    last_date = max((row["date"] for row in previous), default="")
+    last_date = "" if all_releases else max((r["date"] for r in previous), default="")
     selected = []
     for release in releases:
         if release["published_at"] <= last_date:
@@ -196,9 +204,10 @@ def record_sizes(
     folder = os.path.join(cache_dir, project)
     wheel_path = os.path.join(folder, "wheel_sizes.csv")
     so_path = os.path.join(folder, "so_sizes.csv")
+    all_releases = project in ALL_RELEASE_PROJECTS
     recorded = []
     for release, wheels in _new_wheels(
-        wheel_path, releases, lambda r: linux_wheels(project, r)
+        wheel_path, releases, lambda r: linux_wheels(project, r), all_releases
     ):
         commit = commit_of(release["tag_name"])
         _append_rows(
@@ -206,6 +215,9 @@ def record_sizes(
         )
         primary = wheels[0]
         suffix = "" if "x86_64" in primary["name"] else " (aarch64)"
+        if all_releases:
+            # Keeps release libraries apart from the source-built history.
+            suffix += " (release)"
         libraries = library_sizes(primary)
         if not libraries:
             raise RuntimeError(f"No shared library found in {primary['name']}.")
@@ -224,7 +236,10 @@ def record_sizes(
     if project in REDUCED_PROJECTS:
         reduced_path = os.path.join(folder, "wheel_sizes_reduced.csv")
         for release, wheels in _new_wheels(
-            reduced_path, releases, lambda r: linux_wheels(project, r, reduced=True)
+            reduced_path,
+            releases,
+            lambda r: linux_wheels(project, r, reduced=True),
+            all_releases,
         ):
             commit = commit_of(release["tag_name"])
             _append_rows(
@@ -292,7 +307,7 @@ def main(argv: Optional[List[str]] = None) -> int:
         run_id=os.environ.get("GITHUB_RUN_ID", "release"),
     )
     if recorded:
-        latest = recorded[-1]
+        latest = max(recorded, key=lambda r: r["published_at"])
         record_release_loc(
             args.project, args.cache_dir, latest, commit_of(latest["tag_name"])
         )
