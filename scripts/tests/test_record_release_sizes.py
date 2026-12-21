@@ -1,0 +1,79 @@
+from __future__ import annotations
+
+import csv
+
+import record_release_sizes as rrs
+
+
+def _release(tag, date, *names):
+    return {
+        "tag_name": tag,
+        "published_at": date,
+        "assets": [
+            {"name": name, "size": 100 + i, "browser_download_url": f"https://x/{name}"}
+            for i, name in enumerate(names)
+        ],
+    }
+
+
+def _libraries(asset):
+    return [("_ext.so", 7), ("libcore.so", 11)]
+
+
+def _rows(path):
+    with open(path, newline="", encoding="utf-8") as stream:
+        return list(csv.DictReader(stream))
+
+
+def test_linux_wheels_keep_cp312_linux_wheels_x86_64_first():
+    release = _release(
+        "0.2.15",
+        "2026-12-17T00:00:00Z",
+        "onnx_light_cuda-0.2.15-cp312-cp312-manylinux_2_28_aarch64.whl",
+        "onnx_light_cuda-0.2.15-cp313-cp313-manylinux_2_28_x86_64.whl",
+        "onnx_light_cuda-0.2.15-cp312-cp312-win_amd64.whl",
+        "onnx_light_cuda-0.2.15-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl",
+    )
+    names = [w["name"] for w in rrs.linux_wheels("onnx-light-cuda", release)]
+    assert names == [
+        "onnx_light_cuda-0.2.15-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl",
+        "onnx_light_cuda-0.2.15-cp312-cp312-manylinux_2_28_aarch64.whl",
+    ]
+
+
+def test_record_sizes_extends_history_without_duplicates(tmp_path):
+    project = "onnx-light-kernel-images"
+    folder = tmp_path / project
+    folder.mkdir()
+    (folder / "wheel_sizes.csv").write_text(
+        "date,commit,run_id,size,name\n"
+        "2026-12-10T00:00:00Z,abc,1,90,onnx_light_kernel_images-0.2.14-cp312-cp312-linux_x86_64.whl\n"
+    )
+    releases = [
+        _release(
+            "0.2.13",
+            "2026-12-01T00:00:00Z",
+            "onnx_light_kernel_images-0.2.13-cp312-cp312-linux_aarch64.whl",
+        ),
+        _release(
+            "0.2.15",
+            "2026-12-18T00:00:00Z",
+            "onnx_light_kernel_images-0.2.15-cp312-cp312-linux_aarch64.whl",
+        ),
+    ]
+
+    for _ in range(2):
+        recorded = rrs.record_sizes(
+            project, str(tmp_path), releases, lambda tag: f"sha-{tag}", _libraries
+        )
+
+    assert recorded == []
+    wheels = _rows(folder / "wheel_sizes.csv")
+    assert [row["name"] for row in wheels][1:] == [
+        "onnx_light_kernel_images-0.2.15-cp312-cp312-linux_aarch64.whl"
+    ]
+    assert wheels[-1]["commit"] == "sha-0.2.15"
+    assert [(r["name"], r["size"]) for r in _rows(folder / "so_sizes.csv")] == [
+        ("_ext.so (aarch64)", "7"),
+        ("libcore.so (aarch64)", "11"),
+    ]

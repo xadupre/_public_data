@@ -19,17 +19,29 @@ def release_asset(release: dict, pattern: str) -> str:
     return assets[0]["browser_download_url"]
 
 
-def wheel_url(project: str, release: dict) -> str:
+def wheel_url(project: str, release: dict, machine: str = "x86_64") -> str:
     distribution = project.replace("-", "_")
     # Full wheels have no build tag between the version and the Python tag.
     return release_asset(
-        release, rf"{distribution}-[^-]+-cp312-cp312-manylinux[^-]*_x86_64\.whl"
+        release,
+        rf"{distribution}-[^-]+-cp312-cp312-(?:manylinux[^-]*|linux)_{machine}\.whl",
     )
 
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("project", choices=("onnx-light", "onnx-light-cpu"))
+    parser.add_argument(
+        "project",
+        choices=(
+            "onnx-light",
+            "onnx-light-cpu",
+            "onnx-light-cuda",
+            "onnx-light-kernel-images",
+        ),
+    )
+    parser.add_argument(
+        "--machine", default="x86_64", help="Wheel architecture (default: %(default)s)"
+    )
     parser.add_argument("--tag", help="Release tag (defaults to the latest release)")
     parser.add_argument(
         "--with-sdk",
@@ -43,7 +55,7 @@ def main() -> None:
             ["gh", "api", f"repos/xadupre/{args.project}/releases/{ref}"], text=True
         )
     )
-    wheel = wheel_url(args.project, release)
+    wheel = wheel_url(args.project, release, args.machine)
     if args.with_sdk:
         sdk = release_asset(
             release, re.escape(f"{args.project}-cpp-linux-x86_64.tar.gz")

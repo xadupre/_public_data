@@ -206,6 +206,7 @@ def test_new_recorders_preserve_outputs_and_reject_stale_publication(name):
         "record_onnx_light_cpu_benchmark",
         "record_pr_activity",
         "record_extension_backend_coverage",
+        "record_release_sizes",
     ],
 )
 def test_recorders_default_to_this_data_checkout(name):

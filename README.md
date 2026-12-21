@@ -30,8 +30,8 @@ history remains an error.
 The onnx-light coverage and backend benchmark workflows install full wheels
 from the latest GitHub releases. The load/save timings workflow uses the wheel,
 C++ SDK and timing sources from the same release; a manual run can select a
-different release tag. The package-size workflows still measure their selected
-source revisions.
+different release tag. The onnx-light and Yobx package-size workflows still
+measure their selected source revisions.
 
 Two comparative benchmarks are included:
 
@@ -48,14 +48,19 @@ Two comparative benchmarks are included:
 
 ## onnx-light extensions
 
-`record_size_onnx_light_cuda.yml` and `record_size_onnx_light_kernel_images.yml`
-run on Mondays. They build a wheel from the selected source revision against
-the pinned onnx-light release and record its size, the size of its shared
-libraries and lines of code in `onnx-light-cuda/` and
-`onnx-light-kernel-images/`. The CUDA wheel uses the release configuration
-(every major architecture). The kernel-images workflow also records the
-`ImageDecoder` backend tests with the image kernels registered in
-`onnx-light-kernel-images/backend_test_coverage.json`.
+`record_size_onnx_light_cpu.yml`, `record_size_onnx_light_cuda.yml` and
+`record_size_onnx_light_kernel_images.yml` run on Mondays without compiling
+anything. `scripts/record_release_sizes.py` appends the size of the Linux
+CPython 3.12 wheels of each release newer than the last recorded row, and the
+uncompressed size of the shared libraries of the x86_64 wheel (or the aarch64
+one when no x86_64 wheel is published). It reads only the zip central directory
+through HTTP range requests. Lines of code are counted on the newest release tag.
+The onnx-light-cpu history recorded before this change comes from source builds.
+
+The kernel-images workflow runs on an ARM runner, since only Linux aarch64
+wheels are published. It installs the latest release and the onnx-light release
+it pins, then records the `ImageDecoder` backend tests with the image kernels
+registered in `onnx-light-kernel-images/backend_test_coverage.json`.
 
 GitHub-hosted runners have no GPU, so `onnx-light-cuda/backend_test_coverage.json`
 is collected on a machine with a CUDA device and committed manually. With

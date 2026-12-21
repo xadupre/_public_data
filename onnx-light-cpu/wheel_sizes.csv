@@ -20,3 +20,7 @@ date,commit,run_id,size,name
 2026-11-16T17:47:54Z,14cfd9c13cf61411be2bbfcab28eedcc7215c46d,43907182975,5736644,onnx_light_cpu-0.2.9-cp312-cp312-linux_x86_64.whl
 2026-12-07T20:53:19Z,f17eb2ae1366f3e0168250201b8d948764d10778,47909247813,6542733,onnx_light_cpu-0.2.13-cp312-cp312-linux_x86_64.whl
 2026-12-15T03:20:55Z,d64a7c7bcb2724f7df9fc7704068a2c774e19e63,49449982962,6598612,onnx_light_cpu-0.2.14-cp312-cp312-linux_x86_64.whl
+2026-12-17T21:16:37Z,14b11c0e62022631863c54af98025a14de27b857,release,3694364,onnx_light_cpu-0.2.15-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl
+2026-12-17T21:16:37Z,14b11c0e62022631863c54af98025a14de27b857,release,2941794,onnx_light_cpu-0.2.15-cp312-cp312-manylinux_2_27_aarch64.manylinux_2_28_aarch64.whl
+2026-12-21T09:22:54Z,5e6dc99dc2c00c915991302dcd8fcc8e4f7a7a2c,release,3728243,onnx_light_cpu-0.2.16-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl
+2026-12-21T09:22:54Z,5e6dc99dc2c00c915991302dcd8fcc8e4f7a7a2c,release,2981918,onnx_light_cpu-0.2.16-cp312-cp312-manylinux_2_27_aarch64.manylinux_2_28_aarch64.whl

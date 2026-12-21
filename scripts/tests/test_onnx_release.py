@@ -40,3 +40,13 @@ def test_reject_missing_or_ambiguous_full_wheel(platforms):
     )
     with pytest.raises(ValueError, match=rf"Release 0\.2\.13:.*found {len(platforms)}"):
         wheel_url("onnx-light", release)
+
+
+def test_select_linux_wheel_for_another_machine():
+    name = "onnx_light_kernel_images-0.2.15-cp312-cp312-linux_aarch64.whl"
+    release = release_with_assets(
+        name, "onnx_light_kernel_images-0.2.15-cp312-cp312-win_arm64.whl"
+    )
+    assert wheel_url("onnx-light-kernel-images", release, "aarch64").endswith(
+        f"/{name}"
+    )
