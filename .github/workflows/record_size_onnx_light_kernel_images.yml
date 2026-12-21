@@ -11,7 +11,7 @@ permissions:
 jobs:
   record:
     if: github.repository == 'xadupre/_public_data' && github.ref == 'refs/heads/main' && (github.event_name == 'schedule' || github.actor == github.repository_owner)
-    runs-on: ubuntu-24.04-arm
+    runs-on: ubuntu-latest
     timeout-minutes: 60
     steps:
       - name: Checkout data repository
@@ -37,12 +37,22 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y --no-install-recommends libopenjp2-7 libwebp7
       - name: Install the latest onnx-light-kernel-images release
+        id: install
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          # Only Linux aarch64 wheels are published, hence the ARM runner.
-          machine="$(uname -m)"
-          wheel="$(python data/scripts/onnx_release.py onnx-light-kernel-images --machine "$machine")"
+          # Backend coverage needs the manylinux x86_64 wheel; it is skipped
+          # until a release publishes one.
+          rm -rf "$RUNNER_TEMP/kernel-images"
+          gh release download --repo xadupre/onnx-light-kernel-images \
+            --pattern 'onnx_light_kernel_images-*-cp312-cp312-manylinux*_x86_64.whl' \
+            --dir "$RUNNER_TEMP/kernel-images" || true
+          wheel="$(find "$RUNNER_TEMP/kernel-images" -name '*.whl' 2>/dev/null | head -n 1)"
+          if [ -z "$wheel" ]; then
+            echo "::notice::No manylinux x86_64 onnx-light-kernel-images wheel; backend coverage skipped."
+            echo "available=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
           python -m pip install --upgrade pip
           python -m pip install --no-deps "$wheel"
           # Install the onnx-light release pinned by the wheel.
@@ -54,11 +64,12 @@ jobs:
           print(pins[0].split("==")[1].split(";")[0].strip())
           PY
           )"
-          light="$(python data/scripts/onnx_release.py onnx-light --machine "$machine" --tag "$version")"
+          light="$(python data/scripts/onnx_release.py onnx-light --tag "$version")"
           python -m pip install "$light" onnx
-      - name: pip freeze
-        run: pip freeze
+          pip freeze
+          echo "available=true" >> "$GITHUB_OUTPUT"
       - name: Record backend test coverage snapshot
+        if: steps.install.outputs.available == 'true'
         run: |
           python -u data/scripts/record_extension_backend_coverage.py onnx-light-kernel-images
       - name: Stage data outputs

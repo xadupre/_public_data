@@ -63,10 +63,11 @@ schema comparison with the latest release wheel and `onnx-weekly`. The
 onnx-light and onnx-light-cpu histories recorded before this change come from
 source builds.
 
-The kernel-images workflow runs on an ARM runner, since only Linux aarch64
-wheels are published. It installs the latest release and the onnx-light release
-it pins, then records the `ImageDecoder` backend tests with the image kernels
-registered in `onnx-light-kernel-images/backend_test_coverage.json`.
+The kernel-images workflow also installs the latest manylinux x86_64 release
+and the onnx-light release it pins, then records the `ImageDecoder` backend
+tests with the image kernels registered in
+`onnx-light-kernel-images/backend_test_coverage.json`. This step is skipped
+while no such wheel is published.
 
 GitHub-hosted runners have no GPU, so `onnx-light-cuda/backend_test_coverage.json`
 is collected on a machine with a CUDA device and committed manually. With
