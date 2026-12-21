@@ -8,8 +8,10 @@ x86_64 one, or the aarch64 one when no x86_64 wheel is published; aarch64
 library names are suffixed with ``(aarch64)``. Only the zip central directory
 is read, through HTTP range requests, so large wheels are not downloaded.
 
-Releases published before the newest recorded row are skipped, so an existing
-history is extended rather than interleaved. Rows are dated with the release
+Projects publishing a reduced wheel (``0reduced`` build tag) also get
+``<project>/wheel_sizes_reduced.csv``. Releases published before the newest
+recorded row are skipped, so an existing history is extended rather than
+interleaved. Rows are dated with the release
 publication date and the commit is the one the
 release tag points to. Lines of code are counted on a shallow clone of the
 newest release when it is more recent than the last row of ``loc.csv``.
@@ -36,7 +38,14 @@ from typing import Any, Callable, Dict, Iterable, List, Optional, Set, Tuple
 
 import record_loc
 
-PROJECTS = ("onnx-light-cpu", "onnx-light-cuda", "onnx-light-kernel-images")
+PROJECTS = (
+    "onnx-light",
+    "onnx-light-cpu",
+    "onnx-light-cuda",
+    "onnx-light-kernel-images",
+)
+# Projects also publishing a reduced wheel, identified by its ``0reduced`` build tag.
+REDUCED_PROJECTS = ("onnx-light",)
 WHEEL_HEADER = ("date", "commit", "run_id", "size", "name")
 SO_HEADER = ("date", "commit", "size", "name")
 SHARED_SUFFIXES = (".so", ".dylib", ".pyd")
@@ -53,11 +62,12 @@ def list_releases(project: str, api: Callable[[str], Any] = gh_api) -> List[dict
     return sorted(releases, key=lambda r: r["published_at"])
 
 
-def linux_wheels(project: str, release: dict) -> List[dict]:
+def linux_wheels(project: str, release: dict, reduced: bool = False) -> List[dict]:
     """Return the Linux CPython 3.12 wheels of ``release`` (x86_64 first)."""
     distribution = re.escape(project.replace("-", "_"))
+    build_tag = "-0reduced" if reduced else ""
     pattern = re.compile(
-        rf"{distribution}-[^-]+-cp312-cp312-(?:manylinux|linux)[^-]*_(x86_64|aarch64)\.whl"
+        rf"{distribution}-[^-]+{build_tag}-cp312-cp312-(?:manylinux|linux)[^-]*_(x86_64|aarch64)\.whl"
     )
     wheels = []
     for asset in release.get("assets", []):
@@ -142,6 +152,36 @@ def _append_rows(path: str, header: Tuple[str, ...], rows: Iterable[tuple]) -> N
         writer.writerows(rows)
 
 
+def _new_wheels(
+    path: str, releases: List[dict], select: Callable[[dict], List[dict]]
+) -> List[Tuple[dict, List[dict]]]:
+    """Return ``(release, wheels)`` for the wheels missing from ``path``.
+
+    Releases published before the newest row of ``path`` are skipped so an
+    existing history is extended rather than interleaved.
+    """
+    previous = _read_rows(path)
+    known: Set[str] = {row["name"] for row in previous}
+    last_date = max((row["date"] for row in previous), default="")
+    selected = []
+    for release in releases:
+        if release["published_at"] <= last_date:
+            continue
+        wheels = [w for w in select(release) if w["name"] not in known]
+        if wheels:
+            known.update(w["name"] for w in wheels)
+            selected.append((release, wheels))
+    return selected
+
+
+def _wheel_rows(
+    release: dict, wheels: List[dict], commit: str, run_id: str
+) -> List[tuple]:
+    return [
+        (release["published_at"], commit, run_id, w["size"], w["name"]) for w in wheels
+    ]
+
+
 def record_sizes(
     project: str,
     cache_dir: str,
@@ -156,25 +196,14 @@ def record_sizes(
     folder = os.path.join(cache_dir, project)
     wheel_path = os.path.join(folder, "wheel_sizes.csv")
     so_path = os.path.join(folder, "so_sizes.csv")
-    previous = _read_rows(wheel_path)
-    known: Set[str] = {row["name"] for row in previous}
-    # Older releases are not inserted before existing rows of the history.
-    last_date = max((row["date"] for row in previous), default="")
     recorded = []
-    for release in releases:
-        if release["published_at"] <= last_date:
-            continue
-        wheels = [w for w in linux_wheels(project, release) if w["name"] not in known]
-        if not wheels:
-            continue
-        date = release["published_at"]
+    for release, wheels in _new_wheels(
+        wheel_path, releases, lambda r: linux_wheels(project, r)
+    ):
         commit = commit_of(release["tag_name"])
         _append_rows(
-            wheel_path,
-            WHEEL_HEADER,
-            [(date, commit, run_id, w["size"], w["name"]) for w in wheels],
+            wheel_path, WHEEL_HEADER, _wheel_rows(release, wheels, commit, run_id)
         )
-        known.update(w["name"] for w in wheels)
         primary = wheels[0]
         suffix = "" if "x86_64" in primary["name"] else " (aarch64)"
         libraries = library_sizes(primary)
@@ -183,12 +212,27 @@ def record_sizes(
         _append_rows(
             so_path,
             SO_HEADER,
-            [(date, commit, size, name + suffix) for name, size in sorted(libraries)],
+            [
+                (release["published_at"], commit, size, name + suffix)
+                for name, size in sorted(libraries)
+            ],
         )
         recorded.append(release)
         print(
             f"Recorded {project} {release['tag_name']}: {[w['name'] for w in wheels]}"
         )
+    if project in REDUCED_PROJECTS:
+        reduced_path = os.path.join(folder, "wheel_sizes_reduced.csv")
+        for release, wheels in _new_wheels(
+            reduced_path, releases, lambda r: linux_wheels(project, r, reduced=True)
+        ):
+            commit = commit_of(release["tag_name"])
+            _append_rows(
+                reduced_path, WHEEL_HEADER, _wheel_rows(release, wheels, commit, run_id)
+            )
+            print(
+                f"Recorded reduced {project} {release['tag_name']}: {[w['name'] for w in wheels]}"
+            )
     return recorded
 
 

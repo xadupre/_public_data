@@ -77,3 +77,25 @@ def test_record_sizes_extends_history_without_duplicates(tmp_path):
         ("_ext.so (aarch64)", "7"),
         ("libcore.so (aarch64)", "11"),
     ]
+
+
+def test_onnx_light_reduced_wheels_get_their_own_history(tmp_path):
+    release = _release(
+        "0.2.16",
+        "2026-12-20T00:00:00Z",
+        "onnx_light-0.2.16-0reduced-cp312-cp312-manylinux_2_28_x86_64.whl",
+        "onnx_light-0.2.16-0reduced-cp312-cp312-musllinux_1_2_x86_64.whl",
+        "onnx_light-0.2.16-cp312-cp312-manylinux_2_28_x86_64.whl",
+    )
+
+    rrs.record_sizes(
+        "onnx-light", str(tmp_path), [release], lambda tag: "sha", _libraries
+    )
+
+    folder = tmp_path / "onnx-light"
+    assert [r["name"] for r in _rows(folder / "wheel_sizes.csv")] == [
+        "onnx_light-0.2.16-cp312-cp312-manylinux_2_28_x86_64.whl"
+    ]
+    assert [r["name"] for r in _rows(folder / "wheel_sizes_reduced.csv")] == [
+        "onnx_light-0.2.16-0reduced-cp312-cp312-manylinux_2_28_x86_64.whl"
+    ]

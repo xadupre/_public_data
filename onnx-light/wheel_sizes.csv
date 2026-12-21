@@ -81,3 +81,9 @@ date,commit,run_id,size,name
 2026-11-09T14:45:58Z,05979d60d173e346cff7254bf6eb224576814a37,42629742676,18283501,onnx_light-0.2.7-cp312-cp312-linux_x86_64.whl
 2026-12-07T17:35:07Z,e88f61f4768ec6dc6b74b4862b4ebc1c73aa7977,47874405164,21127942,onnx_light-0.2.13-cp312-cp312-linux_x86_64.whl
 2026-12-14T23:21:21Z,8aed94e591331e7cac38a8c2f1f5dbca14fef0b6,49412018517,21278401,onnx_light-0.2.14-cp312-cp312-linux_x86_64.whl
+2026-12-15T07:51:21Z,ce28946109ce9797f7c58c2c22e90324ff4c5818,release,21186137,onnx_light-0.2.14-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl
+2026-12-15T07:51:21Z,ce28946109ce9797f7c58c2c22e90324ff4c5818,release,19216781,onnx_light-0.2.14-cp312-cp312-manylinux_2_27_aarch64.manylinux_2_28_aarch64.whl
+2026-12-17T09:17:03Z,e0c6fca12d1edaa7fc2edeaa28ac76caeefd83bb,release,21258004,onnx_light-0.2.15-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl
+2026-12-17T09:17:03Z,e0c6fca12d1edaa7fc2edeaa28ac76caeefd83bb,release,19266508,onnx_light-0.2.15-cp312-cp312-manylinux_2_27_aarch64.manylinux_2_28_aarch64.whl
+2026-12-20T08:44:04Z,427ccce043f46ed90b6e803a9f5dbad86f2ee04d,release,21430772,onnx_light-0.2.16-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl
+2026-12-20T08:44:04Z,427ccce043f46ed90b6e803a9f5dbad86f2ee04d,release,19445405,onnx_light-0.2.16-cp312-cp312-manylinux_2_27_aarch64.manylinux_2_28_aarch64.whl
