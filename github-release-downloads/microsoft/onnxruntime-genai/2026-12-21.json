@@ -1,0 +1,80 @@
+{
+  "date": "2026-12-21",
+  "repository": "microsoft/onnxruntime-genai",
+  "observed": true,
+  "releases": {},
+  "assets": {
+    "229203640": {
+      "downloads": 1
+    },
+    "229203647": {
+      "downloads": 1
+    },
+    "241635526": {
+      "downloads": 1
+    },
+    "282893369": {
+      "downloads": 1
+    },
+    "316223167": {
+      "downloads": 1
+    },
+    "327717205": {
+      "downloads": 57
+    },
+    "397238445": {
+      "downloads": 1
+    },
+    "397238529": {
+      "downloads": 1
+    },
+    "433227923": {
+      "downloads": 1
+    },
+    "582120921": {
+      "downloads": 1
+    },
+    "594665033": {
+      "downloads": 4
+    },
+    "708381283": {
+      "downloads": 1
+    },
+    "708391123": {
+      "downloads": 3
+    },
+    "748808010": {
+      "downloads": 1
+    },
+    "748808067": {
+      "downloads": 1
+    },
+    "748808147": {
+      "downloads": 2
+    },
+    "748808256": {
+      "downloads": 2
+    },
+    "748808285": {
+      "downloads": 1
+    },
+    "748808383": {
+      "downloads": 11
+    },
+    "748808683": {
+      "downloads": 12
+    },
+    "748808736": {
+      "downloads": 1
+    },
+    "748808816": {
+      "downloads": 1
+    },
+    "748808881": {
+      "downloads": 3
+    }
+  },
+  "removed_assets": [],
+  "removed_releases": [],
+  "total": 39653
+}

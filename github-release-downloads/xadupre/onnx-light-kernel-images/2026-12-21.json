@@ -1,0 +1,96 @@
+{
+  "date": "2026-12-21",
+  "repository": "xadupre/onnx-light-kernel-images",
+  "observed": true,
+  "releases": {
+    "491029891": {
+      "tag": "0.2.16",
+      "published_at": "2026-12-21T10:24:13Z",
+      "prerelease": false
+    }
+  },
+  "assets": {
+    "900652519": {
+      "downloads": 1
+    },
+    "900652520": {
+      "downloads": 1
+    },
+    "900652521": {
+      "downloads": 1
+    },
+    "900652523": {
+      "downloads": 3
+    },
+    "900652524": {
+      "downloads": 1
+    },
+    "900652565": {
+      "downloads": 1
+    },
+    "900652567": {
+      "downloads": 1
+    },
+    "900652569": {
+      "downloads": 1
+    },
+    "900659167": {
+      "downloads": 1
+    },
+    "900659168": {
+      "downloads": 1
+    },
+    "900659173": {
+      "downloads": 1
+    },
+    "900659176": {
+      "downloads": 1
+    },
+    "915258890": {
+      "release_id": "491029891",
+      "downloads": 1
+    },
+    "915258891": {
+      "release_id": "491029891",
+      "downloads": 1
+    },
+    "915258893": {
+      "release_id": "491029891",
+      "downloads": 1
+    },
+    "915258895": {
+      "release_id": "491029891",
+      "downloads": 1
+    },
+    "915306681": {
+      "release_id": "491029891"
+    },
+    "915306684": {
+      "release_id": "491029891"
+    },
+    "915306689": {
+      "release_id": "491029891"
+    },
+    "915306691": {
+      "release_id": "491029891"
+    },
+    "915306695": {
+      "release_id": "491029891"
+    },
+    "915306741": {
+      "release_id": "491029891"
+    },
+    "915306746": {
+      "release_id": "491029891"
+    },
+    "915306757": {
+      "release_id": "491029891"
+    },
+    "915306761": {
+      "release_id": "491029891"
+    }
+  },
+  "removed_assets": [],
+  "removed_releases": [],
+  "total": 18
+}
