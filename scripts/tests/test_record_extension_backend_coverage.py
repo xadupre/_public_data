@@ -3,8 +3,7 @@ from __future__ import annotations
 import datetime as dt
 import os
 import sys
-
-from onnx import TensorProto, helper
+from types import SimpleNamespace
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
@@ -12,11 +11,9 @@ import record_extension_backend_coverage as rebc  # noqa: E402
 
 
 def _test(name, op_type):
-    value = helper.make_tensor_value_info("x", TensorProto.UINT8, [None])
-    graph = helper.make_graph(
-        [helper.make_node(op_type, ["x"], ["y"])], name, [value], [value]
-    )
-    return {"name": name, "model": helper.make_model(graph), "data_sets": []}
+    # Only graph.node[*].op_type is read when selecting tests.
+    graph = SimpleNamespace(node=[SimpleNamespace(op_type=op_type)])
+    return {"name": name, "model": SimpleNamespace(graph=graph), "data_sets": []}
 
 
 def _discover(kind):
