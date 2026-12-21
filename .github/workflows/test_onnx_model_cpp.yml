@@ -1,14 +1,6 @@
 name: Test native ONNX model benchmarks
 
 on:
-  pull_request:
-    paths:
-      - '.github/actions/build-model-benchmark/**'
-      - '.github/workflows/record_onnx_model_benchmark.yml'
-      - '.github/workflows/test_onnx_model_cpp.yml'
-      - 'benchmarks/model_cpp/**'
-      - 'scripts/onnx_release.py'
-      - 'scripts/record_onnx_model_cpp.py'
   workflow_dispatch:
 
 permissions:

@@ -12,7 +12,9 @@ import subprocess
 import tempfile
 
 ROOT = Path(__file__).resolve().parents[1]
-SIZES = (4, 16, 64, 256, 640)
+SIZES = (4, 16, 64, 256, 640, 1024, 2000)
+# Inline fixtures must stay below the 2 GiB Protobuf message limit.
+MAX_MIB = 2000
 COMMON = {
     "metadata-read",
     "metadata-write",
@@ -47,9 +49,9 @@ def parse_args(argv=None):
             "Use 1–100 measured iterations and at least one warm-up (max 100)."
         )
     if len(set(args.sizes)) != len(args.sizes) or not all(
-        1 <= n <= 1024 for n in args.sizes
+        1 <= n <= MAX_MIB for n in args.sizes
     ):
-        parser.error("Use unique weight sizes between 1 and 1024 MiB.")
+        parser.error(f"Use unique weight sizes between 1 and {MAX_MIB} MiB.")
     return args
 
 
