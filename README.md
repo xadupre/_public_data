@@ -6,7 +6,7 @@ paths and formats are preserved.
 
 Most `record_*.yml` workflows in `.github/workflows` run weekly. The GitHub
 stars, GitHub release downloads, and VS Code downloads workflows run daily,
-as do the PR activity workflows for Ollama, ONNX, ONNX Runtime, ONNX Runtime
+as do the PR activity workflows for data-cube, Ollama, ONNX, ONNX Runtime, ONNX Runtime
 GenAI, ONNX Runtime Extensions, scikit-learn, SGLang, vLLM, and vllm.cpp. All can
 also be started manually by the repository owner, on `main` only.
 
@@ -49,8 +49,8 @@ Two comparative benchmarks are included:
 ## onnx-light extensions
 
 `record_size_onnx_light.yml`, `record_size_onnx_light_cpu.yml`,
-`record_size_onnx_light_cuda.yml`, `record_size_onnx_light_kernel_images.yml`
-and `record_size_yobx.yml` run on Mondays without compiling anything. `scripts/record_release_sizes.py` appends the size of the Linux
+`record_size_onnx_light_cuda.yml`, `record_size_onnx_light_kernel_images.yml`,
+`record_size_yobx.yml` and `record_size_data_cube.yml` run on Mondays without compiling anything. `scripts/record_release_sizes.py` appends the size of the Linux
 CPython 3.12 wheels of each release newer than the last recorded row (every
 release for onnx-light and Yobx, including older ones), and the
 uncompressed size of the shared libraries of the x86_64 wheel (or the aarch64

@@ -1,0 +1,21 @@
+{
+  "latest": [
+    {
+      "number": 32,
+      "title": "Add an interactive cube viewer for Jupyter, Sphinx, and VS Code",
+      "user": "xadupre",
+      "created_at": "2026-12-21T10:01:22Z"
+    }
+  ],
+  "oldest": [
+    {
+      "number": 32,
+      "title": "Add an interactive cube viewer for Jupyter, Sphinx, and VS Code",
+      "user": "xadupre",
+      "created_at": "2026-12-21T10:01:22Z"
+    }
+  ],
+  "ages_days": [
+    0.14545648761574073
+  ]
+}

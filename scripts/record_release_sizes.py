@@ -16,7 +16,7 @@ interleaved, except for onnx-light and Yobx whose every release is kept. The
 library names of onnx-light are then suffixed with ``(release)`` to stay apart
 from source builds. Rows are dated with the release publication date and the
 commit is the one the release tag points to. Lines of code are counted on a shallow clone of the
-newest release when it is more recent than the last row of ``loc.csv``.
+newest release, even without wheels, when it is more recent than the last row of ``loc.csv``.
 
 Usage::
 
@@ -46,6 +46,7 @@ PROJECTS = (
     "onnx-light-cuda",
     "onnx-light-kernel-images",
     "yet-another-onnx-builder",
+    "data-cube",
 )
 # Pure Python projects: one ``py3-none-any`` wheel, no shared library, and the
 # historical ``date,commit,size,name`` layout of ``wheel_sizes.csv``.
@@ -327,13 +328,14 @@ def main(argv: Optional[List[str]] = None) -> int:
         commit_of,
         run_id=os.environ.get("GITHUB_RUN_ID", "release"),
     )
-    if recorded:
-        latest = max(recorded, key=lambda r: r["published_at"])
+    if not recorded:
+        print(f"No new {args.project} release wheel to record.")
+    if releases:
+        # Lines of code do not need wheels, so releases without assets count too.
+        latest = releases[-1]
         record_release_loc(
             args.project, args.cache_dir, latest, commit_of(latest["tag_name"])
         )
-    else:
-        print(f"No new {args.project} release wheel to record.")
     return 0
 
 
