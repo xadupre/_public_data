@@ -46,6 +46,28 @@ Two comparative benchmarks are included:
   Each of the 12 data types has one weekly slot; writes
   `onnx-light-cpu/examples_benchmark.json`.
 
+## onnx-light extensions
+
+`record_size_onnx_light_cuda.yml` and `record_size_onnx_light_kernel_images.yml`
+run on Mondays. They build a wheel from the selected source revision against
+the pinned onnx-light release and record its size, the size of its shared
+libraries and lines of code in `onnx-light-cuda/` and
+`onnx-light-kernel-images/`. The CUDA wheel uses the release configuration
+(every major architecture). The kernel-images workflow also records the
+`ImageDecoder` backend tests with the image kernels registered in
+`onnx-light-kernel-images/backend_test_coverage.json`.
+
+GitHub-hosted runners have no GPU, so `onnx-light-cuda/backend_test_coverage.json`
+is collected on a machine with a CUDA device and committed manually. With
+onnx-light and onnx-light-cuda importable, run:
+
+```bash
+python scripts/record_extension_backend_coverage.py onnx-light-cuda
+```
+
+Every backend test runs on `GPU0` in a child process; it passes when its outputs
+match and at least one onnx-light-cuda kernel ran.
+
 ## Native C++ model benchmarks
 
 `record_onnx_model_benchmark.yml` runs Mondays at 08:43 UTC and appends
