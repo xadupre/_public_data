@@ -105,6 +105,8 @@ RECORDERS = [
     "record_size_yobx",
     "record_pypi_downloads",
     "record_size_onnx_light_cpu",
+    "record_size_onnx_light_cuda",
+    "record_size_onnx_light_kernel_images",
     "record_onnx_constant_info_coverage",
     "record_torch_coverage",
     "record_yobx_sklearn_coverage",
@@ -199,7 +201,13 @@ def test_new_recorders_preserve_outputs_and_reject_stale_publication(name):
             and name not in {"record_onnx_time"}
         }
     )
-    + ["record_wheel_sizes", "record_onnx_light_cpu_benchmark", "record_pr_activity"],
+    + [
+        "record_wheel_sizes",
+        "record_onnx_light_cpu_benchmark",
+        "record_pr_activity",
+        "record_extension_backend_coverage",
+        "record_release_sizes",
+    ],
 )
 def test_recorders_default_to_this_data_checkout(name):
     module = importlib.import_module(name)

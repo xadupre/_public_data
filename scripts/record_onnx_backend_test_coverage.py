@@ -751,27 +751,36 @@ def run_test_with_backend(
     }
 
 
-def _cpu_worker(task_queue, result_queue, rtol: float, atol: float) -> None:
-    """Run onnx-light-cpu tests until stopped or a native kernel crashes."""
+def _isolated_worker(
+    task_queue,
+    result_queue,
+    rtol: float,
+    atol: float,
+    backend: str = "onnx_light_cpu",
+    run: Optional[Callable[..., Dict[str, Any]]] = None,
+) -> None:
+    """Run ``backend`` tests until stopped or a native kernel crashes."""
+    run = run or run_test_with_backend
     while True:
         task = task_queue.get()
         if task is None:
             return
         index, model, data_sets = task
-        result_queue.put(
-            (
-                index,
-                run_test_with_backend(
-                    model, data_sets, "onnx_light_cpu", rtol=rtol, atol=atol
-                ),
-            )
-        )
+        result_queue.put((index, run(model, data_sets, backend, rtol=rtol, atol=atol)))
 
 
-def _run_cpu_tests_isolated(
-    tests: List[Dict[str, Any]], rtol: float, atol: float
+def _run_tests_isolated(
+    tests: List[Dict[str, Any]],
+    rtol: float,
+    atol: float,
+    backend: str,
+    run: Optional[Callable[..., Dict[str, Any]]] = None,
 ) -> List[Dict[str, Any]]:
-    """Run native CPU kernels out of process so one crash does not abort the job."""
+    """Run native kernels out of process so one crash does not abort the job.
+
+    ``run`` must be a module-level function so the spawned worker can import it.
+    """
+    label = backend.replace("_", "-")
     context = multiprocessing.get_context("spawn")
     results: List[Dict[str, Any]] = []
     process = None
@@ -801,8 +810,8 @@ def _run_cpu_tests_isolated(
                 task_queue = context.Queue()
                 result_queue = context.Queue()
                 process = context.Process(
-                    target=_cpu_worker,
-                    args=(task_queue, result_queue, rtol, atol),
+                    target=_isolated_worker,
+                    args=(task_queue, result_queue, rtol, atol, backend, run),
                 )
                 process.start()
 
@@ -812,7 +821,7 @@ def _run_cpu_tests_isolated(
                     result_index, info = result_queue.get(timeout=0.1)
                     if result_index != index:
                         raise RuntimeError(
-                            f"unexpected onnx-light-cpu result index {result_index}"
+                            f"unexpected {label} result index {result_index}"
                         )
                     results.append(info)
                     break
@@ -824,7 +833,7 @@ def _run_cpu_tests_isolated(
                         {
                             "success": False,
                             "error": (
-                                "onnx-light-cpu worker crashed with exit code "
+                                f"{label} worker crashed with exit code "
                                 f"{process.exitcode}"
                             ),
                             "error_step": "run",
@@ -833,15 +842,22 @@ def _run_cpu_tests_isolated(
                     )
                     stop_worker()
                     _log(
-                        f"onnx-light-cpu worker crashed while running "
+                        f"{label} worker crashed while running "
                         f"{test['name']}; continuing with the next test."
                     )
                     break
             if (index + 1) % 50 == 0:
-                _log(f"Ran {index + 1}/{len(tests)} tests on onnx-light-cpu.")
+                _log(f"Ran {index + 1}/{len(tests)} tests on {label}.")
         return results
     finally:
         stop_worker()
+
+
+def _run_cpu_tests_isolated(
+    tests: List[Dict[str, Any]], rtol: float, atol: float
+) -> List[Dict[str, Any]]:
+    """Run native CPU kernels out of process so one crash does not abort the job."""
+    return _run_tests_isolated(tests, rtol, atol, "onnx_light_cpu")
 
 
 def _row_from_results(
@@ -852,6 +868,8 @@ def _row_from_results(
     now_iso: Optional[str] = None,
     tag: str = "",
     graph: Optional[Dict[str, Any]] = None,
+    backends: Tuple[str, ...] = BACKENDS,
+    packages: Optional[Dict[str, str]] = None,
 ) -> Dict[str, Any]:
     """Build a dashboard row, carrying over per-backend ``last_pass`` info.
 
@@ -864,6 +882,7 @@ def _row_from_results(
     """
     versions = versions or {}
     previous = previous or {}
+    packages = BACKEND_PACKAGE if packages is None else packages
     row: Dict[str, Any] = {"name": name}
     if tag:
         row["tag"] = tag
@@ -874,7 +893,7 @@ def _row_from_results(
     elif previous.get("graph"):
         row["graph"] = previous["graph"]
     total_elapsed: float = 0.0
-    for backend in BACKENDS:
+    for backend in backends:
         info = results.get(backend, {})
         success = bool(info.get("success"))
         row[backend] = success
@@ -890,7 +909,7 @@ def _row_from_results(
             total_elapsed += float(elapsed)
         if success and now_iso is not None:
             row[f"{backend}_last_pass_date"] = now_iso
-            pkg = BACKEND_PACKAGE.get(backend)
+            pkg = packages.get(backend)
             version = versions.get(pkg) if pkg else None
             if version:
                 row[f"{backend}_last_pass_version"] = version

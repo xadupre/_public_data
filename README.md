@@ -30,8 +30,8 @@ history remains an error.
 The onnx-light coverage and backend benchmark workflows install full wheels
 from the latest GitHub releases. The load/save timings workflow uses the wheel,
 C++ SDK and timing sources from the same release; a manual run can select a
-different release tag. The package-size workflows still measure their selected
-source revisions.
+different release tag. The package-size workflows read the wheels attached to
+the GitHub releases and compile nothing.
 
 Two comparative benchmarks are included:
 
@@ -45,6 +45,40 @@ Two comparative benchmarks are included:
   wheels from the latest GitHub releases of onnx-light and onnx-light-cpu.
   Each of the 12 data types has one weekly slot; writes
   `onnx-light-cpu/examples_benchmark.json`.
+
+## onnx-light extensions
+
+`record_size_onnx_light.yml`, `record_size_onnx_light_cpu.yml`,
+`record_size_onnx_light_cuda.yml`, `record_size_onnx_light_kernel_images.yml`
+and `record_size_yobx.yml` run on Mondays without compiling anything. `scripts/record_release_sizes.py` appends the size of the Linux
+CPython 3.12 wheels of each release newer than the last recorded row (every
+release for onnx-light and Yobx, including older ones), and the
+uncompressed size of the shared libraries of the x86_64 wheel (or the aarch64
+one when no x86_64 wheel is published). Yobx only has a pure Python wheel, so
+its workflow records the wheel size and lines of code. It reads only the zip central directory
+through HTTP range requests. Lines of code are counted on the newest release tag.
+The onnx-light reduced wheels (`0reduced` build tag) go to
+`onnx-light/wheel_sizes_reduced.csv`; the onnx-light workflow also computes the
+schema comparison with the latest release wheel and `onnx-weekly`. The
+onnx-light and onnx-light-cpu histories recorded before this change come from
+source builds.
+
+The kernel-images workflow also installs the latest manylinux x86_64 release
+and the onnx-light release it pins, then records the `ImageDecoder` backend
+tests with the image kernels registered in
+`onnx-light-kernel-images/backend_test_coverage.json`. This step is skipped
+while no such wheel is published.
+
+GitHub-hosted runners have no GPU, so `onnx-light-cuda/backend_test_coverage.json`
+is collected on a machine with a CUDA device and committed manually. With
+onnx-light and onnx-light-cuda importable, run:
+
+```bash
+python scripts/record_extension_backend_coverage.py onnx-light-cuda
+```
+
+Every backend test runs on `GPU0` in a child process; it passes when its outputs
+match and at least one onnx-light-cuda kernel ran.
 
 ## Native C++ model benchmarks
 

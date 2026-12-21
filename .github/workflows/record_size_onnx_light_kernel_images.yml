@@ -1,0 +1,107 @@
+name: DATA onnx-light-kernel-images size, loc and backend coverage
+on:
+  workflow_dispatch: null
+  schedule:
+    - cron: 59 6 * * 1
+concurrency:
+  group: ${{ github.workflow }}
+  cancel-in-progress: false
+permissions:
+  contents: read
+jobs:
+  record:
+    if: github.repository == 'xadupre/_public_data' && github.ref == 'refs/heads/main' && (github.event_name == 'schedule' || github.actor == github.repository_owner)
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - name: Checkout data repository
+        uses: actions/checkout@v7
+        with:
+          ref: main
+          path: data
+          persist-credentials: false
+      - name: Set up Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+      - name: Record release wheel sizes and lines of code
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          # Sizes come from the Linux wheels published with each new release;
+          # nothing is compiled. Lines of code are counted on the release tag.
+          python -u data/scripts/record_release_sizes.py onnx-light-kernel-images
+      - name: Install runtime image codecs
+        run: |
+          # JPEG2000 and WebP are decoded through libraries loaded at runtime.
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends libopenjp2-7 libwebp7
+      - name: Install the latest onnx-light-kernel-images release
+        id: install
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          # Backend coverage needs the manylinux x86_64 wheel; it is skipped
+          # until a release publishes one.
+          # API, network or authentication errors fail the step; only a
+          # release without a matching wheel skips the coverage.
+          set -euo pipefail
+          name="$(gh api repos/xadupre/onnx-light-kernel-images/releases/latest \
+            --jq '[.assets[].name | select(test("^onnx_light_kernel_images-[^-]+-cp312-cp312-manylinux[^-]*_x86_64[.]whl$"))] | first // ""')"
+          if [ -z "$name" ]; then
+            echo "::notice::No manylinux x86_64 onnx-light-kernel-images wheel; backend coverage skipped."
+            echo "available=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          rm -rf "$RUNNER_TEMP/kernel-images"
+          gh release download --repo xadupre/onnx-light-kernel-images \
+            --pattern "$name" --dir "$RUNNER_TEMP/kernel-images"
+          wheel="$RUNNER_TEMP/kernel-images/$name"
+          python -m pip install --upgrade pip
+          python -m pip install --no-deps "$wheel"
+          # Install the onnx-light release pinned by the wheel.
+          version="$(python - <<'PY'
+          import re
+          from importlib.metadata import requires
+
+          pins = [r for r in requires("onnx-light-kernel-images") if re.match(r"onnx-light==", r)]
+          print(pins[0].split("==")[1].split(";")[0].strip())
+          PY
+          )"
+          light="$(python data/scripts/onnx_release.py onnx-light --tag "$version")"
+          python -m pip install "$light" onnx
+          pip freeze
+          echo "available=true" >> "$GITHUB_OUTPUT"
+      - name: Record backend test coverage snapshot
+        if: steps.install.outputs.available == 'true'
+        run: |
+          python -u data/scripts/record_extension_backend_coverage.py onnx-light-kernel-images
+      - name: Stage data outputs
+        env:
+          DATA_PATHS: |
+            onnx-light-kernel-images/wheel_sizes.csv
+            onnx-light-kernel-images/so_sizes.csv
+            onnx-light-kernel-images/loc.csv
+            onnx-light-kernel-images/backend_test_coverage.json
+        run: |
+          python data/scripts/sync_data.py stage data "$RUNNER_TEMP/data-update" --paths "$DATA_PATHS"
+      - name: Upload data outputs
+        uses: actions/upload-artifact@v4
+        with:
+          name: data-update
+          path: ${{ runner.temp }}/data-update/
+          if-no-files-found: error
+          retention-days: 7
+  publish:
+    needs: record
+    if: github.repository == 'xadupre/_public_data' && github.ref == 'refs/heads/main' && (github.event_name == 'schedule' || github.actor == github.repository_owner)
+    uses: ./.github/workflows/publish_data.yml
+    with:
+      data-paths: |
+        onnx-light-kernel-images/wheel_sizes.csv
+        onnx-light-kernel-images/so_sizes.csv
+        onnx-light-kernel-images/loc.csv
+        onnx-light-kernel-images/backend_test_coverage.json
+      message: Update onnx-light-kernel-images size, loc and backend coverage
+    secrets:
+      BOT_TOKEN: ${{ secrets.BOT_TOKEN }}

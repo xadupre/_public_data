@@ -1,11 +1,6 @@
 name: DATA onnx-light size and ops
 on:
-  workflow_dispatch:
-    inputs:
-      ref:
-        description: Git ref (branch, tag or SHA) of xadupre/onnx-light to build
-        required: false
-        default: main
+  workflow_dispatch: null
   schedule:
     - cron: 17 5 * * 1
 concurrency:
@@ -13,12 +8,11 @@ concurrency:
   cancel-in-progress: false
 permissions:
   contents: read
-  actions: read
 jobs:
   record:
     if: github.repository == 'xadupre/_public_data' && github.ref == 'refs/heads/main' && (github.event_name == 'schedule' || github.actor == github.repository_owner)
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    timeout-minutes: 30
     steps:
       - name: Checkout data repository
         uses: actions/checkout@v7
@@ -26,229 +20,33 @@ jobs:
           ref: main
           path: data
           persist-credentials: false
-      - name: Checkout onnx-light
-        uses: actions/checkout@v7
-        with:
-          repository: xadupre/onnx-light
-          ref: ${{ inputs.ref || 'main' }}
-          path: onnx-light
-          persist-credentials: false
       - name: Set up Python
         uses: actions/setup-python@v7
         with:
           python-version: '3.12'
-      - name: Set up CMake
+      - name: Record release wheel sizes and lines of code
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
-          python -m pip install --upgrade "cmake>=4.0"
-          cmake_bin="$(python -c 'import cmake; print(cmake.CMAKE_BIN_DIR)')"
-          echo "$cmake_bin" >> "$GITHUB_PATH"
-          export PATH="$cmake_bin:$PATH"
-          cmake --version
+          # Sizes come from the Linux wheels (full and reduced) published with
+          # each new release; nothing is compiled. Lines of code are counted on
+          # the release tag.
+          python -u data/scripts/record_release_sizes.py onnx-light
+      - name: Install the latest onnx-light release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          # ``onnx-weekly`` (nightly snapshot of upstream ``onnx``) fills the
+          # ``onnx`` columns of the schema comparison, including operators not
+          # yet shipped in a stable ``onnx`` release.
+          tag="$(gh api repos/xadupre/onnx-light/releases/latest --jq .tag_name)"
+          wheel="$(python data/scripts/onnx_release.py onnx-light --tag "$tag")"
+          python -m pip install --upgrade pip
+          python -m pip install "$wheel" numpy ml-dtypes onnx-weekly
+          echo "ONNX_LIGHT_COMMIT=$(gh api "repos/xadupre/onnx-light/commits/$tag" --jq .sha)" >> "$GITHUB_ENV"
       - name: pip freeze
         run: pip freeze
-      - name: Detect CPU cores
-        run: |
-          echo "CMAKE_BUILD_PARALLEL_LEVEL=$(nproc)" >> "$GITHUB_ENV"
-      - name: Install onnx-light with doc dependencies
-        working-directory: onnx-light
-        run: |
-          # ``onnx`` is required so that
-          # ``onnx_light.tools.schema_comparison.compute_schema_comparison()`` can
-          # populate the ``onnx``-side columns of the per-operator comparison
-          # table consumed by the dashboard (otherwise it would silently
-          # report empty columns for the reference package). We install the
-          # ``onnx-weekly`` build (nightly snapshot of upstream ``onnx``'s
-          # ``main`` branch) rather than the latest stable ``onnx`` release
-          # so that newly-added operators and their backend test scenarios
-          # (e.g. ``ai.onnx.preview.FlexAttention`` and its 11 ``export_*``
-          # snippets) are picked up by ``collect_snippets()`` below and
-          # reported in the per-operator comparison table - otherwise the
-          # dashboard would show ``0`` ``onnx`` backend tests for any
-          # operator that has not yet shipped in a stable ``onnx`` release.
-          # ``scikit-build-core`` is the PEP-517 build backend declared in
-          # onnx-light's ``pyproject.toml``. It must be installed alongside
-          # the rest of the toolchain so that the later
-          # ``pip wheel . --no-build-isolation`` step (used by the
-          # ``Build and record onnx-light wheel size`` step below) can find
-          # the backend - otherwise pip aborts with
-          # ``BackendUnavailable: Cannot import 'scikit_build_core.build'``
-          # and no wheel-size row is appended, leaving the chart empty.
-          python -m pip install scikit-build-core setuptools nanobind numpy ml-dtypes onnx-weekly
-          python setup.py build_ext --inplace
-      - name: ls
-        working-directory: onnx-light
-        run: ls onnx_light/onnx_py
-      - name: Record onnx_py shared library sizes
-        working-directory: onnx-light
-        run: |
-          # Record the size of every shared library produced in onnx_py/ so
-          # that the evolution of the compiled extension size can be tracked
-          # over time. The data is appended (one CSV row per .so file) to
-          # data/onnx-light/so_sizes.csv inside the data checkout
-          # so that the "Commit and push cache data" step below publishes it.
-          out_dir="${GITHUB_WORKSPACE}/data/onnx-light"
-          mkdir -p "$out_dir"
-          out="${out_dir}/so_sizes.csv"
-          if [ ! -f "$out" ]; then
-            echo "date,commit,size,name" > "$out"
-          fi
-          date_iso="$(date -u +%Y-%m-%dT%H:%M:%SZ)"
-          commit_sha="$(git rev-parse HEAD)"
-          found=0
-          # Track every shared library shipped in the onnx_py package (.so on
-          # Linux/macOS, .dylib on macOS, .pyd on Windows just in case).
-          while IFS= read -r -d '' f; do
-            size="$(wc -c < "$f")"
-            name="$(basename "$f")"
-            echo "${date_iso},${commit_sha},${size},${name}" >> "$out"
-            found=1
-            echo "Recorded ${name} (${size} bytes) at ${commit_sha}."
-          done < <(find onnx_light/onnx_py -maxdepth 2 -type f \( -name '*.so' -o -name '*.so.*' -o -name '*.dylib' -o -name '*.pyd' \) -print0)
-          if [ "$found" -eq 0 ]; then
-            echo "No shared library found under onnx_light/onnx_py/; nothing to record."
-          fi
-      - name: Build and record onnx-light wheel size
-        working-directory: onnx-light
-        run: |
-          # Build a distributable wheel from the onnx-light checkout and
-          # append one CSV row per .whl file produced to
-          # data/onnx-light/wheel_sizes.csv inside the
-          # data checkout. This measures the selected source revision
-          # alongside the upstream release artifacts. The CSV columns
-          # (date,commit,run_id,size,name) match the schema produced by
-          # scripts/record_wheel_sizes.py so the dashboard can consume rows
-          # from either source interchangeably.
-          out_dir="${GITHUB_WORKSPACE}/data/onnx-light"
-          mkdir -p "$out_dir"
-          out="${out_dir}/wheel_sizes.csv"
-          if [ ! -f "$out" ]; then
-            echo "date,commit,run_id,size,name" > "$out"
-          fi
-          wheel_dir="${GITHUB_WORKSPACE}/wheel-out"
-          rm -rf "$wheel_dir"
-          mkdir -p "$wheel_dir"
-          # ``pip wheel`` reuses the build artifacts already produced by the
-          # earlier ``setup.py build_ext --inplace`` step and writes one
-          # ``.whl`` per project to ``$wheel_dir``. ``--no-deps`` ensures we
-          # only build onnx-light itself; ``--no-build-isolation`` reuses
-          # the already-installed setuptools/nanobind/numpy/ml-dtypes
-          # toolchain rather than re-resolving them in a fresh env.
-          python -m pip wheel . \
-            --no-deps \
-            --no-build-isolation \
-            --wheel-dir "$wheel_dir"
-          date_iso="$(date -u +%Y-%m-%dT%H:%M:%SZ)"
-          commit_sha="$(git rev-parse HEAD)"
-          run_id="${GITHUB_RUN_ID:-local}"
-          found=0
-          for f in "$wheel_dir"/*.whl; do
-            [ -f "$f" ] || continue
-            size="$(wc -c < "$f")"
-            name="$(basename "$f")"
-            echo "${date_iso},${commit_sha},${run_id},${size},${name}" >> "$out"
-            found=1
-            echo "Recorded wheel ${name} (${size} bytes) at ${commit_sha}."
-          done
-          if [ "$found" -eq 0 ]; then
-            echo "No wheel was produced by 'pip wheel .'; nothing to record." >&2
-            exit 1
-          fi
-      - name: Build and record reduced onnx-light wheel size
-        working-directory: onnx-light
-        env:
-          CMAKE_ARGS: -DONNX_LIGHT_BUILD_KERNELS=OFF
-        run: |
-          # Build the reduced wheel from the onnx-light checkout and append one
-          # CSV row per .whl file produced to
-          # data/onnx-light/wheel_sizes_reduced.csv inside the
-          # xadupre.github.io checkout. It is kept in a separate file (rather
-          # than wheel_sizes.csv) because the reduced wheel shares the same file
-          # name as the full one; the dashboard plots it as a distinct
-          # "(reduced)" line. ``pip wheel`` builds in an isolated temporary
-          # directory, so the ``CMAKE_ARGS`` override here does not disturb the
-          # full build_ext --inplace artifacts produced earlier.
-          out_dir="${GITHUB_WORKSPACE}/data/onnx-light"
-          mkdir -p "$out_dir"
-          out="${out_dir}/wheel_sizes_reduced.csv"
-          if [ ! -f "$out" ]; then
-            echo "date,commit,run_id,size,name" > "$out"
-          fi
-          wheel_dir="${GITHUB_WORKSPACE}/wheel-out-reduced"
-          rm -rf "$wheel_dir"
-          mkdir -p "$wheel_dir"
-          python -m pip wheel . \
-            --no-deps \
-            --no-build-isolation \
-            --wheel-dir "$wheel_dir"
-          date_iso="$(date -u +%Y-%m-%dT%H:%M:%SZ)"
-          commit_sha="$(git rev-parse HEAD)"
-          run_id="${GITHUB_RUN_ID:-local}"
-          found=0
-          for f in "$wheel_dir"/*.whl; do
-            [ -f "$f" ] || continue
-            size="$(wc -c < "$f")"
-            name="$(basename "$f")"
-            echo "${date_iso},${commit_sha},${run_id},${size},${name}" >> "$out"
-            found=1
-            echo "Recorded reduced wheel ${name} (${size} bytes) at ${commit_sha}."
-          done
-          if [ "$found" -eq 0 ]; then
-            echo "No reduced wheel was produced by 'pip wheel .'; nothing to record." >&2
-            exit 1
-          fi
-      - name: Record wheel and shared library sizes from build_release_wheel.yml artifacts
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: |
-          # Complement the locally-built wheel and shared-library snapshots
-          # recorded above with the per-platform/per-Python sizes published by
-          # successful runs of the upstream ``build_release_wheel.yml`` workflow in
-          # xadupre/onnx-light, when any are available. A single download of
-          # each artifact feeds both series: ``.whl`` sizes are appended to
-          # data/onnx-light/wheel_sizes.csv (deduplicated by ``run_id``)
-          # and the shared libraries found inside those wheels are appended to
-          # data/onnx-light/so_sizes.csv (deduplicated by ``commit`` so
-          # that commits already snapshotted by the inline step above are not
-          # double counted). Backfilling the binary-size chart this way means
-          # it spans the same look-back window as the wheel-size chart instead
-          # of only showing history accumulated since the inline step first ran.
-          python -u "${GITHUB_WORKSPACE}/data/scripts/record_wheel_sizes.py" \
-            --cache-dir "${GITHUB_WORKSPACE}/data" \
-            --repo xadupre/onnx-light \
-            --workflow build_release_wheel.yml \
-            --months 6
-      - name: Record reduced wheel sizes from build_reduced_wheel.yml artifacts
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: |
-          # Backfill the reduced-wheel series with the per-Python sizes
-          # published by completed runs of the upstream
-          # ``build_reduced_wheel.yml`` workflow in xadupre/onnx-light (it builds
-          # the ONNX_LIGHT_BUILD_KERNELS=OFF wheel on a weekly schedule). Rows
-          # are written to data/onnx-light/wheel_sizes_reduced.csv
-          # (deduplicated by ``run_id``) so the reduced line spans the same
-          # look-back window as the full wheel. ``--skip-so`` keeps the reduced
-          # build's compiled extensions out of so_sizes.csv, whose binary-size
-          # chart tracks the released (kernels-enabled) build.
-          python -u "${GITHUB_WORKSPACE}/data/scripts/record_wheel_sizes.py" \
-            --cache-dir "${GITHUB_WORKSPACE}/data" \
-            --repo xadupre/onnx-light \
-            --workflow build_reduced_wheel.yml \
-            --wheel-csv-name wheel_sizes_reduced.csv \
-            --skip-so \
-            --months 6
-      - name: Record Python and C++ lines of code
-        run: |
-          # Count the lines of Python and C++ source code in the onnx-light
-          # checkout and append one row per language to
-          # data/onnx-light/loc.csv inside the data checkout. The
-          # "Commit and push cache data" step below publishes the new rows
-          # alongside the shared-library sizes.
-          python "${GITHUB_WORKSPACE}/data/scripts/record_loc.py" \
-            --source-dir "${GITHUB_WORKSPACE}/onnx-light" \
-            --output "${GITHUB_WORKSPACE}/data/onnx-light/loc.csv"
       - name: Record schema comparison snapshot
-        working-directory: onnx-light
         env:
           OUT: ${{ github.workspace }}/data/onnx-light/schema_comparison.json
         run: |
@@ -259,7 +57,7 @@ jobs:
           # searchable / sortable table per domain without needing Sphinx.
           mkdir -p "$(dirname "$OUT")"
           export DATE_ISO="$(date -u +%Y-%m-%dT%H:%M:%SZ)"
-          export COMMIT_SHA="$(git rev-parse HEAD)"
+          export COMMIT_SHA="$ONNX_LIGHT_COMMIT"
           python - <<'PY'
           import json
           import os
