@@ -78,8 +78,8 @@
     "Vmap",
     "VmapPython"
   ],
-  "commit": "5e4fc75b8849c14f98a284af4f9e0539a981d263",
-  "date": "2026-11-16T17:07:32Z",
+  "commit": "406fec0d0aaf992964c4fce105b20761e4a04207",
+  "date": "2026-12-21T17:08:11Z",
   "dynamic": [
     false,
     true
@@ -122,14 +122,14 @@
       "success": 1
     },
     {
-      "abs": null,
+      "abs": 0.0,
       "dynamic": 0,
-      "error": "No module named 'onnxscript'",
-      "error_step": "export",
+      "error": "",
+      "error_step": "",
       "exporter": "dynamo",
       "name": "AtenAsStrided",
-      "rel": null,
-      "success": 0
+      "rel": 0.0,
+      "success": 1
     },
     {
       "abs": 0.0,
@@ -162,12 +162,92 @@
       "success": 1
     },
     {
-      "abs": null,
+      "abs": 0.0,
       "dynamic": 1,
-      "error": "No module named 'onnxscript'",
-      "error_step": "export",
+      "error": "",
+      "error_step": "",
       "exporter": "dynamo",
       "name": "AtenAsStrided",
+      "rel": 0.0,
+      "success": 1
+    },
+    {
+      "abs": 2.9802322387695312e-08,
+      "dynamic": 0,
+      "error": "",
+      "error_step": "",
+      "exporter": "yobx",
+      "name": "AtenCumprod",
+      "rel": 3.6743751337805864e-07,
+      "success": 1
+    },
+    {
+      "abs": 2.9802322387695312e-08,
+      "dynamic": 0,
+      "error": "",
+      "error_step": "",
+      "exporter": "yobx-tracing",
+      "name": "AtenCumprod",
+      "rel": 3.6743751337805864e-07,
+      "success": 1
+    },
+    {
+      "abs": 2.9802322387695312e-08,
+      "dynamic": 0,
+      "error": "",
+      "error_step": "",
+      "exporter": "yobx-new-tracing",
+      "name": "AtenCumprod",
+      "rel": 3.6743751337805864e-07,
+      "success": 1
+    },
+    {
+      "abs": null,
+      "dynamic": 0,
+      "error": "Failed to convert the exported program to an ONNX model. \u001b[96mThis is step 3/3\u001b[0m of exporting the model to ONNX. Next steps:",
+      "error_step": "export",
+      "exporter": "dynamo",
+      "name": "AtenCumprod",
+      "rel": null,
+      "success": 0
+    },
+    {
+      "abs": 2.9802322387695312e-08,
+      "dynamic": 1,
+      "error": "",
+      "error_step": "",
+      "exporter": "yobx",
+      "name": "AtenCumprod",
+      "rel": 3.6743751337805864e-07,
+      "success": 1
+    },
+    {
+      "abs": 2.9802322387695312e-08,
+      "dynamic": 1,
+      "error": "",
+      "error_step": "",
+      "exporter": "yobx-tracing",
+      "name": "AtenCumprod",
+      "rel": 3.6743751337805864e-07,
+      "success": 1
+    },
+    {
+      "abs": 2.9802322387695312e-08,
+      "dynamic": 1,
+      "error": "",
+      "error_step": "",
+      "exporter": "yobx-new-tracing",
+      "name": "AtenCumprod",
+      "rel": 3.6743751337805864e-07,
+      "success": 1
+    },
+    {
+      "abs": null,
+      "dynamic": 1,
+      "error": "Failed to convert the exported program to an ONNX model. \u001b[96mThis is step 3/3\u001b[0m of exporting the model to ONNX. Next steps:",
+      "error_step": "export",
+      "exporter": "dynamo",
+      "name": "AtenCumprod",
       "rel": null,
       "success": 0
     },
@@ -177,88 +257,8 @@
       "error": "",
       "error_step": "",
       "exporter": "yobx",
-      "name": "AtenCumprod",
-      "rel": 2.996164704240906e-07,
-      "success": 1
-    },
-    {
-      "abs": 2.384185791015625e-07,
-      "dynamic": 0,
-      "error": "",
-      "error_step": "",
-      "exporter": "yobx-tracing",
-      "name": "AtenCumprod",
-      "rel": 2.996164704240906e-07,
-      "success": 1
-    },
-    {
-      "abs": 2.384185791015625e-07,
-      "dynamic": 0,
-      "error": "",
-      "error_step": "",
-      "exporter": "yobx-new-tracing",
-      "name": "AtenCumprod",
-      "rel": 2.996164704240906e-07,
-      "success": 1
-    },
-    {
-      "abs": null,
-      "dynamic": 0,
-      "error": "No module named 'onnxscript'",
-      "error_step": "export",
-      "exporter": "dynamo",
-      "name": "AtenCumprod",
-      "rel": null,
-      "success": 0
-    },
-    {
-      "abs": 2.384185791015625e-07,
-      "dynamic": 1,
-      "error": "",
-      "error_step": "",
-      "exporter": "yobx",
-      "name": "AtenCumprod",
-      "rel": 2.996164704240906e-07,
-      "success": 1
-    },
-    {
-      "abs": 2.384185791015625e-07,
-      "dynamic": 1,
-      "error": "",
-      "error_step": "",
-      "exporter": "yobx-tracing",
-      "name": "AtenCumprod",
-      "rel": 2.996164704240906e-07,
-      "success": 1
-    },
-    {
-      "abs": 2.384185791015625e-07,
-      "dynamic": 1,
-      "error": "",
-      "error_step": "",
-      "exporter": "yobx-new-tracing",
-      "name": "AtenCumprod",
-      "rel": 2.996164704240906e-07,
-      "success": 1
-    },
-    {
-      "abs": null,
-      "dynamic": 1,
-      "error": "No module named 'onnxscript'",
-      "error_step": "export",
-      "exporter": "dynamo",
-      "name": "AtenCumprod",
-      "rel": null,
-      "success": 0
-    },
-    {
-      "abs": 2.384185791015625e-07,
-      "dynamic": 0,
-      "error": "",
-      "error_step": "",
-      "exporter": "yobx",
       "name": "AtenInterpolate",
-      "rel": 1.2957937932223682e-06,
+      "rel": 6.933704636729708e-07,
       "success": 1
     },
     {
@@ -268,7 +268,7 @@
       "error_step": "",
       "exporter": "yobx-tracing",
       "name": "AtenInterpolate",
-      "rel": 1.2957937932223682e-06,
+      "rel": 6.933704636729708e-07,
       "success": 1
     },
     {
@@ -278,18 +278,18 @@
       "error_step": "",
       "exporter": "yobx-new-tracing",
       "name": "AtenInterpolate",
-      "rel": 1.2957937932223682e-06,
+      "rel": 6.933704636729708e-07,
       "success": 1
     },
     {
-      "abs": null,
+      "abs": 2.384185791015625e-07,
       "dynamic": 0,
-      "error": "No module named 'onnxscript'",
-      "error_step": "export",
+      "error": "",
+      "error_step": "",
       "exporter": "dynamo",
       "name": "AtenInterpolate",
-      "rel": null,
-      "success": 0
+      "rel": 6.933704636729708e-07,
+      "success": 1
     },
     {
       "abs": 2.384185791015625e-07,
@@ -298,7 +298,7 @@
       "error_step": "",
       "exporter": "yobx",
       "name": "AtenInterpolate",
-      "rel": 1.2957937932223682e-06,
+      "rel": 6.933704636729708e-07,
       "success": 1
     },
     {
@@ -308,7 +308,7 @@
       "error_step": "",
       "exporter": "yobx-tracing",
       "name": "AtenInterpolate",
-      "rel": 1.2957937932223682e-06,
+      "rel": 6.933704636729708e-07,
       "success": 1
     },
     {
@@ -318,37 +318,27 @@
       "error_step": "",
       "exporter": "yobx-new-tracing",
       "name": "AtenInterpolate",
-      "rel": 1.2957937932223682e-06,
+      "rel": 6.933704636729708e-07,
       "success": 1
     },
     {
-      "abs": null,
+      "abs": 2.384185791015625e-07,
       "dynamic": 1,
-      "error": "No module named 'onnxscript'",
-      "error_step": "export",
+      "error": "",
+      "error_step": "",
       "exporter": "dynamo",
       "name": "AtenInterpolate",
-      "rel": null,
-      "success": 0
+      "rel": 6.933704636729708e-07,
+      "success": 1
     },
     {
-      "abs": 9.5367431640625e-07,
+      "abs": 2.384185791015625e-07,
       "dynamic": 0,
       "error": "",
       "error_step": "",
       "exporter": "yobx",
       "name": "AtenNnFunctionalBilinear",
-      "rel": 2.649699680070597e-07,
-      "success": 1
-    },
-    {
-      "abs": 2.384185791015625e-07,
-      "dynamic": 0,
-      "error": "",
-      "error_step": "",
-      "exporter": "yobx-tracing",
-      "name": "AtenNnFunctionalBilinear",
-      "rel": 1.2153021986002907e-06,
+      "rel": 1.246690359365343e-07,
       "success": 1
     },
     {
@@ -356,20 +346,30 @@
       "dynamic": 0,
       "error": "",
       "error_step": "",
-      "exporter": "yobx-new-tracing",
+      "exporter": "yobx-tracing",
       "name": "AtenNnFunctionalBilinear",
-      "rel": 1.1573748508815095e-06,
+      "rel": 1.0219427124423094e-06,
       "success": 1
     },
     {
-      "abs": null,
+      "abs": 2.9802322387695312e-08,
       "dynamic": 0,
-      "error": "No module named 'onnxscript'",
-      "error_step": "export",
+      "error": "",
+      "error_step": "",
+      "exporter": "yobx-new-tracing",
+      "name": "AtenNnFunctionalBilinear",
+      "rel": 2.6913195614951654e-07,
+      "success": 1
+    },
+    {
+      "abs": 1.1920928955078125e-07,
+      "dynamic": 0,
+      "error": "",
+      "error_step": "",
       "exporter": "dynamo",
       "name": "AtenNnFunctionalBilinear",
-      "rel": null,
-      "success": 0
+      "rel": 1.5426202984919432e-07,
+      "success": 1
     },
     {
       "abs": 2.384185791015625e-07,
@@ -378,118 +378,118 @@
       "error_step": "",
       "exporter": "yobx",
       "name": "AtenNnFunctionalBilinear",
-      "rel": 2.0893165194967988e-07,
+      "rel": 1.0637372638194898e-07,
       "success": 1
     },
     {
-      "abs": 4.76837158203125e-07,
+      "abs": 2.384185791015625e-07,
       "dynamic": 1,
       "error": "",
       "error_step": "",
       "exporter": "yobx-tracing",
       "name": "AtenNnFunctionalBilinear",
-      "rel": 1.9328163788628859e-07,
+      "rel": 2.142494476083622e-07,
       "success": 1
     },
     {
-      "abs": 4.76837158203125e-07,
+      "abs": 2.384185791015625e-07,
       "dynamic": 1,
       "error": "",
       "error_step": "",
       "exporter": "yobx-new-tracing",
       "name": "AtenNnFunctionalBilinear",
-      "rel": 3.2134444964901056e-06,
+      "rel": 4.186156574445972e-06,
       "success": 1
     },
     {
-      "abs": null,
+      "abs": 2.384185791015625e-07,
       "dynamic": 1,
-      "error": "No module named 'onnxscript'",
-      "error_step": "export",
+      "error": "",
+      "error_step": "",
       "exporter": "dynamo",
       "name": "AtenNnFunctionalBilinear",
-      "rel": null,
-      "success": 0
+      "rel": 1.8223044327411e-07,
+      "success": 1
     },
     {
-      "abs": 5.960464477539063e-08,
+      "abs": 1.1920928955078125e-07,
       "dynamic": 0,
       "error": "",
       "error_step": "",
       "exporter": "yobx",
       "name": "AtenNnFunctionalSoftMarginLoss",
-      "rel": 2.824190507847805e-07,
+      "rel": 1.1067162660537795e-07,
       "success": 1
     },
     {
-      "abs": 5.960464477539063e-08,
+      "abs": 1.1920928955078125e-07,
       "dynamic": 0,
       "error": "",
       "error_step": "",
       "exporter": "yobx-tracing",
       "name": "AtenNnFunctionalSoftMarginLoss",
-      "rel": 2.824190507847805e-07,
+      "rel": 1.1067162660537795e-07,
       "success": 1
     },
     {
-      "abs": 5.960464477539063e-08,
+      "abs": 1.1920928955078125e-07,
       "dynamic": 0,
       "error": "",
       "error_step": "",
       "exporter": "yobx-new-tracing",
       "name": "AtenNnFunctionalSoftMarginLoss",
-      "rel": 2.824190507847805e-07,
+      "rel": 1.1067162660537795e-07,
       "success": 1
     },
     {
-      "abs": null,
+      "abs": 1.1920928955078125e-07,
       "dynamic": 0,
-      "error": "No module named 'onnxscript'",
-      "error_step": "export",
+      "error": "",
+      "error_step": "",
       "exporter": "dynamo",
       "name": "AtenNnFunctionalSoftMarginLoss",
-      "rel": null,
-      "success": 0
+      "rel": 1.1067162660537795e-07,
+      "success": 1
     },
     {
-      "abs": 5.960464477539063e-08,
+      "abs": 1.1920928955078125e-07,
       "dynamic": 1,
       "error": "",
       "error_step": "",
       "exporter": "yobx",
       "name": "AtenNnFunctionalSoftMarginLoss",
-      "rel": 2.824190507847805e-07,
+      "rel": 1.1067162660537795e-07,
       "success": 1
     },
     {
-      "abs": 5.960464477539063e-08,
+      "abs": 1.1920928955078125e-07,
       "dynamic": 1,
       "error": "",
       "error_step": "",
       "exporter": "yobx-tracing",
       "name": "AtenNnFunctionalSoftMarginLoss",
-      "rel": 2.824190507847805e-07,
+      "rel": 1.1067162660537795e-07,
       "success": 1
     },
     {
-      "abs": 5.960464477539063e-08,
+      "abs": 1.1920928955078125e-07,
       "dynamic": 1,
       "error": "",
       "error_step": "",
       "exporter": "yobx-new-tracing",
       "name": "AtenNnFunctionalSoftMarginLoss",
-      "rel": 2.824190507847805e-07,
+      "rel": 1.1067162660537795e-07,
       "success": 1
     },
     {
-      "abs": null,
+      "abs": 1.1920928955078125e-07,
       "dynamic": 1,
-      "error": "No module named 'onnxscript'",
-      "error_step": "export",
+      "error": "",
+      "error_step": "",
       "exporter": "dynamo",
       "name": "AtenNnFunctionalSoftMarginLoss",
-      "rel": null,
-      "success": 0
+      "rel": 1.1067162660537795e-07,
+      "success": 1
     },
     {
       "abs": 0.0,
@@ -522,21 +522,11 @@
       "success": 1
     },
     {
-      "abs": null,
-      "dynamic": 0,
-      "error": "No module named 'onnxscript'",
-      "error_step": "export",
-      "exporter": "dynamo",
-      "name": "AtenNonZero",
-      "rel": null,
-      "success": 0
-    },
-    {
       "abs": 0.0,
-      "dynamic": 1,
+      "dynamic": 0,
       "error": "",
       "error_step": "",
-      "exporter": "yobx",
+      "exporter": "dynamo",
       "name": "AtenNonZero",
       "rel": 0.0,
       "success": 1
@@ -546,7 +536,7 @@
       "dynamic": 1,
       "error": "",
       "error_step": "",
-      "exporter": "yobx-tracing",
+      "exporter": "yobx",
       "name": "AtenNonZero",
       "rel": 0.0,
       "success": 1
@@ -556,20 +546,30 @@
       "dynamic": 1,
       "error": "",
       "error_step": "",
+      "exporter": "yobx-tracing",
+      "name": "AtenNonZero",
+      "rel": 0.0,
+      "success": 1
+    },
+    {
+      "abs": 0.0,
+      "dynamic": 1,
+      "error": "",
+      "error_step": "",
       "exporter": "yobx-new-tracing",
       "name": "AtenNonZero",
       "rel": 0.0,
       "success": 1
     },
     {
-      "abs": null,
+      "abs": 0.0,
       "dynamic": 1,
-      "error": "No module named 'onnxscript'",
-      "error_step": "export",
+      "error": "",
+      "error_step": "",
       "exporter": "dynamo",
       "name": "AtenNonZero",
-      "rel": null,
-      "success": 0
+      "rel": 0.0,
+      "success": 1
     },
     {
       "abs": 0.0,
@@ -602,21 +602,11 @@
       "success": 1
     },
     {
-      "abs": null,
-      "dynamic": 0,
-      "error": "No module named 'onnxscript'",
-      "error_step": "export",
-      "exporter": "dynamo",
-      "name": "AtenNonZeroTuple",
-      "rel": null,
-      "success": 0
-    },
-    {
       "abs": 0.0,
-      "dynamic": 1,
+      "dynamic": 0,
       "error": "",
       "error_step": "",
-      "exporter": "yobx",
+      "exporter": "dynamo",
       "name": "AtenNonZeroTuple",
       "rel": 0.0,
       "success": 1
@@ -626,7 +616,7 @@
       "dynamic": 1,
       "error": "",
       "error_step": "",
-      "exporter": "yobx-tracing",
+      "exporter": "yobx",
       "name": "AtenNonZeroTuple",
       "rel": 0.0,
       "success": 1
@@ -636,20 +626,30 @@
       "dynamic": 1,
       "error": "",
       "error_step": "",
+      "exporter": "yobx-tracing",
+      "name": "AtenNonZeroTuple",
+      "rel": 0.0,
+      "success": 1
+    },
+    {
+      "abs": 0.0,
+      "dynamic": 1,
+      "error": "",
+      "error_step": "",
       "exporter": "yobx-new-tracing",
       "name": "AtenNonZeroTuple",
       "rel": 0.0,
       "success": 1
     },
     {
-      "abs": null,
+      "abs": 0.0,
       "dynamic": 1,
-      "error": "No module named 'onnxscript'",
-      "error_step": "export",
+      "error": "",
+      "error_step": "",
       "exporter": "dynamo",
       "name": "AtenNonZeroTuple",
-      "rel": null,
-      "success": 0
+      "rel": 0.0,
+      "success": 1
     },
     {
       "abs": 0.0,
@@ -682,14 +682,14 @@
       "success": 1
     },
     {
-      "abs": null,
+      "abs": 0.0,
       "dynamic": 0,
-      "error": "No module named 'onnxscript'",
-      "error_step": "export",
+      "error": "",
+      "error_step": "",
       "exporter": "dynamo",
       "name": "AtenRollPos",
-      "rel": null,
-      "success": 0
+      "rel": 0.0,
+      "success": 1
     },
     {
       "abs": 0.0,
@@ -722,14 +722,14 @@
       "success": 1
     },
     {
-      "abs": null,
+      "abs": 0.0,
       "dynamic": 1,
-      "error": "No module named 'onnxscript'",
-      "error_step": "export",
+      "error": "",
+      "error_step": "",
       "exporter": "dynamo",
       "name": "AtenRollPos",
-      "rel": null,
-      "success": 0
+      "rel": 0.0,
+      "success": 1
     },
     {
       "abs": 0.0,
@@ -762,14 +762,14 @@
       "success": 1
     },
     {
-      "abs": null,
+      "abs": 0.0,
       "dynamic": 0,
-      "error": "No module named 'onnxscript'",
-      "error_step": "export",
+      "error": "",
+      "error_step": "",
       "exporter": "dynamo",
       "name": "AtenRollRelu",
-      "rel": null,
-      "success": 0
+      "rel": 0.0,
+      "success": 1
     },
     {
       "abs": 0.0,
@@ -802,14 +802,14 @@
       "success": 1
     },
     {
-      "abs": null,
+      "abs": 0.0,
       "dynamic": 1,
-      "error": "No module named 'onnxscript'",
-      "error_step": "export",
+      "error": "",
+      "error_step": "",
       "exporter": "dynamo",
       "name": "AtenRollRelu",
-      "rel": null,
-      "success": 0
+      "rel": 0.0,
+      "success": 1
     },
     {
       "abs": 0.0,
@@ -842,14 +842,14 @@
       "success": 1
     },
     {
-      "abs": null,
+      "abs": 0.0,
       "dynamic": 0,
-      "error": "No module named 'onnxscript'",
-      "error_step": "export",
+      "error": "",
+      "error_step": "",
       "exporter": "dynamo",
       "name": "BuildInIsInstance",
-      "rel": null,
-      "success": 0
+      "rel": 0.0,
+      "success": 1
     },
     {
       "abs": 0.0,
@@ -882,14 +882,14 @@
       "success": 1
     },
     {
-      "abs": null,
+      "abs": 0.0,
       "dynamic": 1,
-      "error": "No module named 'onnxscript'",
-      "error_step": "export",
+      "error": "",
+      "error_step": "",
       "exporter": "dynamo",
       "name": "BuildInIsInstance",
-      "rel": null,
-      "success": 0
+      "rel": 0.0,
+      "success": 1
     },
     {
       "abs": 0.0,
@@ -922,14 +922,14 @@
       "success": 1
     },
     {
-      "abs": null,
+      "abs": 0.0,
       "dynamic": 0,
-      "error": "No module named 'onnxscript'",
-      "error_step": "export",
+      "error": "",
+      "error_step": "",
       "exporter": "dynamo",
       "name": "BuildInLen",
-      "rel": null,
-      "success": 0
+      "rel": 0.0,
+      "success": 1
     },
     {
       "abs": 96.0,
@@ -938,7 +938,7 @@
       "error_step": "diff.1",
       "exporter": "yobx",
       "name": "BuildInLen",
-      "rel": 0.13552308287750114,
+      "rel": 0.13608055162046837,
       "success": 0
     },
     {
@@ -948,7 +948,7 @@
       "error_step": "diff.1",
       "exporter": "yobx-tracing",
       "name": "BuildInLen",
-      "rel": 0.13608128799549762,
+      "rel": 0.13591916972810641,
       "success": 0
     },
     {
@@ -958,23 +958,23 @@
       "error_step": "diff.1",
       "exporter": "yobx-new-tracing",
       "name": "BuildInLen",
-      "rel": 0.13552305740017495,
+      "rel": 0.13608039749647083,
       "success": 0
     },
     {
-      "abs": null,
+      "abs": 96.0,
       "dynamic": 1,
-      "error": "No module named 'onnxscript'",
-      "error_step": "export",
+      "error": "diff.1",
+      "error_step": "diff.1",
       "exporter": "dynamo",
       "name": "BuildInLen",
-      "rel": null,
+      "rel": 0.1360818702511628,
       "success": 0
     },
     {
       "abs": null,
       "dynamic": 0,
-      "error": "[ONNXRuntimeError] : 10 : INVALID_GRAPH : This is an invalid model. Type Error: Type 'tensor(complex64)' of input parameter (cast_2) of operator (Mul) in node (polar_5) is invalid.",
+      "error": "[ONNXRuntimeError] : 10 : INVALID_GRAPH : This is an invalid model. Type Error: Type 'tensor(complex64)' of input parameter (cast_3) of operator (Mul) in node (polar_3) is invalid.",
       "error_step": "ort-init",
       "exporter": "yobx",
       "name": "ComplexPolar",
@@ -984,7 +984,7 @@
     {
       "abs": null,
       "dynamic": 0,
-      "error": "[ONNXRuntimeError] : 10 : INVALID_GRAPH : This is an invalid model. Type Error: Type 'tensor(complex64)' of input parameter (cast_2) of operator (Mul) in node (polar_5) is invalid.",
+      "error": "[ONNXRuntimeError] : 10 : INVALID_GRAPH : This is an invalid model. Type Error: Type 'tensor(complex64)' of input parameter (cast_3) of operator (Mul) in node (polar_3) is invalid.",
       "error_step": "ort-init",
       "exporter": "yobx-tracing",
       "name": "ComplexPolar",
@@ -994,7 +994,7 @@
     {
       "abs": null,
       "dynamic": 0,
-      "error": "[ONNXRuntimeError] : 10 : INVALID_GRAPH : This is an invalid model. Type Error: Type 'tensor(complex64)' of input parameter (cast_2) of operator (Mul) in node (polar_5) is invalid.",
+      "error": "[ONNXRuntimeError] : 10 : INVALID_GRAPH : This is an invalid model. Type Error: Type 'tensor(complex64)' of input parameter (cast_3) of operator (Mul) in node (polar_3) is invalid.",
       "error_step": "ort-init",
       "exporter": "yobx-new-tracing",
       "name": "ComplexPolar",
@@ -1004,8 +1004,8 @@
     {
       "abs": null,
       "dynamic": 0,
-      "error": "No module named 'onnxscript'",
-      "error_step": "export",
+      "error": "diff.0",
+      "error_step": "diff.0",
       "exporter": "dynamo",
       "name": "ComplexPolar",
       "rel": null,
@@ -1014,7 +1014,7 @@
     {
       "abs": null,
       "dynamic": 1,
-      "error": "[ONNXRuntimeError] : 10 : INVALID_GRAPH : This is an invalid model. Type Error: Type 'tensor(complex64)' of input parameter (cast_2) of operator (Mul) in node (polar_5) is invalid.",
+      "error": "[ONNXRuntimeError] : 10 : INVALID_GRAPH : This is an invalid model. Type Error: Type 'tensor(complex64)' of input parameter (cast_3) of operator (Mul) in node (polar_3) is invalid.",
       "error_step": "ort-init",
       "exporter": "yobx",
       "name": "ComplexPolar",
@@ -1024,7 +1024,7 @@
     {
       "abs": null,
       "dynamic": 1,
-      "error": "[ONNXRuntimeError] : 10 : INVALID_GRAPH : This is an invalid model. Type Error: Type 'tensor(complex64)' of input parameter (cast_2) of operator (Mul) in node (polar_5) is invalid.",
+      "error": "[ONNXRuntimeError] : 10 : INVALID_GRAPH : This is an invalid model. Type Error: Type 'tensor(complex64)' of input parameter (cast_3) of operator (Mul) in node (polar_3) is invalid.",
       "error_step": "ort-init",
       "exporter": "yobx-tracing",
       "name": "ComplexPolar",
@@ -1034,7 +1034,7 @@
     {
       "abs": null,
       "dynamic": 1,
-      "error": "Could not extract specialized integer from data-dependent expression u0 (unhinted: u0).  (Size-like symbols: none)",
+      "error": "Could not extract specialized integer from data-dependent expression u0 (unhinted: u0).",
       "error_step": "export",
       "exporter": "yobx-new-tracing",
       "name": "ComplexPolar",
@@ -1044,21 +1044,181 @@
     {
       "abs": null,
       "dynamic": 1,
-      "error": "No module named 'onnxscript'",
-      "error_step": "export",
+      "error": "diff.0",
+      "error_step": "diff.0",
       "exporter": "dynamo",
       "name": "ComplexPolar",
       "rel": null,
       "success": 0
     },
     {
-      "abs": 5.960464477539063e-08,
+      "abs": 2.9802322387695312e-08,
       "dynamic": 0,
       "error": "",
       "error_step": "",
       "exporter": "yobx",
       "name": "ControlFlowCond",
-      "rel": 8.291509428610017e-08,
+      "rel": 5.986036218155849e-08,
+      "success": 1
+    },
+    {
+      "abs": 2.9802322387695312e-08,
+      "dynamic": 0,
+      "error": "",
+      "error_step": "",
+      "exporter": "yobx-tracing",
+      "name": "ControlFlowCond",
+      "rel": 5.986036218155849e-08,
+      "success": 1
+    },
+    {
+      "abs": 2.9802322387695312e-08,
+      "dynamic": 0,
+      "error": "",
+      "error_step": "",
+      "exporter": "yobx-new-tracing",
+      "name": "ControlFlowCond",
+      "rel": 5.986036218155849e-08,
+      "success": 1
+    },
+    {
+      "abs": 2.9802322387695312e-08,
+      "dynamic": 0,
+      "error": "",
+      "error_step": "",
+      "exporter": "dynamo",
+      "name": "ControlFlowCond",
+      "rel": 5.986036218155849e-08,
+      "success": 1
+    },
+    {
+      "abs": 2.9802322387695312e-08,
+      "dynamic": 1,
+      "error": "",
+      "error_step": "",
+      "exporter": "yobx",
+      "name": "ControlFlowCond",
+      "rel": 5.986036218155849e-08,
+      "success": 1
+    },
+    {
+      "abs": 2.9802322387695312e-08,
+      "dynamic": 1,
+      "error": "",
+      "error_step": "",
+      "exporter": "yobx-tracing",
+      "name": "ControlFlowCond",
+      "rel": 5.986036218155849e-08,
+      "success": 1
+    },
+    {
+      "abs": 2.9802322387695312e-08,
+      "dynamic": 1,
+      "error": "",
+      "error_step": "",
+      "exporter": "yobx-new-tracing",
+      "name": "ControlFlowCond",
+      "rel": 5.986036218155849e-08,
+      "success": 1
+    },
+    {
+      "abs": 2.9802322387695312e-08,
+      "dynamic": 1,
+      "error": "",
+      "error_step": "",
+      "exporter": "dynamo",
+      "name": "ControlFlowCond",
+      "rel": 5.986036218155849e-08,
+      "success": 1
+    },
+    {
+      "abs": 0.0,
+      "dynamic": 0,
+      "error": "",
+      "error_step": "",
+      "exporter": "yobx",
+      "name": "ControlFlowCond2Inputs",
+      "rel": 0.0,
+      "success": 1
+    },
+    {
+      "abs": 0.0,
+      "dynamic": 0,
+      "error": "",
+      "error_step": "",
+      "exporter": "yobx-tracing",
+      "name": "ControlFlowCond2Inputs",
+      "rel": 0.0,
+      "success": 1
+    },
+    {
+      "abs": 0.0,
+      "dynamic": 0,
+      "error": "",
+      "error_step": "",
+      "exporter": "yobx-new-tracing",
+      "name": "ControlFlowCond2Inputs",
+      "rel": 0.0,
+      "success": 1
+    },
+    {
+      "abs": 0.0,
+      "dynamic": 0,
+      "error": "",
+      "error_step": "",
+      "exporter": "dynamo",
+      "name": "ControlFlowCond2Inputs",
+      "rel": 0.0,
+      "success": 1
+    },
+    {
+      "abs": 0.0,
+      "dynamic": 1,
+      "error": "",
+      "error_step": "",
+      "exporter": "yobx",
+      "name": "ControlFlowCond2Inputs",
+      "rel": 0.0,
+      "success": 1
+    },
+    {
+      "abs": 0.0,
+      "dynamic": 1,
+      "error": "",
+      "error_step": "",
+      "exporter": "yobx-tracing",
+      "name": "ControlFlowCond2Inputs",
+      "rel": 0.0,
+      "success": 1
+    },
+    {
+      "abs": 0.0,
+      "dynamic": 1,
+      "error": "",
+      "error_step": "",
+      "exporter": "yobx-new-tracing",
+      "name": "ControlFlowCond2Inputs",
+      "rel": 0.0,
+      "success": 1
+    },
+    {
+      "abs": 0.0,
+      "dynamic": 1,
+      "error": "",
+      "error_step": "",
+      "exporter": "dynamo",
+      "name": "ControlFlowCond2Inputs",
+      "rel": 0.0,
+      "success": 1
+    },
+    {
+      "abs": 5.960464477539063e-08,
+      "dynamic": 0,
+      "error": "",
+      "error_step": "",
+      "exporter": "yobx",
+      "name": "ControlFlowCond2Outputs",
+      "rel": 1.1006276067418326e-07,
       "success": 1
     },
     {
@@ -1067,168 +1227,8 @@
       "error": "",
       "error_step": "",
       "exporter": "yobx-tracing",
-      "name": "ControlFlowCond",
-      "rel": 8.291509428610017e-08,
-      "success": 1
-    },
-    {
-      "abs": 5.960464477539063e-08,
-      "dynamic": 0,
-      "error": "",
-      "error_step": "",
-      "exporter": "yobx-new-tracing",
-      "name": "ControlFlowCond",
-      "rel": 8.291509428610017e-08,
-      "success": 1
-    },
-    {
-      "abs": null,
-      "dynamic": 0,
-      "error": "No module named 'onnxscript'",
-      "error_step": "export",
-      "exporter": "dynamo",
-      "name": "ControlFlowCond",
-      "rel": null,
-      "success": 0
-    },
-    {
-      "abs": 5.960464477539063e-08,
-      "dynamic": 1,
-      "error": "",
-      "error_step": "",
-      "exporter": "yobx",
-      "name": "ControlFlowCond",
-      "rel": 8.291509428610017e-08,
-      "success": 1
-    },
-    {
-      "abs": 5.960464477539063e-08,
-      "dynamic": 1,
-      "error": "",
-      "error_step": "",
-      "exporter": "yobx-tracing",
-      "name": "ControlFlowCond",
-      "rel": 8.291509428610017e-08,
-      "success": 1
-    },
-    {
-      "abs": 5.960464477539063e-08,
-      "dynamic": 1,
-      "error": "",
-      "error_step": "",
-      "exporter": "yobx-new-tracing",
-      "name": "ControlFlowCond",
-      "rel": 8.291509428610017e-08,
-      "success": 1
-    },
-    {
-      "abs": null,
-      "dynamic": 1,
-      "error": "No module named 'onnxscript'",
-      "error_step": "export",
-      "exporter": "dynamo",
-      "name": "ControlFlowCond",
-      "rel": null,
-      "success": 0
-    },
-    {
-      "abs": 1.1920928955078125e-07,
-      "dynamic": 0,
-      "error": "",
-      "error_step": "",
-      "exporter": "yobx",
-      "name": "ControlFlowCond2Inputs",
-      "rel": 1.0304817949373116e-07,
-      "success": 1
-    },
-    {
-      "abs": 1.1920928955078125e-07,
-      "dynamic": 0,
-      "error": "",
-      "error_step": "",
-      "exporter": "yobx-tracing",
-      "name": "ControlFlowCond2Inputs",
-      "rel": 1.0304817949373116e-07,
-      "success": 1
-    },
-    {
-      "abs": 1.1920928955078125e-07,
-      "dynamic": 0,
-      "error": "",
-      "error_step": "",
-      "exporter": "yobx-new-tracing",
-      "name": "ControlFlowCond2Inputs",
-      "rel": 1.0304817949373116e-07,
-      "success": 1
-    },
-    {
-      "abs": null,
-      "dynamic": 0,
-      "error": "No module named 'onnxscript'",
-      "error_step": "export",
-      "exporter": "dynamo",
-      "name": "ControlFlowCond2Inputs",
-      "rel": null,
-      "success": 0
-    },
-    {
-      "abs": 1.1920928955078125e-07,
-      "dynamic": 1,
-      "error": "",
-      "error_step": "",
-      "exporter": "yobx",
-      "name": "ControlFlowCond2Inputs",
-      "rel": 1.0304817949373116e-07,
-      "success": 1
-    },
-    {
-      "abs": 1.1920928955078125e-07,
-      "dynamic": 1,
-      "error": "",
-      "error_step": "",
-      "exporter": "yobx-tracing",
-      "name": "ControlFlowCond2Inputs",
-      "rel": 1.0304817949373116e-07,
-      "success": 1
-    },
-    {
-      "abs": 1.1920928955078125e-07,
-      "dynamic": 1,
-      "error": "",
-      "error_step": "",
-      "exporter": "yobx-new-tracing",
-      "name": "ControlFlowCond2Inputs",
-      "rel": 1.0304817949373116e-07,
-      "success": 1
-    },
-    {
-      "abs": null,
-      "dynamic": 1,
-      "error": "No module named 'onnxscript'",
-      "error_step": "export",
-      "exporter": "dynamo",
-      "name": "ControlFlowCond2Inputs",
-      "rel": null,
-      "success": 0
-    },
-    {
-      "abs": 5.960464477539063e-08,
-      "dynamic": 0,
-      "error": "",
-      "error_step": "",
-      "exporter": "yobx",
       "name": "ControlFlowCond2Outputs",
-      "rel": 1.1212998817249296e-07,
-      "success": 1
-    },
-    {
-      "abs": 5.960464477539063e-08,
-      "dynamic": 0,
-      "error": "",
-      "error_step": "",
-      "exporter": "yobx-tracing",
-      "name": "ControlFlowCond2Outputs",
-      "rel": 1.1212998817249296e-07,
+      "rel": 1.1006276067418326e-07,
       "success": 1
     },
     {
@@ -1238,18 +1238,18 @@
       "error_step": "",
       "exporter": "yobx-new-tracing",
       "name": "ControlFlowCond2Outputs",
-      "rel": 1.1212998817249296e-07,
+      "rel": 1.1006276067418326e-07,
       "success": 1
     },
     {
-      "abs": null,
+      "abs": 5.960464477539063e-08,
       "dynamic": 0,
-      "error": "No module named 'onnxscript'",
-      "error_step": "export",
+      "error": "",
+      "error_step": "",
       "exporter": "dynamo",
       "name": "ControlFlowCond2Outputs",
-      "rel": null,
-      "success": 0
+      "rel": 1.1006276067418326e-07,
+      "success": 1
     },
     {
       "abs": 5.960464477539063e-08,
@@ -1258,7 +1258,7 @@
       "error_step": "",
       "exporter": "yobx",
       "name": "ControlFlowCond2Outputs",
-      "rel": 1.1212998817249296e-07,
+      "rel": 1.1006276067418326e-07,
       "success": 1
     },
     {
@@ -1268,7 +1268,7 @@
       "error_step": "",
       "exporter": "yobx-tracing",
       "name": "ControlFlowCond2Outputs",
-      "rel": 1.1212998817249296e-07,
+      "rel": 1.1006276067418326e-07,
       "success": 1
     },
     {
@@ -1278,18 +1278,18 @@
       "error_step": "",
       "exporter": "yobx-new-tracing",
       "name": "ControlFlowCond2Outputs",
-      "rel": 1.1212998817249296e-07,
+      "rel": 1.1006276067418326e-07,
       "success": 1
     },
     {
-      "abs": null,
+      "abs": 5.960464477539063e-08,
       "dynamic": 1,
-      "error": "No module named 'onnxscript'",
-      "error_step": "export",
+      "error": "",
+      "error_step": "",
       "exporter": "dynamo",
       "name": "ControlFlowCond2Outputs",
-      "rel": null,
-      "success": 0
+      "rel": 1.1006276067418326e-07,
+      "success": 1
     },
     {
       "abs": 5.960464477539063e-08,
@@ -1298,7 +1298,7 @@
       "error_step": "",
       "exporter": "yobx",
       "name": "ControlFlowCondConstant",
-      "rel": 3.736036727118012e-07,
+      "rel": 3.736227961100917e-07,
       "success": 1
     },
     {
@@ -1308,7 +1308,7 @@
       "error_step": "",
       "exporter": "yobx-tracing",
       "name": "ControlFlowCondConstant",
-      "rel": 3.736036727118012e-07,
+      "rel": 3.736227961100917e-07,
       "success": 1
     },
     {
@@ -1318,18 +1318,18 @@
       "error_step": "",
       "exporter": "yobx-new-tracing",
       "name": "ControlFlowCondConstant",
-      "rel": 3.736036727118012e-07,
+      "rel": 3.736227961100917e-07,
       "success": 1
     },
     {
-      "abs": null,
+      "abs": 5.960464477539063e-08,
       "dynamic": 0,
-      "error": "No module named 'onnxscript'",
-      "error_step": "export",
+      "error": "",
+      "error_step": "",
       "exporter": "dynamo",
       "name": "ControlFlowCondConstant",
-      "rel": null,
-      "success": 0
+      "rel": 3.736227961100917e-07,
+      "success": 1
     },
     {
       "abs": null,
@@ -1348,7 +1348,7 @@
       "error_step": "",
       "exporter": "yobx-tracing",
       "name": "ControlFlowCondConstant",
-      "rel": 3.736036727118012e-07,
+      "rel": 3.736227961100917e-07,
       "success": 1
     },
     {
@@ -1358,14 +1358,14 @@
       "error_step": "",
       "exporter": "yobx-new-tracing",
       "name": "ControlFlowCondConstant",
-      "rel": 3.736036727118012e-07,
+      "rel": 3.736227961100917e-07,
       "success": 1
     },
     {
       "abs": null,
       "dynamic": 1,
-      "error": "No module named 'onnxscript'",
-      "error_step": "export",
+      "error": "no dynamic shape",
+      "error_step": "dynamic",
       "exporter": "dynamo",
       "name": "ControlFlowCondConstant",
       "rel": null,
@@ -1404,7 +1404,7 @@
     {
       "abs": null,
       "dynamic": 0,
-      "error": "No module named 'onnxscript'",
+      "error": "Failed to export the model with torch.export. \u001b[96mThis is step 1/3\u001b[0m of exporting the model to ONNX. Next steps:",
       "error_step": "export",
       "exporter": "dynamo",
       "name": "ControlFlowCondIdentity_153832",
@@ -1444,7 +1444,7 @@
     {
       "abs": null,
       "dynamic": 1,
-      "error": "No module named 'onnxscript'",
+      "error": "Failed to export the model with torch.export. \u001b[96mThis is step 1/3\u001b[0m of exporting the model to ONNX. Next steps:",
       "error_step": "export",
       "exporter": "dynamo",
       "name": "ControlFlowCondIdentity_153832",
@@ -1482,14 +1482,14 @@
       "success": 1
     },
     {
-      "abs": null,
+      "abs": 0.0,
       "dynamic": 0,
-      "error": "No module named 'onnxscript'",
-      "error_step": "export",
+      "error": "",
+      "error_step": "",
       "exporter": "dynamo",
       "name": "ControlFlowCondNestedModule",
-      "rel": null,
-      "success": 0
+      "rel": 0.0,
+      "success": 1
     },
     {
       "abs": 0.0,
@@ -1522,14 +1522,14 @@
       "success": 1
     },
     {
-      "abs": null,
+      "abs": 0.0,
       "dynamic": 1,
-      "error": "No module named 'onnxscript'",
-      "error_step": "export",
+      "error": "",
+      "error_step": "",
       "exporter": "dynamo",
       "name": "ControlFlowCondNestedModule",
-      "rel": null,
-      "success": 0
+      "rel": 0.0,
+      "success": 1
     },
     {
       "abs": 0.0,
@@ -1554,7 +1554,7 @@
     {
       "abs": null,
       "dynamic": 0,
-      "error": "[ONNXRuntimeError] : 10 : INVALID_GRAPH : This is an invalid model. Type Error: Type 'tensor(int64)' of input parameter (init) of operator (If) in node (cond) is invalid.",
+      "error": "[ONNXRuntimeError] : 10 : INVALID_GRAPH : This is an invalid model. Type Error: Type 'tensor(int64)' of input parameter (init_1) of operator (If) in node (cond) is invalid.",
       "error_step": "ort-init",
       "exporter": "yobx-new-tracing",
       "name": "ControlFlowCondNonZero",
@@ -1562,14 +1562,14 @@
       "success": 0
     },
     {
-      "abs": null,
+      "abs": 0.0,
       "dynamic": 0,
-      "error": "No module named 'onnxscript'",
-      "error_step": "export",
+      "error": "",
+      "error_step": "",
       "exporter": "dynamo",
       "name": "ControlFlowCondNonZero",
-      "rel": null,
-      "success": 0
+      "rel": 0.0,
+      "success": 1
     },
     {
       "abs": null,
@@ -1604,7 +1604,7 @@
     {
       "abs": null,
       "dynamic": 1,
-      "error": "No module named 'onnxscript'",
+      "error": "Failed to export the model with torch.export. \u001b[96mThis is step 1/3\u001b[0m of exporting the model to ONNX. Next steps:",
       "error_step": "export",
       "exporter": "dynamo",
       "name": "ControlFlowCondNonZero",
@@ -1642,21 +1642,11 @@
       "success": 1
     },
     {
-      "abs": null,
-      "dynamic": 0,
-      "error": "No module named 'onnxscript'",
-      "error_step": "export",
-      "exporter": "dynamo",
-      "name": "ControlFlowIndirectRanks",
-      "rel": null,
-      "success": 0
-    },
-    {
       "abs": 0.0,
-      "dynamic": 1,
+      "dynamic": 0,
       "error": "",
       "error_step": "",
-      "exporter": "yobx",
+      "exporter": "dynamo",
       "name": "ControlFlowIndirectRanks",
       "rel": 0.0,
       "success": 1
@@ -1666,7 +1656,7 @@
       "dynamic": 1,
       "error": "",
       "error_step": "",
-      "exporter": "yobx-tracing",
+      "exporter": "yobx",
       "name": "ControlFlowIndirectRanks",
       "rel": 0.0,
       "success": 1
@@ -1676,20 +1666,30 @@
       "dynamic": 1,
       "error": "",
       "error_step": "",
+      "exporter": "yobx-tracing",
+      "name": "ControlFlowIndirectRanks",
+      "rel": 0.0,
+      "success": 1
+    },
+    {
+      "abs": 0.0,
+      "dynamic": 1,
+      "error": "",
+      "error_step": "",
       "exporter": "yobx-new-tracing",
       "name": "ControlFlowIndirectRanks",
       "rel": 0.0,
       "success": 1
     },
     {
-      "abs": null,
+      "abs": 0.0,
       "dynamic": 1,
-      "error": "No module named 'onnxscript'",
-      "error_step": "export",
+      "error": "",
+      "error_step": "",
       "exporter": "dynamo",
       "name": "ControlFlowIndirectRanks",
-      "rel": null,
-      "success": 0
+      "rel": 0.0,
+      "success": 1
     },
     {
       "abs": 0.0,
@@ -1722,14 +1722,14 @@
       "success": 1
     },
     {
-      "abs": null,
+      "abs": 0.0,
       "dynamic": 0,
-      "error": "No module named 'onnxscript'",
-      "error_step": "export",
+      "error": "",
+      "error_step": "",
       "exporter": "dynamo",
       "name": "ControlFlowIndirectRanksCat",
-      "rel": null,
-      "success": 0
+      "rel": 0.0,
+      "success": 1
     },
     {
       "abs": 0.0,
@@ -1762,14 +1762,14 @@
       "success": 1
     },
     {
-      "abs": null,
+      "abs": 0.0,
       "dynamic": 1,
-      "error": "No module named 'onnxscript'",
-      "error_step": "export",
+      "error": "",
+      "error_step": "",
       "exporter": "dynamo",
       "name": "ControlFlowIndirectRanksCat",
-      "rel": null,
-      "success": 0
+      "rel": 0.0,
+      "success": 1
     },
     {
       "abs": 5.960464477539063e-08,
@@ -1778,7 +1778,7 @@
       "error_step": "",
       "exporter": "yobx",
       "name": "ControlFlowNestCond",
-      "rel": 1.0870621302977245e-07,
+      "rel": 7.210074496122055e-08,
       "success": 1
     },
     {
@@ -1788,7 +1788,7 @@
       "error_step": "",
       "exporter": "yobx-tracing",
       "name": "ControlFlowNestCond",
-      "rel": 1.0870621302977245e-07,
+      "rel": 7.210074496122055e-08,
       "success": 1
     },
     {
@@ -1798,18 +1798,18 @@
       "error_step": "",
       "exporter": "yobx-new-tracing",
       "name": "ControlFlowNestCond",
-      "rel": 1.0870621302977245e-07,
+      "rel": 7.210074496122055e-08,
       "success": 1
     },
     {
-      "abs": null,
+      "abs": 5.960464477539063e-08,
       "dynamic": 0,
-      "error": "No module named 'onnxscript'",
-      "error_step": "export",
+      "error": "",
+      "error_step": "",
       "exporter": "dynamo",
       "name": "ControlFlowNestCond",
-      "rel": null,
-      "success": 0
+      "rel": 7.210074496122055e-08,
+      "success": 1
     },
     {
       "abs": 5.960464477539063e-08,
@@ -1818,7 +1818,7 @@
       "error_step": "",
       "exporter": "yobx",
       "name": "ControlFlowNestCond",
-      "rel": 1.0870621302977245e-07,
+      "rel": 7.210074496122055e-08,
       "success": 1
     },
     {
@@ -1828,7 +1828,7 @@
       "error_step": "",
       "exporter": "yobx-tracing",
       "name": "ControlFlowNestCond",
-      "rel": 1.0870621302977245e-07,
+      "rel": 7.210074496122055e-08,
       "success": 1
     },
     {
@@ -1838,18 +1838,18 @@
       "error_step": "",
       "exporter": "yobx-new-tracing",
       "name": "ControlFlowNestCond",
-      "rel": 1.0870621302977245e-07,
+      "rel": 7.210074496122055e-08,
       "success": 1
     },
     {
-      "abs": null,
+      "abs": 5.960464477539063e-08,
       "dynamic": 1,
-      "error": "No module named 'onnxscript'",
-      "error_step": "export",
+      "error": "",
+      "error_step": "",
       "exporter": "dynamo",
       "name": "ControlFlowNestCond",
-      "rel": null,
-      "success": 0
+      "rel": 7.210074496122055e-08,
+      "success": 1
     },
     {
       "abs": 0.0,
@@ -1882,21 +1882,11 @@
       "success": 1
     },
     {
-      "abs": null,
-      "dynamic": 0,
-      "error": "No module named 'onnxscript'",
-      "error_step": "export",
-      "exporter": "dynamo",
-      "name": "ControlFlowNumelZero1",
-      "rel": null,
-      "success": 0
-    },
-    {
       "abs": 0.0,
-      "dynamic": 1,
+      "dynamic": 0,
       "error": "",
       "error_step": "",
-      "exporter": "yobx",
+      "exporter": "dynamo",
       "name": "ControlFlowNumelZero1",
       "rel": 0.0,
       "success": 1
@@ -1906,7 +1896,7 @@
       "dynamic": 1,
       "error": "",
       "error_step": "",
-      "exporter": "yobx-tracing",
+      "exporter": "yobx",
       "name": "ControlFlowNumelZero1",
       "rel": 0.0,
       "success": 1
@@ -1916,20 +1906,30 @@
       "dynamic": 1,
       "error": "",
       "error_step": "",
+      "exporter": "yobx-tracing",
+      "name": "ControlFlowNumelZero1",
+      "rel": 0.0,
+      "success": 1
+    },
+    {
+      "abs": 0.0,
+      "dynamic": 1,
+      "error": "",
+      "error_step": "",
       "exporter": "yobx-new-tracing",
       "name": "ControlFlowNumelZero1",
       "rel": 0.0,
       "success": 1
     },
     {
-      "abs": null,
+      "abs": 0.0,
       "dynamic": 1,
-      "error": "No module named 'onnxscript'",
-      "error_step": "export",
+      "error": "",
+      "error_step": "",
       "exporter": "dynamo",
       "name": "ControlFlowNumelZero1",
-      "rel": null,
-      "success": 0
+      "rel": 0.0,
+      "success": 1
     },
     {
       "abs": 0.0,
@@ -1962,21 +1962,11 @@
       "success": 1
     },
     {
-      "abs": null,
-      "dynamic": 0,
-      "error": "No module named 'onnxscript'",
-      "error_step": "export",
-      "exporter": "dynamo",
-      "name": "ControlFlowNumelZero2",
-      "rel": null,
-      "success": 0
-    },
-    {
       "abs": 0.0,
-      "dynamic": 1,
+      "dynamic": 0,
       "error": "",
       "error_step": "",
-      "exporter": "yobx",
+      "exporter": "dynamo",
       "name": "ControlFlowNumelZero2",
       "rel": 0.0,
       "success": 1
@@ -1986,7 +1976,7 @@
       "dynamic": 1,
       "error": "",
       "error_step": "",
-      "exporter": "yobx-tracing",
+      "exporter": "yobx",
       "name": "ControlFlowNumelZero2",
       "rel": 0.0,
       "success": 1
@@ -1996,20 +1986,30 @@
       "dynamic": 1,
       "error": "",
       "error_step": "",
+      "exporter": "yobx-tracing",
+      "name": "ControlFlowNumelZero2",
+      "rel": 0.0,
+      "success": 1
+    },
+    {
+      "abs": 0.0,
+      "dynamic": 1,
+      "error": "",
+      "error_step": "",
       "exporter": "yobx-new-tracing",
       "name": "ControlFlowNumelZero2",
       "rel": 0.0,
       "success": 1
     },
     {
-      "abs": null,
+      "abs": 0.0,
       "dynamic": 1,
-      "error": "No module named 'onnxscript'",
-      "error_step": "export",
+      "error": "",
+      "error_step": "",
       "exporter": "dynamo",
       "name": "ControlFlowNumelZero2",
-      "rel": null,
-      "success": 0
+      "rel": 0.0,
+      "success": 1
     },
     {
       "abs": 0.0,
@@ -2042,21 +2042,11 @@
       "success": 1
     },
     {
-      "abs": null,
-      "dynamic": 0,
-      "error": "No module named 'onnxscript'",
-      "error_step": "export",
-      "exporter": "dynamo",
-      "name": "ControlFlowNumelZero3",
-      "rel": null,
-      "success": 0
-    },
-    {
       "abs": 0.0,
-      "dynamic": 1,
+      "dynamic": 0,
       "error": "",
       "error_step": "",
-      "exporter": "yobx",
+      "exporter": "dynamo",
       "name": "ControlFlowNumelZero3",
       "rel": 0.0,
       "success": 1
@@ -2066,7 +2056,7 @@
       "dynamic": 1,
       "error": "",
       "error_step": "",
-      "exporter": "yobx-tracing",
+      "exporter": "yobx",
       "name": "ControlFlowNumelZero3",
       "rel": 0.0,
       "success": 1
@@ -2076,20 +2066,30 @@
       "dynamic": 1,
       "error": "",
       "error_step": "",
+      "exporter": "yobx-tracing",
+      "name": "ControlFlowNumelZero3",
+      "rel": 0.0,
+      "success": 1
+    },
+    {
+      "abs": 0.0,
+      "dynamic": 1,
+      "error": "",
+      "error_step": "",
       "exporter": "yobx-new-tracing",
       "name": "ControlFlowNumelZero3",
       "rel": 0.0,
       "success": 1
     },
     {
-      "abs": null,
+      "abs": 0.0,
       "dynamic": 1,
-      "error": "No module named 'onnxscript'",
-      "error_step": "export",
+      "error": "",
+      "error_step": "",
       "exporter": "dynamo",
       "name": "ControlFlowNumelZero3",
-      "rel": null,
-      "success": 0
+      "rel": 0.0,
+      "success": 1
     },
     {
       "abs": 0.0,
@@ -2122,21 +2122,11 @@
       "success": 1
     },
     {
-      "abs": null,
-      "dynamic": 0,
-      "error": "No module named 'onnxscript'",
-      "error_step": "export",
-      "exporter": "dynamo",
-      "name": "ControlFlowNumelZero4",
-      "rel": null,
-      "success": 0
-    },
-    {
       "abs": 0.0,
-      "dynamic": 1,
+      "dynamic": 0,
       "error": "",
       "error_step": "",
-      "exporter": "yobx",
+      "exporter": "dynamo",
       "name": "ControlFlowNumelZero4",
       "rel": 0.0,
       "success": 1
@@ -2146,7 +2136,7 @@
       "dynamic": 1,
       "error": "",
       "error_step": "",
-      "exporter": "yobx-tracing",
+      "exporter": "yobx",
       "name": "ControlFlowNumelZero4",
       "rel": 0.0,
       "success": 1
@@ -2156,20 +2146,30 @@
       "dynamic": 1,
       "error": "",
       "error_step": "",
+      "exporter": "yobx-tracing",
+      "name": "ControlFlowNumelZero4",
+      "rel": 0.0,
+      "success": 1
+    },
+    {
+      "abs": 0.0,
+      "dynamic": 1,
+      "error": "",
+      "error_step": "",
       "exporter": "yobx-new-tracing",
       "name": "ControlFlowNumelZero4",
       "rel": 0.0,
       "success": 1
     },
     {
-      "abs": null,
+      "abs": 0.0,
       "dynamic": 1,
-      "error": "No module named 'onnxscript'",
-      "error_step": "export",
+      "error": "",
+      "error_step": "",
       "exporter": "dynamo",
       "name": "ControlFlowNumelZero4",
-      "rel": null,
-      "success": 0
+      "rel": 0.0,
+      "success": 1
     },
     {
       "abs": 0.0,
@@ -2202,14 +2202,14 @@
       "success": 1
     },
     {
-      "abs": null,
+      "abs": 0.0,
       "dynamic": 0,
-      "error": "No module named 'onnxscript'",
-      "error_step": "export",
+      "error": "",
+      "error_step": "",
       "exporter": "dynamo",
       "name": "ControlFlowNumelZero5",
-      "rel": null,
-      "success": 0
+      "rel": 0.0,
+      "success": 1
     },
     {
       "abs": 0.0,
@@ -2242,14 +2242,14 @@
       "success": 1
     },
     {
-      "abs": null,
+      "abs": 0.0,
       "dynamic": 1,
-      "error": "No module named 'onnxscript'",
-      "error_step": "export",
+      "error": "",
+      "error_step": "",
       "exporter": "dynamo",
       "name": "ControlFlowNumelZero5",
-      "rel": null,
-      "success": 0
+      "rel": 0.0,
+      "success": 1
     },
     {
       "abs": 0.0,
@@ -2282,14 +2282,14 @@
       "success": 1
     },
     {
-      "abs": null,
+      "abs": 0.0,
       "dynamic": 0,
-      "error": "No module named 'onnxscript'",
-      "error_step": "export",
+      "error": "",
+      "error_step": "",
       "exporter": "dynamo",
       "name": "ControlFlowRanks",
-      "rel": null,
-      "success": 0
+      "rel": 0.0,
+      "success": 1
     },
     {
       "abs": 0.0,
@@ -2322,14 +2322,14 @@
       "success": 1
     },
     {
-      "abs": null,
+      "abs": 0.0,
       "dynamic": 1,
-      "error": "No module named 'onnxscript'",
-      "error_step": "export",
+      "error": "",
+      "error_step": "",
       "exporter": "dynamo",
       "name": "ControlFlowRanks",
-      "rel": null,
-      "success": 0
+      "rel": 0.0,
+      "success": 1
     },
     {
       "abs": 0.0,
@@ -2362,14 +2362,14 @@
       "success": 1
     },
     {
-      "abs": null,
+      "abs": 0.0,
       "dynamic": 0,
-      "error": "No module named 'onnxscript'",
-      "error_step": "export",
+      "error": "",
+      "error_step": "",
       "exporter": "dynamo",
       "name": "ControlFlowRanksType",
-      "rel": null,
-      "success": 0
+      "rel": 0.0,
+      "success": 1
     },
     {
       "abs": 0.0,
@@ -2402,14 +2402,14 @@
       "success": 1
     },
     {
-      "abs": null,
+      "abs": 0.0,
       "dynamic": 1,
-      "error": "No module named 'onnxscript'",
-      "error_step": "export",
+      "error": "",
+      "error_step": "",
       "exporter": "dynamo",
       "name": "ControlFlowRanksType",
-      "rel": null,
-      "success": 0
+      "rel": 0.0,
+      "success": 1
     },
     {
       "abs": 0.0,
@@ -2444,7 +2444,7 @@
     {
       "abs": null,
       "dynamic": 0,
-      "error": "No module named 'onnxscript'",
+      "error": "Failed to decompose the FX graph for ONNX compatibility. \u001b[96mThis is step 2/3\u001b[0m of exporting the model to ONNX. Next steps:",
       "error_step": "export",
       "exporter": "dynamo",
       "name": "ControlFlowScan",
@@ -2484,7 +2484,7 @@
     {
       "abs": null,
       "dynamic": 1,
-      "error": "No module named 'onnxscript'",
+      "error": "Failed to decompose the FX graph for ONNX compatibility. \u001b[96mThis is step 2/3\u001b[0m of exporting the model to ONNX. Next steps:",
       "error_step": "export",
       "exporter": "dynamo",
       "name": "ControlFlowScan",
@@ -2524,7 +2524,7 @@
     {
       "abs": null,
       "dynamic": 0,
-      "error": "No module named 'onnxscript'",
+      "error": "Failed to decompose the FX graph for ONNX compatibility. \u001b[96mThis is step 2/3\u001b[0m of exporting the model to ONNX. Next steps:",
       "error_step": "export",
       "exporter": "dynamo",
       "name": "ControlFlowScan2Carried",
@@ -2564,7 +2564,7 @@
     {
       "abs": null,
       "dynamic": 1,
-      "error": "No module named 'onnxscript'",
+      "error": "Failed to decompose the FX graph for ONNX compatibility. \u001b[96mThis is step 2/3\u001b[0m of exporting the model to ONNX. Next steps:",
       "error_step": "export",
       "exporter": "dynamo",
       "name": "ControlFlowScan2Carried",
@@ -2602,14 +2602,14 @@
       "success": 1
     },
     {
-      "abs": null,
+      "abs": 0.0,
       "dynamic": 0,
-      "error": "No module named 'onnxscript'",
-      "error_step": "export",
+      "error": "",
+      "error_step": "",
       "exporter": "dynamo",
       "name": "ControlFlowScanCDist",
-      "rel": null,
-      "success": 0
+      "rel": 0.0,
+      "success": 1
     },
     {
       "abs": 0.0,
@@ -2642,14 +2642,14 @@
       "success": 1
     },
     {
-      "abs": null,
+      "abs": 0.0,
       "dynamic": 1,
-      "error": "No module named 'onnxscript'",
-      "error_step": "export",
+      "error": "",
+      "error_step": "",
       "exporter": "dynamo",
       "name": "ControlFlowScanCDist",
-      "rel": null,
-      "success": 0
+      "rel": 0.0,
+      "success": 1
     },
     {
       "abs": 0.0,
@@ -2682,14 +2682,14 @@
       "success": 1
     },
     {
-      "abs": null,
+      "abs": 0.0,
       "dynamic": 0,
-      "error": "No module named 'onnxscript'",
-      "error_step": "export",
+      "error": "",
+      "error_step": "",
       "exporter": "dynamo",
       "name": "ControlFlowScanCDist2",
-      "rel": null,
-      "success": 0
+      "rel": 0.0,
+      "success": 1
     },
     {
       "abs": 0.0,
@@ -2722,14 +2722,14 @@
       "success": 1
     },
     {
-      "abs": null,
+      "abs": 0.0,
       "dynamic": 1,
-      "error": "No module named 'onnxscript'",
-      "error_step": "export",
+      "error": "",
+      "error_step": "",
       "exporter": "dynamo",
       "name": "ControlFlowScanCDist2",
-      "rel": null,
-      "success": 0
+      "rel": 0.0,
+      "success": 1
     },
     {
       "abs": 2.384185791015625e-07,
@@ -2738,7 +2738,7 @@
       "error_step": "",
       "exporter": "yobx",
       "name": "ControlFlowScanCDistXY",
-      "rel": 9.634705624187264e-08,
+      "rel": 7.668452726195617e-08,
       "success": 1
     },
     {
@@ -2748,7 +2748,7 @@
       "error_step": "",
       "exporter": "yobx-tracing",
       "name": "ControlFlowScanCDistXY",
-      "rel": 9.634705624187264e-08,
+      "rel": 7.668452726195617e-08,
       "success": 1
     },
     {
@@ -2758,18 +2758,18 @@
       "error_step": "",
       "exporter": "yobx-new-tracing",
       "name": "ControlFlowScanCDistXY",
-      "rel": 9.634705624187264e-08,
+      "rel": 7.668452726195617e-08,
       "success": 1
     },
     {
-      "abs": null,
+      "abs": 2.384185791015625e-07,
       "dynamic": 0,
-      "error": "No module named 'onnxscript'",
-      "error_step": "export",
+      "error": "",
+      "error_step": "",
       "exporter": "dynamo",
       "name": "ControlFlowScanCDistXY",
-      "rel": null,
-      "success": 0
+      "rel": 7.668452726195617e-08,
+      "success": 1
     },
     {
       "abs": 2.384185791015625e-07,
@@ -2778,7 +2778,7 @@
       "error_step": "",
       "exporter": "yobx",
       "name": "ControlFlowScanCDistXY",
-      "rel": 9.634705624187264e-08,
+      "rel": 7.668452726195617e-08,
       "success": 1
     },
     {
@@ -2788,7 +2788,7 @@
       "error_step": "",
       "exporter": "yobx-tracing",
       "name": "ControlFlowScanCDistXY",
-      "rel": 9.634705624187264e-08,
+      "rel": 7.668452726195617e-08,
       "success": 1
     },
     {
@@ -2798,62 +2798,22 @@
       "error_step": "",
       "exporter": "yobx-new-tracing",
       "name": "ControlFlowScanCDistXY",
-      "rel": 9.634705624187264e-08,
+      "rel": 7.668452726195617e-08,
       "success": 1
     },
     {
-      "abs": null,
+      "abs": 2.384185791015625e-07,
       "dynamic": 1,
-      "error": "No module named 'onnxscript'",
-      "error_step": "export",
+      "error": "",
+      "error_step": "",
       "exporter": "dynamo",
       "name": "ControlFlowScanCDistXY",
-      "rel": null,
-      "success": 0
-    },
-    {
-      "abs": 0.0,
-      "dynamic": 0,
-      "error": "",
-      "error_step": "",
-      "exporter": "yobx",
-      "name": "ControlFlowScanDecomposition_151564",
-      "rel": 0.0,
+      "rel": 7.668452726195617e-08,
       "success": 1
     },
     {
       "abs": 0.0,
       "dynamic": 0,
-      "error": "",
-      "error_step": "",
-      "exporter": "yobx-tracing",
-      "name": "ControlFlowScanDecomposition_151564",
-      "rel": 0.0,
-      "success": 1
-    },
-    {
-      "abs": 0.0,
-      "dynamic": 0,
-      "error": "",
-      "error_step": "",
-      "exporter": "yobx-new-tracing",
-      "name": "ControlFlowScanDecomposition_151564",
-      "rel": 0.0,
-      "success": 1
-    },
-    {
-      "abs": null,
-      "dynamic": 0,
-      "error": "No module named 'onnxscript'",
-      "error_step": "export",
-      "exporter": "dynamo",
-      "name": "ControlFlowScanDecomposition_151564",
-      "rel": null,
-      "success": 0
-    },
-    {
-      "abs": 0.0,
-      "dynamic": 1,
       "error": "",
       "error_step": "",
       "exporter": "yobx",
@@ -2863,6 +2823,46 @@
     },
     {
       "abs": 0.0,
+      "dynamic": 0,
+      "error": "",
+      "error_step": "",
+      "exporter": "yobx-tracing",
+      "name": "ControlFlowScanDecomposition_151564",
+      "rel": 0.0,
+      "success": 1
+    },
+    {
+      "abs": 0.0,
+      "dynamic": 0,
+      "error": "",
+      "error_step": "",
+      "exporter": "yobx-new-tracing",
+      "name": "ControlFlowScanDecomposition_151564",
+      "rel": 0.0,
+      "success": 1
+    },
+    {
+      "abs": 0.0,
+      "dynamic": 0,
+      "error": "",
+      "error_step": "",
+      "exporter": "dynamo",
+      "name": "ControlFlowScanDecomposition_151564",
+      "rel": 0.0,
+      "success": 1
+    },
+    {
+      "abs": 0.0,
+      "dynamic": 1,
+      "error": "",
+      "error_step": "",
+      "exporter": "yobx",
+      "name": "ControlFlowScanDecomposition_151564",
+      "rel": 0.0,
+      "success": 1
+    },
+    {
+      "abs": 0.0,
       "dynamic": 1,
       "error": "",
       "error_step": "",
@@ -2882,19 +2882,19 @@
       "success": 1
     },
     {
-      "abs": null,
+      "abs": 0.0,
       "dynamic": 1,
-      "error": "No module named 'onnxscript'",
-      "error_step": "export",
+      "error": "",
+      "error_step": "",
       "exporter": "dynamo",
       "name": "ControlFlowScanDecomposition_151564",
-      "rel": null,
-      "success": 0
+      "rel": 0.0,
+      "success": 1
     },
     {
       "abs": null,
       "dynamic": 0,
-      "error": "only integers, slices (`:`), ellipsis (`...`), None and long or byte Variables are valid indices (got SymInt)",
+      "error": "Unexpected type <class 'str'> for dim",
       "error_step": "export",
       "exporter": "yobx",
       "name": "ControlFlowScanInplace_153705",
@@ -2908,7 +2908,7 @@
       "error_step": "",
       "exporter": "yobx-tracing",
       "name": "ControlFlowScanInplace_153705",
-      "rel": 1.1843273860182906e-07,
+      "rel": 9.85219480409654e-08,
       "success": 1
     },
     {
@@ -2924,7 +2924,7 @@
     {
       "abs": null,
       "dynamic": 0,
-      "error": "No module named 'onnxscript'",
+      "error": "Failed to decompose the FX graph for ONNX compatibility. \u001b[96mThis is step 2/3\u001b[0m of exporting the model to ONNX. Next steps:",
       "error_step": "export",
       "exporter": "dynamo",
       "name": "ControlFlowScanInplace_153705",
@@ -2934,7 +2934,7 @@
     {
       "abs": null,
       "dynamic": 1,
-      "error": "only integers, slices (`:`), ellipsis (`...`), None and long or byte Variables are valid indices (got SymInt)",
+      "error": "Unexpected type <class 'str'> for dim",
       "error_step": "export",
       "exporter": "yobx",
       "name": "ControlFlowScanInplace_153705",
@@ -2944,7 +2944,7 @@
     {
       "abs": null,
       "dynamic": 1,
-      "error": "Unable to interpret function <class 'builtin_function_or_method'>: <built-in method empty of type object at 0x7ff9650cc2e0>, searched for ['transformers_empty', '_VariableFunctionsClass_empty', 'empty'] and attributes ['__qualname__', '__name__'], args=((getitem, getitem_2),), kwargs={}, dispatcher=None",
+      "error": "Unable to interpret function <class 'builtin_function_or_method'>: <built-in method empty of type object at 0x7f78a553bf60>, searched for ['transformers_empty', '_VariableFunctionsClass_empty', 'empty'] and attributes ['__qualname__', '__name__'], args=((getitem, getitem_2),), kwargs={}, dispatcher=None",
       "error_step": "export",
       "exporter": "yobx-tracing",
       "name": "ControlFlowScanInplace_153705",
@@ -2964,7 +2964,7 @@
     {
       "abs": null,
       "dynamic": 1,
-      "error": "No module named 'onnxscript'",
+      "error": "Failed to decompose the FX graph for ONNX compatibility. \u001b[96mThis is step 2/3\u001b[0m of exporting the model to ONNX. Next steps:",
       "error_step": "export",
       "exporter": "dynamo",
       "name": "ControlFlowScanInplace_153705",
@@ -3002,14 +3002,14 @@
       "success": 1
     },
     {
-      "abs": null,
+      "abs": 0.0,
       "dynamic": 0,
-      "error": "No module named 'onnxscript'",
-      "error_step": "export",
+      "error": "",
+      "error_step": "",
       "exporter": "dynamo",
       "name": "ControlFlowShapeCheck",
-      "rel": null,
-      "success": 0
+      "rel": 0.0,
+      "success": 1
     },
     {
       "abs": null,
@@ -3042,14 +3042,14 @@
       "success": 1
     },
     {
-      "abs": null,
+      "abs": 0.0,
       "dynamic": 1,
-      "error": "No module named 'onnxscript'",
-      "error_step": "export",
+      "error": "",
+      "error_step": "",
       "exporter": "dynamo",
       "name": "ControlFlowShapeCheck",
-      "rel": null,
-      "success": 0
+      "rel": 0.0,
+      "success": 1
     },
     {
       "abs": 0.0,
@@ -3064,7 +3064,7 @@
     {
       "abs": null,
       "dynamic": 0,
-      "error": "[CustomProxy(ci), CustomProxy(a), CustomProxy(b)] can only be of (<class 'torch.Tensor'>, <class 'int'>, <class 'torch.SymInt'>) but got (<class 'yobx.torch.tracing.CustomProxy'>, <class 'yobx.torch.tracing.CustomProxy'>, <class 'yobx.torch.tracing.CustomProxy'>)",
+      "error": "Expect carried_inputs to be a tuple of possibly nested dict/list/tuple that onlyconsists of tensor or int leaves, but got [CustomProxy(ci), CustomProxy(a), CustomProxy(b)].",
       "error_step": "export",
       "exporter": "yobx-tracing",
       "name": "ControlFlowWhile",
@@ -3082,14 +3082,14 @@
       "success": 1
     },
     {
-      "abs": null,
+      "abs": 0.0,
       "dynamic": 0,
-      "error": "No module named 'onnxscript'",
-      "error_step": "export",
+      "error": "",
+      "error_step": "",
       "exporter": "dynamo",
       "name": "ControlFlowWhile",
-      "rel": null,
-      "success": 0
+      "rel": 0.0,
+      "success": 1
     },
     {
       "abs": null,
@@ -3104,7 +3104,7 @@
     {
       "abs": null,
       "dynamic": 1,
-      "error": "[CustomProxy(ci), CustomProxy(a), CustomProxy(b)] can only be of (<class 'torch.Tensor'>, <class 'int'>, <class 'torch.SymInt'>) but got (<class 'yobx.torch.tracing.CustomProxy'>, <class 'yobx.torch.tracing.CustomProxy'>, <class 'yobx.torch.tracing.CustomProxy'>)",
+      "error": "Expect carried_inputs to be a tuple of possibly nested dict/list/tuple that onlyconsists of tensor or int leaves, but got [CustomProxy(ci), CustomProxy(a), CustomProxy(b)].",
       "error_step": "export",
       "exporter": "yobx-tracing",
       "name": "ControlFlowWhile",
@@ -3124,7 +3124,7 @@
     {
       "abs": null,
       "dynamic": 1,
-      "error": "No module named 'onnxscript'",
+      "error": "Failed to export the model with torch.export. \u001b[96mThis is step 1/3\u001b[0m of exporting the model to ONNX. Next steps:",
       "error_step": "export",
       "exporter": "dynamo",
       "name": "ControlFlowWhile",
@@ -3144,7 +3144,7 @@
     {
       "abs": null,
       "dynamic": 0,
-      "error": "[CustomProxy(ci), CustomProxy(a), CustomProxy(b)] can only be of (<class 'torch.Tensor'>, <class 'int'>, <class 'torch.SymInt'>) but got (<class 'yobx.torch.tracing.CustomProxy'>, <class 'yobx.torch.tracing.CustomProxy'>, <class 'yobx.torch.tracing.CustomProxy'>)",
+      "error": "Expect carried_inputs to be a tuple of possibly nested dict/list/tuple that onlyconsists of tensor or int leaves, but got [CustomProxy(ci), CustomProxy(a), CustomProxy(b)].",
       "error_step": "export",
       "exporter": "yobx-tracing",
       "name": "ControlFlowWhileDec",
@@ -3162,14 +3162,14 @@
       "success": 1
     },
     {
-      "abs": null,
+      "abs": 0.0,
       "dynamic": 0,
-      "error": "No module named 'onnxscript'",
-      "error_step": "export",
+      "error": "",
+      "error_step": "",
       "exporter": "dynamo",
       "name": "ControlFlowWhileDec",
-      "rel": null,
-      "success": 0
+      "rel": 0.0,
+      "success": 1
     },
     {
       "abs": null,
@@ -3184,7 +3184,7 @@
     {
       "abs": null,
       "dynamic": 1,
-      "error": "[CustomProxy(ci), CustomProxy(a), CustomProxy(b)] can only be of (<class 'torch.Tensor'>, <class 'int'>, <class 'torch.SymInt'>) but got (<class 'yobx.torch.tracing.CustomProxy'>, <class 'yobx.torch.tracing.CustomProxy'>, <class 'yobx.torch.tracing.CustomProxy'>)",
+      "error": "Expect carried_inputs to be a tuple of possibly nested dict/list/tuple that onlyconsists of tensor or int leaves, but got [CustomProxy(ci), CustomProxy(a), CustomProxy(b)].",
       "error_step": "export",
       "exporter": "yobx-tracing",
       "name": "ControlFlowWhileDec",
@@ -3204,7 +3204,7 @@
     {
       "abs": null,
       "dynamic": 1,
-      "error": "No module named 'onnxscript'",
+      "error": "Failed to export the model with torch.export. \u001b[96mThis is step 1/3\u001b[0m of exporting the model to ONNX. Next steps:",
       "error_step": "export",
       "exporter": "dynamo",
       "name": "ControlFlowWhileDec",
@@ -3224,7 +3224,7 @@
     {
       "abs": null,
       "dynamic": 0,
-      "error": "[CustomProxy(ci), CustomProxy(a), CustomProxy(b)] can only be of (<class 'torch.Tensor'>, <class 'int'>, <class 'torch.SymInt'>) but got (<class 'yobx.torch.tracing.CustomProxy'>, <class 'yobx.torch.tracing.CustomProxy'>, <class 'yobx.torch.tracing.CustomProxy'>)",
+      "error": "Expect carried_inputs to be a tuple of possibly nested dict/list/tuple that onlyconsists of tensor or int leaves, but got [CustomProxy(ci), CustomProxy(a), CustomProxy(b)].",
       "error_step": "export",
       "exporter": "yobx-tracing",
       "name": "ControlFlowWhileInc",
@@ -3242,14 +3242,14 @@
       "success": 1
     },
     {
-      "abs": null,
+      "abs": 0.0,
       "dynamic": 0,
-      "error": "No module named 'onnxscript'",
-      "error_step": "export",
+      "error": "",
+      "error_step": "",
       "exporter": "dynamo",
       "name": "ControlFlowWhileInc",
-      "rel": null,
-      "success": 0
+      "rel": 0.0,
+      "success": 1
     },
     {
       "abs": null,
@@ -3264,7 +3264,7 @@
     {
       "abs": null,
       "dynamic": 1,
-      "error": "[CustomProxy(ci), CustomProxy(a), CustomProxy(b)] can only be of (<class 'torch.Tensor'>, <class 'int'>, <class 'torch.SymInt'>) but got (<class 'yobx.torch.tracing.CustomProxy'>, <class 'yobx.torch.tracing.CustomProxy'>, <class 'yobx.torch.tracing.CustomProxy'>)",
+      "error": "Expect carried_inputs to be a tuple of possibly nested dict/list/tuple that onlyconsists of tensor or int leaves, but got [CustomProxy(ci), CustomProxy(a), CustomProxy(b)].",
       "error_step": "export",
       "exporter": "yobx-tracing",
       "name": "ControlFlowWhileInc",
@@ -3284,7 +3284,7 @@
     {
       "abs": null,
       "dynamic": 1,
-      "error": "No module named 'onnxscript'",
+      "error": "Failed to export the model with torch.export. \u001b[96mThis is step 1/3\u001b[0m of exporting the model to ONNX. Next steps:",
       "error_step": "export",
       "exporter": "dynamo",
       "name": "ControlFlowWhileInc",
@@ -3322,21 +3322,11 @@
       "success": 1
     },
     {
-      "abs": null,
-      "dynamic": 0,
-      "error": "No module named 'onnxscript'",
-      "error_step": "export",
-      "exporter": "dynamo",
-      "name": "CreateFromShape",
-      "rel": null,
-      "success": 0
-    },
-    {
       "abs": 0.0,
-      "dynamic": 1,
+      "dynamic": 0,
       "error": "",
       "error_step": "",
-      "exporter": "yobx",
+      "exporter": "dynamo",
       "name": "CreateFromShape",
       "rel": 0.0,
       "success": 1
@@ -3346,7 +3336,7 @@
       "dynamic": 1,
       "error": "",
       "error_step": "",
-      "exporter": "yobx-tracing",
+      "exporter": "yobx",
       "name": "CreateFromShape",
       "rel": 0.0,
       "success": 1
@@ -3356,20 +3346,30 @@
       "dynamic": 1,
       "error": "",
       "error_step": "",
+      "exporter": "yobx-tracing",
+      "name": "CreateFromShape",
+      "rel": 0.0,
+      "success": 1
+    },
+    {
+      "abs": 0.0,
+      "dynamic": 1,
+      "error": "",
+      "error_step": "",
       "exporter": "yobx-new-tracing",
       "name": "CreateFromShape",
       "rel": 0.0,
       "success": 1
     },
     {
-      "abs": null,
+      "abs": 0.0,
       "dynamic": 1,
-      "error": "No module named 'onnxscript'",
-      "error_step": "export",
+      "error": "",
+      "error_step": "",
       "exporter": "dynamo",
       "name": "CreateFromShape",
-      "rel": null,
-      "success": 0
+      "rel": 0.0,
+      "success": 1
     },
     {
       "abs": 0.0,
@@ -3402,21 +3402,11 @@
       "success": 1
     },
     {
-      "abs": null,
-      "dynamic": 0,
-      "error": "No module named 'onnxscript'",
-      "error_step": "export",
-      "exporter": "dynamo",
-      "name": "CreateFromShapeThroughFunction",
-      "rel": null,
-      "success": 0
-    },
-    {
       "abs": 0.0,
-      "dynamic": 1,
+      "dynamic": 0,
       "error": "",
       "error_step": "",
-      "exporter": "yobx",
+      "exporter": "dynamo",
       "name": "CreateFromShapeThroughFunction",
       "rel": 0.0,
       "success": 1
@@ -3426,7 +3416,7 @@
       "dynamic": 1,
       "error": "",
       "error_step": "",
-      "exporter": "yobx-tracing",
+      "exporter": "yobx",
       "name": "CreateFromShapeThroughFunction",
       "rel": 0.0,
       "success": 1
@@ -3436,20 +3426,30 @@
       "dynamic": 1,
       "error": "",
       "error_step": "",
+      "exporter": "yobx-tracing",
+      "name": "CreateFromShapeThroughFunction",
+      "rel": 0.0,
+      "success": 1
+    },
+    {
+      "abs": 0.0,
+      "dynamic": 1,
+      "error": "",
+      "error_step": "",
       "exporter": "yobx-new-tracing",
       "name": "CreateFromShapeThroughFunction",
       "rel": 0.0,
       "success": 1
     },
     {
-      "abs": null,
+      "abs": 0.0,
       "dynamic": 1,
-      "error": "No module named 'onnxscript'",
-      "error_step": "export",
+      "error": "",
+      "error_step": "",
       "exporter": "dynamo",
       "name": "CreateFromShapeThroughFunction",
-      "rel": null,
-      "success": 0
+      "rel": 0.0,
+      "success": 1
     },
     {
       "abs": 0.0,
@@ -3482,14 +3482,14 @@
       "success": 1
     },
     {
-      "abs": null,
+      "abs": 0.0,
       "dynamic": 0,
-      "error": "No module named 'onnxscript'",
-      "error_step": "export",
+      "error": "",
+      "error_step": "",
       "exporter": "dynamo",
       "name": "CropLastDimensionWithTensorContent",
-      "rel": null,
-      "success": 0
+      "rel": 0.0,
+      "success": 1
     },
     {
       "abs": 0.0,
@@ -3522,14 +3522,14 @@
       "success": 1
     },
     {
-      "abs": null,
+      "abs": 0.0,
       "dynamic": 1,
-      "error": "No module named 'onnxscript'",
-      "error_step": "export",
+      "error": "",
+      "error_step": "",
       "exporter": "dynamo",
       "name": "CropLastDimensionWithTensorContent",
-      "rel": null,
-      "success": 0
+      "rel": 0.0,
+      "success": 1
     },
     {
       "abs": 0.0,
@@ -3562,14 +3562,14 @@
       "success": 1
     },
     {
-      "abs": null,
+      "abs": 0.0,
       "dynamic": 0,
-      "error": "No module named 'onnxscript'",
-      "error_step": "export",
+      "error": "",
+      "error_step": "",
       "exporter": "dynamo",
       "name": "CropLastDimensionWithTensorShape",
-      "rel": null,
-      "success": 0
+      "rel": 0.0,
+      "success": 1
     },
     {
       "abs": 0.0,
@@ -3602,14 +3602,14 @@
       "success": 1
     },
     {
-      "abs": null,
+      "abs": 0.0,
       "dynamic": 1,
-      "error": "No module named 'onnxscript'",
-      "error_step": "export",
+      "error": "",
+      "error_step": "",
       "exporter": "dynamo",
       "name": "CropLastDimensionWithTensorShape",
-      "rel": null,
-      "success": 0
+      "rel": 0.0,
+      "success": 1
     },
     {
       "abs": 0.0,
@@ -3642,14 +3642,14 @@
       "success": 1
     },
     {
-      "abs": null,
+      "abs": 0.0,
       "dynamic": 0,
-      "error": "No module named 'onnxscript'",
-      "error_step": "export",
+      "error": "",
+      "error_step": "",
       "exporter": "dynamo",
       "name": "DynamicCacheInput",
-      "rel": null,
-      "success": 0
+      "rel": 0.0,
+      "success": 1
     },
     {
       "abs": 0.0,
@@ -3682,14 +3682,14 @@
       "success": 1
     },
     {
-      "abs": null,
+      "abs": 0.0,
       "dynamic": 1,
-      "error": "No module named 'onnxscript'",
-      "error_step": "export",
+      "error": "",
+      "error_step": "",
       "exporter": "dynamo",
       "name": "DynamicCacheInput",
-      "rel": null,
-      "success": 0
+      "rel": 0.0,
+      "success": 1
     },
     {
       "abs": 0.0,
@@ -3722,14 +3722,14 @@
       "success": 1
     },
     {
-      "abs": null,
+      "abs": 0.0,
       "dynamic": 0,
-      "error": "No module named 'onnxscript'",
-      "error_step": "export",
+      "error": "",
+      "error_step": "",
       "exporter": "dynamo",
       "name": "DynamicCacheInputMixedLayers",
-      "rel": null,
-      "success": 0
+      "rel": 0.0,
+      "success": 1
     },
     {
       "abs": 0.0,
@@ -3762,14 +3762,14 @@
       "success": 1
     },
     {
-      "abs": null,
+      "abs": 0.0,
       "dynamic": 1,
-      "error": "No module named 'onnxscript'",
-      "error_step": "export",
+      "error": "",
+      "error_step": "",
       "exporter": "dynamo",
       "name": "DynamicCacheInputMixedLayers",
-      "rel": null,
-      "success": 0
+      "rel": 0.0,
+      "success": 1
     },
     {
       "abs": 0.0,
@@ -3782,14 +3782,14 @@
       "success": 1
     },
     {
-      "abs": null,
+      "abs": 0.0,
       "dynamic": 0,
-      "error": "Invalid shape for 'matmul': (0, 1).",
-      "error_step": "export",
+      "error": "",
+      "error_step": "",
       "exporter": "yobx-tracing",
       "name": "ExportWithDimension0",
-      "rel": null,
-      "success": 0
+      "rel": 0.0,
+      "success": 1
     },
     {
       "abs": 0.0,
@@ -3802,14 +3802,14 @@
       "success": 1
     },
     {
-      "abs": null,
+      "abs": 0.0,
       "dynamic": 0,
-      "error": "No module named 'onnxscript'",
-      "error_step": "export",
+      "error": "",
+      "error_step": "",
       "exporter": "dynamo",
       "name": "ExportWithDimension0",
-      "rel": null,
-      "success": 0
+      "rel": 0.0,
+      "success": 1
     },
     {
       "abs": 0.0,
@@ -3842,14 +3842,14 @@
       "success": 1
     },
     {
-      "abs": null,
+      "abs": 0.0,
       "dynamic": 1,
-      "error": "No module named 'onnxscript'",
-      "error_step": "export",
+      "error": "",
+      "error_step": "",
       "exporter": "dynamo",
       "name": "ExportWithDimension0",
-      "rel": null,
-      "success": 0
+      "rel": 0.0,
+      "success": 1
     },
     {
       "abs": 0.0,
@@ -3882,21 +3882,11 @@
       "success": 1
     },
     {
-      "abs": null,
-      "dynamic": 0,
-      "error": "No module named 'onnxscript'",
-      "error_step": "export",
-      "exporter": "dynamo",
-      "name": "ExportWithDimension1",
-      "rel": null,
-      "success": 0
-    },
-    {
       "abs": 0.0,
-      "dynamic": 1,
+      "dynamic": 0,
       "error": "",
       "error_step": "",
-      "exporter": "yobx",
+      "exporter": "dynamo",
       "name": "ExportWithDimension1",
       "rel": 0.0,
       "success": 1
@@ -3906,7 +3896,7 @@
       "dynamic": 1,
       "error": "",
       "error_step": "",
-      "exporter": "yobx-tracing",
+      "exporter": "yobx",
       "name": "ExportWithDimension1",
       "rel": 0.0,
       "success": 1
@@ -3916,20 +3906,30 @@
       "dynamic": 1,
       "error": "",
       "error_step": "",
+      "exporter": "yobx-tracing",
+      "name": "ExportWithDimension1",
+      "rel": 0.0,
+      "success": 1
+    },
+    {
+      "abs": 0.0,
+      "dynamic": 1,
+      "error": "",
+      "error_step": "",
       "exporter": "yobx-new-tracing",
       "name": "ExportWithDimension1",
       "rel": 0.0,
       "success": 1
     },
     {
-      "abs": null,
+      "abs": 0.0,
       "dynamic": 1,
-      "error": "No module named 'onnxscript'",
-      "error_step": "export",
+      "error": "",
+      "error_step": "",
       "exporter": "dynamo",
       "name": "ExportWithDimension1",
-      "rel": null,
-      "success": 0
+      "rel": 0.0,
+      "success": 1
     },
     {
       "abs": 0.0,
@@ -3962,21 +3962,11 @@
       "success": 1
     },
     {
-      "abs": null,
-      "dynamic": 0,
-      "error": "No module named 'onnxscript'",
-      "error_step": "export",
-      "exporter": "dynamo",
-      "name": "ExportWithNewConstant",
-      "rel": null,
-      "success": 0
-    },
-    {
       "abs": 0.0,
-      "dynamic": 1,
+      "dynamic": 0,
       "error": "",
       "error_step": "",
-      "exporter": "yobx",
+      "exporter": "dynamo",
       "name": "ExportWithNewConstant",
       "rel": 0.0,
       "success": 1
@@ -3986,7 +3976,7 @@
       "dynamic": 1,
       "error": "",
       "error_step": "",
-      "exporter": "yobx-tracing",
+      "exporter": "yobx",
       "name": "ExportWithNewConstant",
       "rel": 0.0,
       "success": 1
@@ -3996,20 +3986,30 @@
       "dynamic": 1,
       "error": "",
       "error_step": "",
+      "exporter": "yobx-tracing",
+      "name": "ExportWithNewConstant",
+      "rel": 0.0,
+      "success": 1
+    },
+    {
+      "abs": 0.0,
+      "dynamic": 1,
+      "error": "",
+      "error_step": "",
       "exporter": "yobx-new-tracing",
       "name": "ExportWithNewConstant",
       "rel": 0.0,
       "success": 1
     },
     {
-      "abs": null,
+      "abs": 0.0,
       "dynamic": 1,
-      "error": "No module named 'onnxscript'",
-      "error_step": "export",
+      "error": "",
+      "error_step": "",
       "exporter": "dynamo",
       "name": "ExportWithNewConstant",
-      "rel": null,
-      "success": 0
+      "rel": 0.0,
+      "success": 1
     },
     {
       "abs": 0.0,
@@ -4042,21 +4042,11 @@
       "success": 1
     },
     {
-      "abs": null,
-      "dynamic": 0,
-      "error": "No module named 'onnxscript'",
-      "error_step": "export",
-      "exporter": "dynamo",
-      "name": "ExportWithNewConstantTo",
-      "rel": null,
-      "success": 0
-    },
-    {
       "abs": 0.0,
-      "dynamic": 1,
+      "dynamic": 0,
       "error": "",
       "error_step": "",
-      "exporter": "yobx",
+      "exporter": "dynamo",
       "name": "ExportWithNewConstantTo",
       "rel": 0.0,
       "success": 1
@@ -4066,7 +4056,7 @@
       "dynamic": 1,
       "error": "",
       "error_step": "",
-      "exporter": "yobx-tracing",
+      "exporter": "yobx",
       "name": "ExportWithNewConstantTo",
       "rel": 0.0,
       "success": 1
@@ -4076,20 +4066,30 @@
       "dynamic": 1,
       "error": "",
       "error_step": "",
+      "exporter": "yobx-tracing",
+      "name": "ExportWithNewConstantTo",
+      "rel": 0.0,
+      "success": 1
+    },
+    {
+      "abs": 0.0,
+      "dynamic": 1,
+      "error": "",
+      "error_step": "",
       "exporter": "yobx-new-tracing",
       "name": "ExportWithNewConstantTo",
       "rel": 0.0,
       "success": 1
     },
     {
-      "abs": null,
+      "abs": 0.0,
       "dynamic": 1,
-      "error": "No module named 'onnxscript'",
-      "error_step": "export",
+      "error": "",
+      "error_step": "",
       "exporter": "dynamo",
       "name": "ExportWithNewConstantTo",
-      "rel": null,
-      "success": 0
+      "rel": 0.0,
+      "success": 1
     },
     {
       "abs": 0.0,
@@ -4122,21 +4122,11 @@
       "success": 1
     },
     {
-      "abs": null,
-      "dynamic": 0,
-      "error": "No module named 'onnxscript'",
-      "error_step": "export",
-      "exporter": "dynamo",
-      "name": "InplaceAdd",
-      "rel": null,
-      "success": 0
-    },
-    {
       "abs": 0.0,
-      "dynamic": 1,
+      "dynamic": 0,
       "error": "",
       "error_step": "",
-      "exporter": "yobx",
+      "exporter": "dynamo",
       "name": "InplaceAdd",
       "rel": 0.0,
       "success": 1
@@ -4146,7 +4136,7 @@
       "dynamic": 1,
       "error": "",
       "error_step": "",
-      "exporter": "yobx-tracing",
+      "exporter": "yobx",
       "name": "InplaceAdd",
       "rel": 0.0,
       "success": 1
@@ -4156,20 +4146,30 @@
       "dynamic": 1,
       "error": "",
       "error_step": "",
+      "exporter": "yobx-tracing",
+      "name": "InplaceAdd",
+      "rel": 0.0,
+      "success": 1
+    },
+    {
+      "abs": 0.0,
+      "dynamic": 1,
+      "error": "",
+      "error_step": "",
       "exporter": "yobx-new-tracing",
       "name": "InplaceAdd",
       "rel": 0.0,
       "success": 1
     },
     {
-      "abs": null,
+      "abs": 0.0,
       "dynamic": 1,
-      "error": "No module named 'onnxscript'",
-      "error_step": "export",
+      "error": "",
+      "error_step": "",
       "exporter": "dynamo",
       "name": "InplaceAdd",
-      "rel": null,
-      "success": 0
+      "rel": 0.0,
+      "success": 1
     },
     {
       "abs": 0.0,
@@ -4202,14 +4202,14 @@
       "success": 1
     },
     {
-      "abs": null,
+      "abs": 0.0,
       "dynamic": 0,
-      "error": "No module named 'onnxscript'",
-      "error_step": "export",
+      "error": "",
+      "error_step": "",
       "exporter": "dynamo",
       "name": "InplaceAdd2",
-      "rel": null,
-      "success": 0
+      "rel": 0.0,
+      "success": 1
     },
     {
       "abs": 0.0,
@@ -4242,14 +4242,14 @@
       "success": 1
     },
     {
-      "abs": null,
+      "abs": 0.0,
       "dynamic": 1,
-      "error": "No module named 'onnxscript'",
-      "error_step": "export",
+      "error": "",
+      "error_step": "",
       "exporter": "dynamo",
       "name": "InplaceAdd2",
-      "rel": null,
-      "success": 0
+      "rel": 0.0,
+      "success": 1
     },
     {
       "abs": 0.0,
@@ -4282,14 +4282,14 @@
       "success": 1
     },
     {
-      "abs": null,
+      "abs": 0.0,
       "dynamic": 0,
-      "error": "No module named 'onnxscript'",
-      "error_step": "export",
+      "error": "",
+      "error_step": "",
       "exporter": "dynamo",
       "name": "InplaceAdd_Mul",
-      "rel": null,
-      "success": 0
+      "rel": 0.0,
+      "success": 1
     },
     {
       "abs": 0.0,
@@ -4322,14 +4322,14 @@
       "success": 1
     },
     {
-      "abs": null,
+      "abs": 0.0,
       "dynamic": 1,
-      "error": "No module named 'onnxscript'",
-      "error_step": "export",
+      "error": "",
+      "error_step": "",
       "exporter": "dynamo",
       "name": "InplaceAdd_Mul",
-      "rel": null,
-      "success": 0
+      "rel": 0.0,
+      "success": 1
     },
     {
       "abs": 0.0,
@@ -4362,14 +4362,14 @@
       "success": 1
     },
     {
-      "abs": null,
+      "abs": 0.0,
       "dynamic": 0,
-      "error": "No module named 'onnxscript'",
-      "error_step": "export",
+      "error": "",
+      "error_step": "",
       "exporter": "dynamo",
       "name": "InplaceCloneAdd_",
-      "rel": null,
-      "success": 0
+      "rel": 0.0,
+      "success": 1
     },
     {
       "abs": 0.0,
@@ -4402,14 +4402,14 @@
       "success": 1
     },
     {
-      "abs": null,
+      "abs": 0.0,
       "dynamic": 1,
-      "error": "No module named 'onnxscript'",
-      "error_step": "export",
+      "error": "",
+      "error_step": "",
       "exporter": "dynamo",
       "name": "InplaceCloneAdd_",
-      "rel": null,
-      "success": 0
+      "rel": 0.0,
+      "success": 1
     },
     {
       "abs": 0.0,
@@ -4442,14 +4442,14 @@
       "success": 1
     },
     {
-      "abs": null,
+      "abs": 0.0,
       "dynamic": 0,
-      "error": "No module named 'onnxscript'",
-      "error_step": "export",
+      "error": "",
+      "error_step": "",
       "exporter": "dynamo",
       "name": "InplaceSetItemEllipsis_1",
-      "rel": null,
-      "success": 0
+      "rel": 0.0,
+      "success": 1
     },
     {
       "abs": null,
@@ -4484,7 +4484,7 @@
     {
       "abs": null,
       "dynamic": 1,
-      "error": "No module named 'onnxscript'",
+      "error": "Failed to export the model with torch.export. \u001b[96mThis is step 1/3\u001b[0m of exporting the model to ONNX. Next steps:",
       "error_step": "export",
       "exporter": "dynamo",
       "name": "InplaceSetItemEllipsis_1",
@@ -4522,14 +4522,14 @@
       "success": 1
     },
     {
-      "abs": null,
+      "abs": 0.0,
       "dynamic": 0,
-      "error": "No module named 'onnxscript'",
-      "error_step": "export",
+      "error": "",
+      "error_step": "",
       "exporter": "dynamo",
       "name": "InplaceSetItemEllipsis_2",
-      "rel": null,
-      "success": 0
+      "rel": 0.0,
+      "success": 1
     },
     {
       "abs": null,
@@ -4564,7 +4564,7 @@
     {
       "abs": null,
       "dynamic": 1,
-      "error": "No module named 'onnxscript'",
+      "error": "Failed to export the model with torch.export. \u001b[96mThis is step 1/3\u001b[0m of exporting the model to ONNX. Next steps:",
       "error_step": "export",
       "exporter": "dynamo",
       "name": "InplaceSetItemEllipsis_2",
@@ -4602,21 +4602,11 @@
       "success": 1
     },
     {
-      "abs": null,
-      "dynamic": 0,
-      "error": "No module named 'onnxscript'",
-      "error_step": "export",
-      "exporter": "dynamo",
-      "name": "InplaceSetItemExp",
-      "rel": null,
-      "success": 0
-    },
-    {
       "abs": 0.0,
-      "dynamic": 1,
+      "dynamic": 0,
       "error": "",
       "error_step": "",
-      "exporter": "yobx",
+      "exporter": "dynamo",
       "name": "InplaceSetItemExp",
       "rel": 0.0,
       "success": 1
@@ -4626,7 +4616,7 @@
       "dynamic": 1,
       "error": "",
       "error_step": "",
-      "exporter": "yobx-tracing",
+      "exporter": "yobx",
       "name": "InplaceSetItemExp",
       "rel": 0.0,
       "success": 1
@@ -4636,20 +4626,30 @@
       "dynamic": 1,
       "error": "",
       "error_step": "",
+      "exporter": "yobx-tracing",
+      "name": "InplaceSetItemExp",
+      "rel": 0.0,
+      "success": 1
+    },
+    {
+      "abs": 0.0,
+      "dynamic": 1,
+      "error": "",
+      "error_step": "",
       "exporter": "yobx-new-tracing",
       "name": "InplaceSetItemExp",
       "rel": 0.0,
       "success": 1
     },
     {
-      "abs": null,
+      "abs": 0.0,
       "dynamic": 1,
-      "error": "No module named 'onnxscript'",
-      "error_step": "export",
+      "error": "",
+      "error_step": "",
       "exporter": "dynamo",
       "name": "InplaceSetItemExp",
-      "rel": null,
-      "success": 0
+      "rel": 0.0,
+      "success": 1
     },
     {
       "abs": 0.0,
@@ -4682,21 +4682,11 @@
       "success": 1
     },
     {
-      "abs": null,
-      "dynamic": 0,
-      "error": "No module named 'onnxscript'",
-      "error_step": "export",
-      "exporter": "dynamo",
-      "name": "InplaceSetItemMask",
-      "rel": null,
-      "success": 0
-    },
-    {
       "abs": 0.0,
-      "dynamic": 1,
+      "dynamic": 0,
       "error": "",
       "error_step": "",
-      "exporter": "yobx",
+      "exporter": "dynamo",
       "name": "InplaceSetItemMask",
       "rel": 0.0,
       "success": 1
@@ -4706,7 +4696,7 @@
       "dynamic": 1,
       "error": "",
       "error_step": "",
-      "exporter": "yobx-tracing",
+      "exporter": "yobx",
       "name": "InplaceSetItemMask",
       "rel": 0.0,
       "success": 1
@@ -4716,30 +4706,40 @@
       "dynamic": 1,
       "error": "",
       "error_step": "",
+      "exporter": "yobx-tracing",
+      "name": "InplaceSetItemMask",
+      "rel": 0.0,
+      "success": 1
+    },
+    {
+      "abs": 0.0,
+      "dynamic": 1,
+      "error": "",
+      "error_step": "",
       "exporter": "yobx-new-tracing",
       "name": "InplaceSetItemMask",
       "rel": 0.0,
       "success": 1
     },
     {
-      "abs": null,
+      "abs": 0.0,
       "dynamic": 1,
-      "error": "No module named 'onnxscript'",
-      "error_step": "export",
+      "error": "",
+      "error_step": "",
       "exporter": "dynamo",
       "name": "InplaceSetItemMask",
-      "rel": null,
-      "success": 0
+      "rel": 0.0,
+      "success": 1
     },
     {
-      "abs": null,
+      "abs": 0.0,
       "dynamic": 0,
-      "error": "slice_scatter not implemented for start=0",
-      "error_step": "export",
+      "error": "",
+      "error_step": "",
       "exporter": "yobx",
       "name": "InplaceSetItemSquare",
-      "rel": null,
-      "success": 0
+      "rel": 0.0,
+      "success": 1
     },
     {
       "abs": 0.0,
@@ -4762,31 +4762,21 @@
       "success": 1
     },
     {
-      "abs": null,
+      "abs": 0.0,
       "dynamic": 0,
-      "error": "No module named 'onnxscript'",
-      "error_step": "export",
+      "error": "",
+      "error_step": "",
       "exporter": "dynamo",
       "name": "InplaceSetItemSquare",
-      "rel": null,
-      "success": 0
-    },
-    {
-      "abs": null,
-      "dynamic": 1,
-      "error": "slice_scatter not implemented for start=0",
-      "error_step": "export",
-      "exporter": "yobx",
-      "name": "InplaceSetItemSquare",
-      "rel": null,
-      "success": 0
+      "rel": 0.0,
+      "success": 1
     },
     {
       "abs": 0.0,
       "dynamic": 1,
       "error": "",
       "error_step": "",
-      "exporter": "yobx-tracing",
+      "exporter": "yobx",
       "name": "InplaceSetItemSquare",
       "rel": 0.0,
       "success": 1
@@ -4796,30 +4786,40 @@
       "dynamic": 1,
       "error": "",
       "error_step": "",
+      "exporter": "yobx-tracing",
+      "name": "InplaceSetItemSquare",
+      "rel": 0.0,
+      "success": 1
+    },
+    {
+      "abs": 0.0,
+      "dynamic": 1,
+      "error": "",
+      "error_step": "",
       "exporter": "yobx-new-tracing",
       "name": "InplaceSetItemSquare",
       "rel": 0.0,
       "success": 1
     },
     {
-      "abs": null,
+      "abs": 0.0,
       "dynamic": 1,
-      "error": "No module named 'onnxscript'",
-      "error_step": "export",
+      "error": "",
+      "error_step": "",
       "exporter": "dynamo",
       "name": "InplaceSetItemSquare",
-      "rel": null,
-      "success": 0
+      "rel": 0.0,
+      "success": 1
     },
     {
-      "abs": null,
+      "abs": 0.0,
       "dynamic": 0,
-      "error": "slice_scatter not implemented for start=0",
-      "error_step": "export",
+      "error": "",
+      "error_step": "",
       "exporter": "yobx",
       "name": "InplaceSetItemSquareAdd",
-      "rel": null,
-      "success": 0
+      "rel": 0.0,
+      "success": 1
     },
     {
       "abs": 0.0,
@@ -4842,24 +4842,24 @@
       "success": 1
     },
     {
-      "abs": null,
+      "abs": 0.0,
       "dynamic": 0,
-      "error": "No module named 'onnxscript'",
-      "error_step": "export",
+      "error": "",
+      "error_step": "",
       "exporter": "dynamo",
       "name": "InplaceSetItemSquareAdd",
-      "rel": null,
-      "success": 0
+      "rel": 0.0,
+      "success": 1
     },
     {
-      "abs": null,
+      "abs": 0.0,
       "dynamic": 1,
-      "error": "slice_scatter not implemented for start=0",
-      "error_step": "export",
+      "error": "",
+      "error_step": "",
       "exporter": "yobx",
       "name": "InplaceSetItemSquareAdd",
-      "rel": null,
-      "success": 0
+      "rel": 0.0,
+      "success": 1
     },
     {
       "abs": 0.0,
@@ -4882,24 +4882,24 @@
       "success": 1
     },
     {
-      "abs": null,
+      "abs": 0.0,
       "dynamic": 1,
-      "error": "No module named 'onnxscript'",
-      "error_step": "export",
+      "error": "",
+      "error_step": "",
       "exporter": "dynamo",
       "name": "InplaceSetItemSquareAdd",
-      "rel": null,
-      "success": 0
+      "rel": 0.0,
+      "success": 1
     },
     {
-      "abs": null,
+      "abs": 0.0,
       "dynamic": 0,
-      "error": "slice_scatter not implemented for start=0",
-      "error_step": "export",
+      "error": "",
+      "error_step": "",
       "exporter": "yobx",
       "name": "InplaceSetItemSquareAdd2",
-      "rel": null,
-      "success": 0
+      "rel": 0.0,
+      "success": 1
     },
     {
       "abs": 0.0,
@@ -4922,24 +4922,24 @@
       "success": 1
     },
     {
-      "abs": null,
+      "abs": 0.0,
       "dynamic": 0,
-      "error": "No module named 'onnxscript'",
-      "error_step": "export",
+      "error": "",
+      "error_step": "",
       "exporter": "dynamo",
       "name": "InplaceSetItemSquareAdd2",
-      "rel": null,
-      "success": 0
+      "rel": 0.0,
+      "success": 1
     },
     {
-      "abs": null,
+      "abs": 0.0,
       "dynamic": 1,
-      "error": "slice_scatter not implemented for start=0",
-      "error_step": "export",
+      "error": "",
+      "error_step": "",
       "exporter": "yobx",
       "name": "InplaceSetItemSquareAdd2",
-      "rel": null,
-      "success": 0
+      "rel": 0.0,
+      "success": 1
     },
     {
       "abs": 0.0,
@@ -4962,94 +4962,94 @@
       "success": 1
     },
     {
-      "abs": null,
+      "abs": 0.0,
       "dynamic": 1,
-      "error": "No module named 'onnxscript'",
-      "error_step": "export",
+      "error": "",
+      "error_step": "",
       "exporter": "dynamo",
       "name": "InplaceSetItemSquareAdd2",
-      "rel": null,
-      "success": 0
+      "rel": 0.0,
+      "success": 1
     },
     {
-      "abs": 1.1920928955078125e-07,
+      "abs": 5.960464477539063e-08,
       "dynamic": 0,
       "error": "",
       "error_step": "",
       "exporter": "yobx",
       "name": "LayerNorm",
-      "rel": 1.0042875437498486e-07,
+      "rel": 1.0571286192271917e-07,
       "success": 1
     },
     {
-      "abs": 1.1920928955078125e-07,
+      "abs": 5.960464477539063e-08,
       "dynamic": 0,
       "error": "",
       "error_step": "",
       "exporter": "yobx-tracing",
       "name": "LayerNorm",
-      "rel": 1.0042875437498486e-07,
+      "rel": 1.0571286192271917e-07,
       "success": 1
     },
     {
-      "abs": 1.1920928955078125e-07,
+      "abs": 5.960464477539063e-08,
       "dynamic": 0,
       "error": "",
       "error_step": "",
       "exporter": "yobx-new-tracing",
       "name": "LayerNorm",
-      "rel": 1.0042875437498486e-07,
+      "rel": 1.0571286192271917e-07,
       "success": 1
     },
     {
-      "abs": null,
+      "abs": 5.960464477539063e-08,
       "dynamic": 0,
-      "error": "No module named 'onnxscript'",
-      "error_step": "export",
+      "error": "",
+      "error_step": "",
       "exporter": "dynamo",
       "name": "LayerNorm",
-      "rel": null,
-      "success": 0
+      "rel": 1.0571286192271917e-07,
+      "success": 1
     },
     {
-      "abs": 1.1920928955078125e-07,
+      "abs": 5.960464477539063e-08,
       "dynamic": 1,
       "error": "",
       "error_step": "",
       "exporter": "yobx",
       "name": "LayerNorm",
-      "rel": 1.0042875437498486e-07,
+      "rel": 1.0571286192271917e-07,
       "success": 1
     },
     {
-      "abs": 1.1920928955078125e-07,
+      "abs": 5.960464477539063e-08,
       "dynamic": 1,
       "error": "",
       "error_step": "",
       "exporter": "yobx-tracing",
       "name": "LayerNorm",
-      "rel": 1.0042875437498486e-07,
+      "rel": 1.0571286192271917e-07,
       "success": 1
     },
     {
-      "abs": 1.1920928955078125e-07,
+      "abs": 5.960464477539063e-08,
       "dynamic": 1,
       "error": "",
       "error_step": "",
       "exporter": "yobx-new-tracing",
       "name": "LayerNorm",
-      "rel": 1.0042875437498486e-07,
+      "rel": 1.0571286192271917e-07,
       "success": 1
     },
     {
-      "abs": null,
+      "abs": 5.960464477539063e-08,
       "dynamic": 1,
-      "error": "No module named 'onnxscript'",
-      "error_step": "export",
+      "error": "",
+      "error_step": "",
       "exporter": "dynamo",
       "name": "LayerNorm",
-      "rel": null,
-      "success": 0
+      "rel": 1.0571286192271917e-07,
+      "success": 1
     },
     {
       "abs": 0.0,
@@ -5082,14 +5082,14 @@
       "success": 1
     },
     {
-      "abs": null,
+      "abs": 0.0,
       "dynamic": 0,
-      "error": "No module named 'onnxscript'",
-      "error_step": "export",
+      "error": "",
+      "error_step": "",
       "exporter": "dynamo",
       "name": "ShapeAndTypeAndDeviceBased",
-      "rel": null,
-      "success": 0
+      "rel": 0.0,
+      "success": 1
     },
     {
       "abs": 0.0,
@@ -5122,14 +5122,14 @@
       "success": 1
     },
     {
-      "abs": null,
+      "abs": 0.0,
       "dynamic": 1,
-      "error": "No module named 'onnxscript'",
-      "error_step": "export",
+      "error": "",
+      "error_step": "",
       "exporter": "dynamo",
       "name": "ShapeAndTypeAndDeviceBased",
-      "rel": null,
-      "success": 0
+      "rel": 0.0,
+      "success": 1
     },
     {
       "abs": 0.0,
@@ -5162,14 +5162,14 @@
       "success": 1
     },
     {
-      "abs": null,
+      "abs": 0.0,
       "dynamic": 0,
-      "error": "No module named 'onnxscript'",
-      "error_step": "export",
+      "error": "",
+      "error_step": "",
       "exporter": "dynamo",
       "name": "ShapeAndTypeBased",
-      "rel": null,
-      "success": 0
+      "rel": 0.0,
+      "success": 1
     },
     {
       "abs": 0.0,
@@ -5202,14 +5202,14 @@
       "success": 1
     },
     {
-      "abs": null,
+      "abs": 0.0,
       "dynamic": 1,
-      "error": "No module named 'onnxscript'",
-      "error_step": "export",
+      "error": "",
+      "error_step": "",
       "exporter": "dynamo",
       "name": "ShapeAndTypeBased",
-      "rel": null,
-      "success": 0
+      "rel": 0.0,
+      "success": 1
     },
     {
       "abs": 0.0,
@@ -5242,14 +5242,14 @@
       "success": 1
     },
     {
-      "abs": null,
+      "abs": 0.0,
       "dynamic": 0,
-      "error": "No module named 'onnxscript'",
-      "error_step": "export",
+      "error": "",
+      "error_step": "",
       "exporter": "dynamo",
       "name": "ShapeBased",
-      "rel": null,
-      "success": 0
+      "rel": 0.0,
+      "success": 1
     },
     {
       "abs": 0.0,
@@ -5282,14 +5282,14 @@
       "success": 1
     },
     {
-      "abs": null,
+      "abs": 0.0,
       "dynamic": 1,
-      "error": "No module named 'onnxscript'",
-      "error_step": "export",
+      "error": "",
+      "error_step": "",
       "exporter": "dynamo",
       "name": "ShapeBased",
-      "rel": null,
-      "success": 0
+      "rel": 0.0,
+      "success": 1
     },
     {
       "abs": 5.960464477539063e-08,
@@ -5298,7 +5298,7 @@
       "error_step": "",
       "exporter": "yobx",
       "name": "SignatureFloat1",
-      "rel": 2.3787773764425112e-07,
+      "rel": 1.1653919316040015e-07,
       "success": 1
     },
     {
@@ -5312,27 +5312,27 @@
       "success": 0
     },
     {
-      "abs": 5.960464477539063e-08,
+      "abs": 1.1920928955078125e-07,
       "dynamic": 0,
       "error": "",
       "error_step": "",
       "exporter": "yobx-new-tracing",
       "name": "SignatureFloat1",
-      "rel": 2.5941197112822794e-07,
+      "rel": 4.7493853639923815e-07,
       "success": 1
     },
     {
-      "abs": null,
+      "abs": 2.9802322387695312e-08,
       "dynamic": 0,
-      "error": "No module named 'onnxscript'",
-      "error_step": "export",
+      "error": "",
+      "error_step": "",
       "exporter": "dynamo",
       "name": "SignatureFloat1",
-      "rel": null,
-      "success": 0
+      "rel": 1.058576272297063e-07,
+      "success": 1
     },
     {
-      "abs": 0.5,
+      "abs": 0.5000001192092896,
       "dynamic": 1,
       "error": "diff.1",
       "error_step": "diff.1",
@@ -5352,23 +5352,23 @@
       "success": 0
     },
     {
+      "abs": 0.5,
+      "dynamic": 1,
+      "error": "diff.1",
+      "error_step": "diff.1",
+      "exporter": "yobx-new-tracing",
+      "name": "SignatureFloat1",
+      "rel": 0.9843238622349066,
+      "success": 0
+    },
+    {
       "abs": 0.5000001192092896,
       "dynamic": 1,
       "error": "diff.1",
       "error_step": "diff.1",
-      "exporter": "yobx-new-tracing",
-      "name": "SignatureFloat1",
-      "rel": 1.9919013205836775,
-      "success": 0
-    },
-    {
-      "abs": null,
-      "dynamic": 1,
-      "error": "No module named 'onnxscript'",
-      "error_step": "export",
       "exporter": "dynamo",
       "name": "SignatureFloat1",
-      "rel": null,
+      "rel": 1.991173667409027,
       "success": 0
     },
     {
@@ -5402,14 +5402,14 @@
       "success": 1
     },
     {
-      "abs": null,
+      "abs": 0.0,
       "dynamic": 0,
-      "error": "No module named 'onnxscript'",
-      "error_step": "export",
+      "error": "",
+      "error_step": "",
       "exporter": "dynamo",
       "name": "SignatureInt1",
-      "rel": null,
-      "success": 0
+      "rel": 0.0,
+      "success": 1
     },
     {
       "abs": 1.0,
@@ -5418,7 +5418,7 @@
       "error_step": "diff.1",
       "exporter": "yobx",
       "name": "SignatureInt1",
-      "rel": 0.08433598497958812,
+      "rel": 0.07999544352125226,
       "success": 0
     },
     {
@@ -5438,17 +5438,17 @@
       "error_step": "diff.1",
       "exporter": "yobx-new-tracing",
       "name": "SignatureInt1",
-      "rel": 0.0869268682497284,
+      "rel": 0.08690689716792116,
       "success": 0
     },
     {
-      "abs": null,
+      "abs": 1.0,
       "dynamic": 1,
-      "error": "No module named 'onnxscript'",
-      "error_step": "export",
+      "error": "diff.1",
+      "error_step": "diff.1",
       "exporter": "dynamo",
       "name": "SignatureInt1",
-      "rel": null,
+      "rel": 0.08694837696242493,
       "success": 0
     },
     {
@@ -5482,14 +5482,14 @@
       "success": 1
     },
     {
-      "abs": null,
+      "abs": 0.0,
       "dynamic": 0,
-      "error": "No module named 'onnxscript'",
-      "error_step": "export",
+      "error": "",
+      "error_step": "",
       "exporter": "dynamo",
       "name": "SignatureInt2",
-      "rel": null,
-      "success": 0
+      "rel": 0.0,
+      "success": 1
     },
     {
       "abs": 0.0,
@@ -5522,14 +5522,14 @@
       "success": 1
     },
     {
-      "abs": null,
+      "abs": 0.0,
       "dynamic": 1,
-      "error": "No module named 'onnxscript'",
-      "error_step": "export",
+      "error": "",
+      "error_step": "",
       "exporter": "dynamo",
       "name": "SignatureInt2",
-      "rel": null,
-      "success": 0
+      "rel": 0.0,
+      "success": 1
     },
     {
       "abs": 0.0,
@@ -5562,14 +5562,14 @@
       "success": 1
     },
     {
-      "abs": null,
+      "abs": 0.0,
       "dynamic": 0,
-      "error": "No module named 'onnxscript'",
-      "error_step": "export",
+      "error": "",
+      "error_step": "",
       "exporter": "dynamo",
       "name": "SignatureListFixedLength",
-      "rel": null,
-      "success": 0
+      "rel": 0.0,
+      "success": 1
     },
     {
       "abs": 0.0,
@@ -5602,14 +5602,14 @@
       "success": 1
     },
     {
-      "abs": null,
+      "abs": 0.0,
       "dynamic": 1,
-      "error": "No module named 'onnxscript'",
-      "error_step": "export",
+      "error": "",
+      "error_step": "",
       "exporter": "dynamo",
       "name": "SignatureListFixedLength",
-      "rel": null,
-      "success": 0
+      "rel": 0.0,
+      "success": 1
     },
     {
       "abs": 0.0,
@@ -5642,14 +5642,14 @@
       "success": 0
     },
     {
-      "abs": null,
+      "abs": 0.0,
       "dynamic": 0,
-      "error": "No module named 'onnxscript'",
-      "error_step": "export",
+      "error": "",
+      "error_step": "",
       "exporter": "dynamo",
       "name": "SignatureListFixedWithNone",
-      "rel": null,
-      "success": 0
+      "rel": 0.0,
+      "success": 1
     },
     {
       "abs": null,
@@ -5684,7 +5684,7 @@
     {
       "abs": null,
       "dynamic": 1,
-      "error": "No module named 'onnxscript'",
+      "error": "Failed to export the model with torch.export. \u001b[96mThis is step 1/3\u001b[0m of exporting the model to ONNX. Next steps:",
       "error_step": "export",
       "exporter": "dynamo",
       "name": "SignatureListFixedWithNone",
@@ -5722,14 +5722,14 @@
       "success": 1
     },
     {
-      "abs": null,
+      "abs": 0.0,
       "dynamic": 0,
-      "error": "No module named 'onnxscript'",
-      "error_step": "export",
+      "error": "",
+      "error_step": "",
       "exporter": "dynamo",
       "name": "SignatureListVariableLength",
-      "rel": null,
-      "success": 0
+      "rel": 0.0,
+      "success": 1
     },
     {
       "abs": 96.0,
@@ -5738,17 +5738,17 @@
       "error_step": "diff.1",
       "exporter": "yobx",
       "name": "SignatureListVariableLength",
-      "rel": 0.5907655952886444,
+      "rel": 0.59442345161724,
       "success": 0
     },
     {
-      "abs": 96.0,
+      "abs": 95.99999237060547,
       "dynamic": 1,
       "error": "diff.1",
       "error_step": "diff.1",
       "exporter": "yobx-tracing",
       "name": "SignatureListVariableLength",
-      "rel": 0.5907655952886444,
+      "rel": 0.5907657147569169,
       "success": 0
     },
     {
@@ -5758,17 +5758,17 @@
       "error_step": "diff.1",
       "exporter": "yobx-new-tracing",
       "name": "SignatureListVariableLength",
-      "rel": 0.5907655952886444,
+      "rel": 0.5908841087247677,
       "success": 0
     },
     {
-      "abs": null,
+      "abs": 96.0,
       "dynamic": 1,
-      "error": "No module named 'onnxscript'",
-      "error_step": "export",
+      "error": "diff.1",
+      "error_step": "diff.1",
       "exporter": "dynamo",
       "name": "SignatureListVariableLength",
-      "rel": null,
+      "rel": 0.5944235639407806,
       "success": 0
     },
     {
@@ -5782,13 +5782,13 @@
       "success": 1
     },
     {
-      "abs": 0.0,
+      "abs": 1.9073486328125e-06,
       "dynamic": 0,
       "error": "",
       "error_step": "",
       "exporter": "yobx-tracing",
       "name": "SignatureShapeAsIndex",
-      "rel": 0.0,
+      "rel": 1.1261779597349413e-07,
       "success": 1
     },
     {
@@ -5802,14 +5802,14 @@
       "success": 1
     },
     {
-      "abs": null,
+      "abs": 0.0,
       "dynamic": 0,
-      "error": "No module named 'onnxscript'",
-      "error_step": "export",
+      "error": "",
+      "error_step": "",
       "exporter": "dynamo",
       "name": "SignatureShapeAsIndex",
-      "rel": null,
-      "success": 0
+      "rel": 0.0,
+      "success": 1
     },
     {
       "abs": 0.0,
@@ -5842,23 +5842,23 @@
       "success": 1
     },
     {
-      "abs": null,
+      "abs": 0.0,
       "dynamic": 1,
-      "error": "No module named 'onnxscript'",
-      "error_step": "export",
+      "error": "",
+      "error_step": "",
       "exporter": "dynamo",
       "name": "SignatureShapeAsIndex",
-      "rel": null,
-      "success": 0
+      "rel": 0.0,
+      "success": 1
     },
     {
-      "abs": 9.5367431640625e-07,
+      "abs": 7.748603820800781e-07,
       "dynamic": 0,
       "error": "",
       "error_step": "",
       "exporter": "yobx",
       "name": "TinyLLM",
-      "rel": 0.000413417564227241,
+      "rel": 0.0003134966612395945,
       "success": 1
     },
     {
@@ -5872,33 +5872,33 @@
       "success": 0
     },
     {
-      "abs": 7.152557373046875e-07,
+      "abs": 8.344650268554688e-07,
       "dynamic": 0,
       "error": "",
       "error_step": "",
       "exporter": "yobx-new-tracing",
       "name": "TinyLLM",
-      "rel": 0.00030090096179262736,
+      "rel": 0.00025875615297766245,
       "success": 1
     },
     {
-      "abs": null,
+      "abs": 1.0132789611816406e-06,
       "dynamic": 0,
-      "error": "No module named 'onnxscript'",
-      "error_step": "export",
+      "error": "",
+      "error_step": "",
       "exporter": "dynamo",
       "name": "TinyLLM",
-      "rel": null,
-      "success": 0
+      "rel": 0.0004410700540559367,
+      "success": 1
     },
     {
-      "abs": 7.748603820800781e-07,
+      "abs": 8.344650268554688e-07,
       "dynamic": 1,
       "error": "",
       "error_step": "",
       "exporter": "yobx",
       "name": "TinyLLM",
-      "rel": 0.0002792590091494356,
+      "rel": 0.0003112263432072649,
       "success": 1
     },
     {
@@ -5922,14 +5922,14 @@
       "success": 0
     },
     {
-      "abs": null,
+      "abs": 8.344650268554688e-07,
       "dynamic": 1,
-      "error": "No module named 'onnxscript'",
-      "error_step": "export",
+      "error": "",
+      "error_step": "",
       "exporter": "dynamo",
       "name": "TinyLLM",
-      "rel": null,
-      "success": 0
+      "rel": 0.0002950197885428231,
+      "success": 1
     },
     {
       "abs": 0.0009765625,
@@ -5938,7 +5938,7 @@
       "error_step": "",
       "exporter": "yobx",
       "name": "TinyLLMfp16",
-      "rel": 0.4634610370966837,
+      "rel": 0.3430040825246094,
       "success": 1
     },
     {
@@ -5958,18 +5958,18 @@
       "error_step": "",
       "exporter": "yobx-new-tracing",
       "name": "TinyLLMfp16",
-      "rel": 0.3553367774270137,
+      "rel": 0.44922010492911096,
       "success": 1
     },
     {
-      "abs": null,
+      "abs": 0.0009765625,
       "dynamic": 0,
-      "error": "No module named 'onnxscript'",
-      "error_step": "export",
+      "error": "",
+      "error_step": "",
       "exporter": "dynamo",
       "name": "TinyLLMfp16",
-      "rel": null,
-      "success": 0
+      "rel": 0.41714259584395935,
+      "success": 1
     },
     {
       "abs": 0.0009765625,
@@ -5978,7 +5978,7 @@
       "error_step": "",
       "exporter": "yobx",
       "name": "TinyLLMfp16",
-      "rel": 0.45452458203096685,
+      "rel": 0.4602729505216664,
       "success": 1
     },
     {
@@ -6002,14 +6002,14 @@
       "success": 0
     },
     {
-      "abs": null,
+      "abs": 0.0009765625,
       "dynamic": 1,
-      "error": "No module named 'onnxscript'",
-      "error_step": "export",
+      "error": "",
+      "error_step": "",
       "exporter": "dynamo",
       "name": "TinyLLMfp16",
-      "rel": null,
-      "success": 0
+      "rel": 0.6391322270055717,
+      "success": 1
     },
     {
       "abs": null,
@@ -6044,8 +6044,8 @@
     {
       "abs": null,
       "dynamic": 0,
-      "error": "No module named 'onnxscript'",
-      "error_step": "export",
+      "error": "[ONNXRuntimeError] : 9 : NOT_IMPLEMENTED : Could not find an implementation for Add(14) node with name 'node_add'",
+      "error_step": "ort-init",
       "exporter": "dynamo",
       "name": "TypeBFloat16",
       "rel": null,
@@ -6084,22 +6084,22 @@
     {
       "abs": null,
       "dynamic": 1,
-      "error": "No module named 'onnxscript'",
-      "error_step": "export",
+      "error": "[ONNXRuntimeError] : 9 : NOT_IMPLEMENTED : Could not find an implementation for Add(14) node with name 'node_add'",
+      "error_step": "ort-init",
       "exporter": "dynamo",
       "name": "TypeBFloat16",
       "rel": null,
       "success": 0
     },
     {
-      "abs": null,
+      "abs": 0.0,
       "dynamic": 0,
-      "error": "Rank already set for 'squeeze_default', but rank=1 differs for shape=()",
-      "error_step": "export",
+      "error": "",
+      "error_step": "",
       "exporter": "yobx",
       "name": "Vmap",
-      "rel": null,
-      "success": 0
+      "rel": 0.0,
+      "success": 1
     },
     {
       "abs": 0.0,
@@ -6122,14 +6122,14 @@
       "success": 1
     },
     {
-      "abs": null,
+      "abs": 0.0,
       "dynamic": 0,
-      "error": "No module named 'onnxscript'",
-      "error_step": "export",
+      "error": "",
+      "error_step": "",
       "exporter": "dynamo",
       "name": "Vmap",
-      "rel": null,
-      "success": 0
+      "rel": 0.0,
+      "success": 1
     },
     {
       "abs": 0.0,
@@ -6162,14 +6162,14 @@
       "success": 1
     },
     {
-      "abs": null,
+      "abs": 0.0,
       "dynamic": 1,
-      "error": "No module named 'onnxscript'",
-      "error_step": "export",
+      "error": "",
+      "error_step": "",
       "exporter": "dynamo",
       "name": "Vmap",
-      "rel": null,
-      "success": 0
+      "rel": 0.0,
+      "success": 1
     },
     {
       "abs": 0.0,
@@ -6202,14 +6202,14 @@
       "success": 1
     },
     {
-      "abs": null,
+      "abs": 0.0,
       "dynamic": 0,
-      "error": "No module named 'onnxscript'",
-      "error_step": "export",
+      "error": "",
+      "error_step": "",
       "exporter": "dynamo",
       "name": "VmapPython",
-      "rel": null,
-      "success": 0
+      "rel": 0.0,
+      "success": 1
     },
     {
       "abs": 0.0,
@@ -6242,25 +6242,25 @@
       "success": 1
     },
     {
-      "abs": null,
+      "abs": 0.0,
       "dynamic": 1,
-      "error": "No module named 'onnxscript'",
-      "error_step": "export",
+      "error": "",
+      "error_step": "",
       "exporter": "dynamo",
       "name": "VmapPython",
-      "rel": null,
-      "success": 0
+      "rel": 0.0,
+      "success": 1
     }
   ],
   "totals": {
     "dynamo": {
-      "failure": 154,
-      "success": 0,
+      "failure": 26,
+      "success": 128,
       "total": 154
     },
     "yobx": {
-      "failure": 28,
-      "success": 126,
+      "failure": 21,
+      "success": 133,
       "total": 154
     },
     "yobx-new-tracing": {
@@ -6269,14 +6269,16 @@
       "total": 154
     },
     "yobx-tracing": {
-      "failure": 35,
-      "success": 119,
+      "failure": 34,
+      "success": 120,
       "total": 154
     }
   },
   "versions": {
+    "onnx": "1.24.0",
     "onnxruntime": "1.32.0",
-    "torch": "2.15.0+cu132",
-    "yobx": "0.2.4"
+    "onnxscript": "0.7.2",
+    "torch": "2.16.0+cu132",
+    "yobx": "0.2.16"
   }
 }
