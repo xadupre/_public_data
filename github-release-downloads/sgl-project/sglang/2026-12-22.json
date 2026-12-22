@@ -1,0 +1,16 @@
+{
+  "date": "2026-12-22",
+  "repository": "sgl-project/sglang",
+  "observed": true,
+  "releases": {
+    "492285133": {
+      "tag": "v1.0.1",
+      "published_at": "2026-12-22T05:08:06Z",
+      "prerelease": false
+    }
+  },
+  "assets": {},
+  "removed_assets": [],
+  "removed_releases": [],
+  "total": 0
+}
