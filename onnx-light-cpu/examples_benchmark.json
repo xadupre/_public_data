@@ -1,5 +1,5 @@
 {
-  "date": "2026-12-23T00:44:11Z",
+  "date": "2026-12-23T16:01:18Z",
   "examples": [
     {
       "backends": [
@@ -41553,84 +41553,6 @@
         "onnx_light_cpu",
         "onnxruntime"
       ],
-      "date": "2026-12-09T23:44:43Z",
-      "domain": "com.microsoft",
-      "machine": "AMD EPYC 9V74 80-Core Processor",
-      "name": "GroupQueryAttention_float32_benchmark",
-      "op": "GroupQueryAttention",
-      "rows": [
-        {
-          "input_elements": 4096,
-          "input_type": "float32",
-          "inputs": "float32[1x1x4096], float32[1x1x1024], float32[1x1x1024], float32[1x8x0x128], float32[1x8x0x128], int32[1], int32, float32[40960x64], float32[40960x64]",
-          "onnx_light_cpu_ms": 0.017063,
-          "onnxruntime_ms": 0.041926,
-          "speedup_cpu": 2.4571,
-          "test_name": "test_cpu_group_query_attention_model_qwen3_8b_int4_mb_prefill_b1_s1_qh32_kvh8_hd128_pastlen0_causal_float32_benchmark"
-        },
-        {
-          "input_elements": 4096,
-          "input_type": "float32",
-          "inputs": "float32[1x1x4096], float32[1x1x1024], float32[1x1x1024], float32[1x8x1024x128], float32[1x8x1024x128], int32[1], int32, float32[40960x64], float32[40960x64]",
-          "onnx_light_cpu_ms": 0.484236,
-          "onnxruntime_ms": 0.787689,
-          "speedup_cpu": 1.6267,
-          "test_name": "test_cpu_group_query_attention_model_qwen3_8b_int4_mb_decode_b1_s1_qh32_kvh8_hd128_pastlen1024_causal_float32_benchmark"
-        },
-        {
-          "input_elements": 4096,
-          "input_type": "float32",
-          "inputs": "float32[1x1x4096], float32[1x1x1024], float32[1x1x1024], float32[1x8x128x128], float32[1x8x128x128], int32[1], int32, float32[40960x64], float32[40960x64]",
-          "onnx_light_cpu_ms": 0.078674,
-          "onnxruntime_ms": 0.199847,
-          "speedup_cpu": 2.5402,
-          "test_name": "test_cpu_group_query_attention_model_qwen3_8b_int4_mb_decode_b1_s1_qh32_kvh8_hd128_pastlen128_causal_float32_benchmark"
-        },
-        {
-          "input_elements": 4096,
-          "input_type": "float32",
-          "inputs": "float32[1x1x4096], float32[1x1x1024], float32[1x1x1024], float32[1x8x16x128], float32[1x8x16x128], int32[1], int32, float32[40960x64], float32[40960x64]",
-          "onnx_light_cpu_ms": 0.029156,
-          "onnxruntime_ms": 0.05118,
-          "speedup_cpu": 1.7554,
-          "test_name": "test_cpu_group_query_attention_model_qwen3_8b_int4_mb_decode_b1_s1_qh32_kvh8_hd128_pastlen16_causal_float32_benchmark"
-        },
-        {
-          "input_elements": 65536,
-          "input_type": "float32",
-          "inputs": "float32[1x16x4096], float32[1x16x1024], float32[1x16x1024], float32[1x8x0x128], float32[1x8x0x128], int32[1], int32, float32[40960x64], float32[40960x64]",
-          "onnx_light_cpu_ms": 0.185286,
-          "onnxruntime_ms": 0.132992,
-          "speedup_cpu": 0.7178,
-          "test_name": "test_cpu_group_query_attention_model_qwen3_8b_int4_mb_prefill_b1_s16_qh32_kvh8_hd128_pastlen0_causal_float32_benchmark"
-        },
-        {
-          "input_elements": 524288,
-          "input_type": "float32",
-          "inputs": "float32[1x128x4096], float32[1x128x1024], float32[1x128x1024], float32[1x8x0x128], float32[1x8x0x128], int32[1], int32, float32[40960x64], float32[40960x64]",
-          "onnx_light_cpu_ms": 1.818942,
-          "onnxruntime_ms": 1.718128,
-          "speedup_cpu": 0.9446,
-          "test_name": "test_cpu_group_query_attention_model_qwen3_8b_int4_mb_prefill_b1_s128_qh32_kvh8_hd128_pastlen0_causal_float32_benchmark"
-        }
-      ],
-      "simd_level": 4,
-      "simd_name": "AVX-512",
-      "source": "6 onnx-light-cpu benchmark tests",
-      "summary": {
-        "avg_speedup_cpu": 1.1218,
-        "cpu_succeeded": 6,
-        "inputs": 6,
-        "max_speedup_cpu": 2.5402,
-        "min_speedup_cpu": 0.7178
-      },
-      "title": "GroupQueryAttention (float32): onnxruntime vs onnx-light-cpu"
-    },
-    {
-      "backends": [
-        "onnx_light_cpu",
-        "onnxruntime"
-      ],
       "date": "2026-12-21T18:13:07Z",
       "domain": "com.microsoft",
       "machine": "INTEL(R) XEON(R) PLATINUM 8573C",
@@ -41674,6 +41596,84 @@
         "inputs": 3,
         "max_speedup_cpu": 0.7453,
         "min_speedup_cpu": 0.4454
+      },
+      "title": "GroupQueryAttention (float32): onnxruntime vs onnx-light-cpu"
+    },
+    {
+      "backends": [
+        "onnx_light_cpu",
+        "onnxruntime"
+      ],
+      "date": "2026-12-23T16:01:18Z",
+      "domain": "com.microsoft",
+      "machine": "AMD EPYC 7763 64-Core Processor",
+      "name": "GroupQueryAttention_float32_benchmark",
+      "op": "GroupQueryAttention",
+      "rows": [
+        {
+          "input_elements": 4096,
+          "input_type": "float32",
+          "inputs": "float32[1x1x4096], float32[1x1x1024], float32[1x1x1024], float32[1x8x0x128], float32[1x8x0x128], int32[1], int32, float32[40960x64], float32[40960x64]",
+          "onnx_light_cpu_ms": 0.026302,
+          "onnxruntime_ms": 0.069178,
+          "speedup_cpu": 2.6301,
+          "test_name": "test_cpu_group_query_attention_model_qwen3_8b_int4_mb_prefill_b1_s1_qh32_kvh8_hd128_pastlen0_causal_float32_benchmark"
+        },
+        {
+          "input_elements": 4096,
+          "input_type": "float32",
+          "inputs": "float32[1x1x4096], float32[1x1x1024], float32[1x1x1024], float32[1x8x1024x128], float32[1x8x1024x128], int32[1], int32, float32[40960x64], float32[40960x64]",
+          "onnx_light_cpu_ms": 0.603901,
+          "onnxruntime_ms": 0.958938,
+          "speedup_cpu": 1.5879,
+          "test_name": "test_cpu_group_query_attention_model_qwen3_8b_int4_mb_decode_b1_s1_qh32_kvh8_hd128_pastlen1024_causal_float32_benchmark"
+        },
+        {
+          "input_elements": 4096,
+          "input_type": "float32",
+          "inputs": "float32[1x1x4096], float32[1x1x1024], float32[1x1x1024], float32[1x8x128x128], float32[1x8x128x128], int32[1], int32, float32[40960x64], float32[40960x64]",
+          "onnx_light_cpu_ms": 0.121165,
+          "onnxruntime_ms": 0.196943,
+          "speedup_cpu": 1.6254,
+          "test_name": "test_cpu_group_query_attention_model_qwen3_8b_int4_mb_decode_b1_s1_qh32_kvh8_hd128_pastlen128_causal_float32_benchmark"
+        },
+        {
+          "input_elements": 4096,
+          "input_type": "float32",
+          "inputs": "float32[1x1x4096], float32[1x1x1024], float32[1x1x1024], float32[1x8x16x128], float32[1x8x16x128], int32[1], int32, float32[40960x64], float32[40960x64]",
+          "onnx_light_cpu_ms": 0.044617,
+          "onnxruntime_ms": 0.067186,
+          "speedup_cpu": 1.5058,
+          "test_name": "test_cpu_group_query_attention_model_qwen3_8b_int4_mb_decode_b1_s1_qh32_kvh8_hd128_pastlen16_causal_float32_benchmark"
+        },
+        {
+          "input_elements": 65536,
+          "input_type": "float32",
+          "inputs": "float32[1x16x4096], float32[1x16x1024], float32[1x16x1024], float32[1x8x0x128], float32[1x8x0x128], int32[1], int32, float32[40960x64], float32[40960x64]",
+          "onnx_light_cpu_ms": 0.33287,
+          "onnxruntime_ms": 0.215736,
+          "speedup_cpu": 0.6481,
+          "test_name": "test_cpu_group_query_attention_model_qwen3_8b_int4_mb_prefill_b1_s16_qh32_kvh8_hd128_pastlen0_causal_float32_benchmark"
+        },
+        {
+          "input_elements": 524288,
+          "input_type": "float32",
+          "inputs": "float32[1x128x4096], float32[1x128x1024], float32[1x128x1024], float32[1x8x0x128], float32[1x8x0x128], int32[1], int32, float32[40960x64], float32[40960x64]",
+          "onnx_light_cpu_ms": 3.239647,
+          "onnxruntime_ms": 2.256826,
+          "speedup_cpu": 0.6966,
+          "test_name": "test_cpu_group_query_attention_model_qwen3_8b_int4_mb_prefill_b1_s128_qh32_kvh8_hd128_pastlen0_causal_float32_benchmark"
+        }
+      ],
+      "simd_level": 3,
+      "simd_name": "AVX2",
+      "source": "6 onnx-light-cpu benchmark tests",
+      "summary": {
+        "avg_speedup_cpu": 0.8618,
+        "cpu_succeeded": 6,
+        "inputs": 6,
+        "max_speedup_cpu": 2.6301,
+        "min_speedup_cpu": 0.6481
       },
       "title": "GroupQueryAttention (float32): onnxruntime vs onnx-light-cpu"
     },
@@ -91845,8 +91845,8 @@
   "max_warmup_time_s": 0.05,
   "n_measure": 40,
   "n_warmup": 2,
-  "simd_level": 4,
-  "simd_name": "AVX-512",
+  "simd_level": 3,
+  "simd_name": "AVX2",
   "versions": {
     "numpy": "2.5.5",
     "onnx": "1.24.0",
