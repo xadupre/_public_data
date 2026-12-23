@@ -1,0 +1,194 @@
+{
+  "date": "2026-12-23",
+  "repository": "microsoft/onnxruntime-genai",
+  "observed": true,
+  "releases": {},
+  "assets": {
+    "229203647": {
+      "downloads": 16
+    },
+    "241635526": {
+      "downloads": 2
+    },
+    "302797506": {
+      "downloads": 1
+    },
+    "316223167": {
+      "downloads": 1
+    },
+    "316224203": {
+      "downloads": 3
+    },
+    "317914753": {
+      "downloads": 1
+    },
+    "327717205": {
+      "downloads": 38
+    },
+    "355461075": {
+      "downloads": 9
+    },
+    "397238445": {
+      "downloads": 2
+    },
+    "397238529": {
+      "downloads": 1
+    },
+    "433228031": {
+      "downloads": 3
+    },
+    "504737481": {
+      "downloads": 18
+    },
+    "504737606": {
+      "downloads": 9
+    },
+    "504737679": {
+      "downloads": 9
+    },
+    "504737702": {
+      "downloads": 9
+    },
+    "504737777": {
+      "downloads": 9
+    },
+    "504737841": {
+      "downloads": 9
+    },
+    "504738343": {
+      "downloads": 18
+    },
+    "582120726": {
+      "downloads": 2
+    },
+    "582120773": {
+      "downloads": 2
+    },
+    "582120815": {
+      "downloads": 2
+    },
+    "582120838": {
+      "downloads": 2
+    },
+    "582120872": {
+      "downloads": 2
+    },
+    "582120969": {
+      "downloads": 4
+    },
+    "582121058": {
+      "downloads": 4
+    },
+    "594665033": {
+      "downloads": 7
+    },
+    "594665198": {
+      "downloads": 4
+    },
+    "594665229": {
+      "downloads": 1
+    },
+    "594665277": {
+      "downloads": 5
+    },
+    "708374717": {
+      "downloads": 3
+    },
+    "708374939": {
+      "downloads": 3
+    },
+    "708374992": {
+      "downloads": 3
+    },
+    "708375021": {
+      "downloads": 3
+    },
+    "708375100": {
+      "downloads": 3
+    },
+    "708375173": {
+      "downloads": 6
+    },
+    "708375272": {
+      "downloads": 6
+    },
+    "708380978": {
+      "downloads": 2
+    },
+    "708381074": {
+      "downloads": 2
+    },
+    "708381161": {
+      "downloads": 2
+    },
+    "708381185": {
+      "downloads": 2
+    },
+    "708381283": {
+      "downloads": 2
+    },
+    "708381394": {
+      "downloads": 4
+    },
+    "708381549": {
+      "downloads": 4
+    },
+    "708390751": {
+      "downloads": 5
+    },
+    "708390842": {
+      "downloads": 6
+    },
+    "708390914": {
+      "downloads": 5
+    },
+    "708390939": {
+      "downloads": 5
+    },
+    "708391019": {
+      "downloads": 5
+    },
+    "708391123": {
+      "downloads": 10
+    },
+    "708391226": {
+      "downloads": 10
+    },
+    "748807916": {
+      "downloads": 1
+    },
+    "748808010": {
+      "downloads": 2
+    },
+    "748808067": {
+      "downloads": 2
+    },
+    "748808147": {
+      "downloads": 8
+    },
+    "748808256": {
+      "downloads": 2
+    },
+    "748808285": {
+      "downloads": 2
+    },
+    "748808383": {
+      "downloads": 15
+    },
+    "748808518": {
+      "downloads": 1
+    },
+    "748808683": {
+      "downloads": 12
+    },
+    "748808736": {
+      "downloads": 1
+    },
+    "748808881": {
+      "downloads": 6
+    }
+  },
+  "removed_assets": [],
+  "removed_releases": [],
+  "total": 40123
+}
