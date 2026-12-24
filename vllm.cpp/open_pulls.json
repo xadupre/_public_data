@@ -1,18 +1,6 @@
 {
   "latest": [
     {
-      "number": 3650,
-      "title": "feat(BACKEND-TENSTORRENT): register the NemoChonk GDP Householder delta rule",
-      "user": "lu-zero",
-      "created_at": "2026-12-23T09:57:22Z"
-    },
-    {
-      "number": 3649,
-      "title": "feat(QWEN38-DFLASH2-STAGE-C): recover the W25-W34 chain onto the current pin",
-      "user": "lu-zero",
-      "created_at": "2026-12-21T01:26:02Z"
-    },
-    {
       "number": 3540,
       "title": "fix(MODEL-MM): load Gemma4 packed INT4 and INT8 checkpoints on CPU",
       "user": "DFveloper",
@@ -59,6 +47,18 @@
       "title": "perf(BACKEND-ROCM): gfx11 EXL3 decode kernels, sampler/loader fixes \u2014 19.5 to 41.4 tok/s on RX 7900 XTX",
       "user": "ghazni101",
       "created_at": "2026-10-06T02:36:55Z"
+    },
+    {
+      "number": 3391,
+      "title": "fix(ORACLE-PIN-SURFACES): restate the a7c23ac96d pin, and re-anchor every claim the substitution made false",
+      "user": "phantomic12",
+      "created_at": "2026-10-04T04:49:12Z"
+    },
+    {
+      "number": 3389,
+      "title": "docs(ENG-MM-INPUT-PIPELINE): explain media limits",
+      "user": "localai-org-maint-bot",
+      "created_at": "2026-10-04T03:20:01Z"
     }
   ],
   "oldest": [
@@ -124,28 +124,26 @@
     }
   ],
   "ages_days": [
-    86.55152178520834,
-    86.55134817409723,
-    86.4422046555787,
-    86.24027178520834,
-    84.80826947039353,
-    84.64485511854167,
-    84.63706576668982,
-    83.82399863706019,
-    83.27633660002316,
-    83.03894076668982,
-    81.39559585928241,
-    80.38530650743056,
-    80.32337363706019,
-    78.41523706298611,
-    77.14708891483797,
-    66.33264447039352,
-    66.201625951875,
-    53.538281044467595,
-    52.85153335928241,
-    52.689438451875006,
-    52.28258660002315,
-    2.464461600023148,
-    0.10936900743055555
+    87.55671002890045,
+    87.55653641778935,
+    87.44739289927082,
+    87.24546002890045,
+    85.81345771408564,
+    85.65004336223379,
+    85.64225401038195,
+    84.82918688075232,
+    84.28152484371527,
+    84.04412901038194,
+    82.40078410297453,
+    81.39049475112269,
+    81.3285618807523,
+    79.42042530667824,
+    78.15227715853008,
+    67.33783271408565,
+    67.20681419556712,
+    54.54346928815972,
+    53.85672160297453,
+    53.69462669556712,
+    53.287774843715276
   ]
 }
