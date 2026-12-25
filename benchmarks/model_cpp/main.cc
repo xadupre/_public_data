@@ -53,8 +53,9 @@ void require(bool condition, const char *message) {
     throw std::runtime_error(message);
 }
 
-int integer(std::string_view text, int min, int max) {
-  int value = 0;
+template <typename Int = int>
+Int integer(std::string_view text, Int min, Int max) {
+  Int value = 0;
   const auto [end, error] =
       std::from_chars(text.data(), text.data() + text.size(), value);
   require(error == std::errc{} && end == text.data() + text.size() &&
@@ -250,9 +251,9 @@ void read_external(ModelProto &model, const fs::path &sidecar) {
     bool location = false;
     for (const auto &entry : tensor.external_data()) {
       if (entry.key() == "offset")
-        offset = integer(entry.value(), 0, 1 << 30);
+        offset = integer<size_t>(entry.value(), 0, file_size);
       else if (entry.key() == "length")
-        length = integer(entry.value(), 1, 1 << 30);
+        length = integer<size_t>(entry.value(), 1, file_size);
       else if (entry.key() == "location")
         location = entry.value() == sidecar.filename().string();
     }
