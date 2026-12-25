@@ -138,32 +138,20 @@ def collect(args):
         ("onnx", args.onnx.resolve()),
         ("onnx-light", args.onnx_light.resolve()),
     ]
+    failure = None
     for index, size in enumerate(sorted(args.sizes)):
         scenario = f"weights-{size}-mib"
-        with tempfile.TemporaryDirectory(prefix="onnx-model-cpp-") as directory:
-            subprocess.run(
-                [backends[0][1], "generate", directory, str(size)], check=True
-            )
-            models[scenario] = describe_fixture(Path(directory), size)
-            for backend, executable in backends if index % 2 == 0 else backends[::-1]:
-                print(f"{scenario} / {backend}", flush=True)
-                output = subprocess.run(
-                    [
-                        executable,
-                        "run",
-                        directory,
-                        str(size),
-                        str(args.repeats),
-                        str(args.warmup),
-                    ],
-                    stdout=subprocess.PIPE,
-                    text=True,
-                    check=True,
-                )
-                results.extend(
-                    parse_samples(output.stdout, backend, scenario, args.repeats)
-                )
-    return {
+        try:
+            model, rows = collect_size(args, backends, index, size, scenario)
+        except (subprocess.CalledProcessError, ValueError) as error:
+            # Keep the smaller sizes: larger fixtures would fail the same way.
+            failure = {"scenario": scenario, "error": str(error)}
+            break
+        models[scenario] = model
+        results.extend(rows)
+    if not models:
+        raise RuntimeError(f"No benchmark size completed: {failure}")
+    run = {
         "run_id": args.run_id,
         "date": datetime.now(timezone.utc).isoformat(),
         "machine": args.machine,
@@ -179,6 +167,33 @@ def collect(args):
         "models": models,
         "results": results,
     }
+    if failure:
+        run["failure"] = failure
+    return run
+
+
+def collect_size(args, backends, index, size, scenario):
+    rows = []
+    with tempfile.TemporaryDirectory(prefix="onnx-model-cpp-") as directory:
+        subprocess.run([backends[0][1], "generate", directory, str(size)], check=True)
+        model = describe_fixture(Path(directory), size)
+        for backend, executable in backends if index % 2 == 0 else backends[::-1]:
+            print(f"{scenario} / {backend}", flush=True)
+            output = subprocess.run(
+                [
+                    executable,
+                    "run",
+                    directory,
+                    str(size),
+                    str(args.repeats),
+                    str(args.warmup),
+                ],
+                stdout=subprocess.PIPE,
+                text=True,
+                check=True,
+            )
+            rows.extend(parse_samples(output.stdout, backend, scenario, args.repeats))
+    return model, rows
 
 
 def main():
@@ -197,13 +212,20 @@ def main():
     if any(run["run_id"] == args.run_id for run in history["runs"]):
         print(f"Already recorded {args.run_id} in {path}")
         return
-    history["runs"].append(collect(args))
+    run = collect(args)
+    history["runs"].append(run)
     path.parent.mkdir(parents=True, exist_ok=True)
     temporary = path.with_suffix(".json.tmp")
     temporary.write_text(
         json.dumps(history, indent=2, allow_nan=False) + "\n", encoding="utf-8"
     )
     temporary.replace(path)
+    if failure := run.get("failure"):
+        print(
+            f"::warning::Recorded completed sizes only; {failure['scenario']} "
+            f"failed: {failure['error']}",
+            flush=True,
+        )
 
 
 if __name__ == "__main__":
