@@ -1,0 +1,86 @@
+{
+  "date": "2026-12-26",
+  "repository": "xadupre/onnx-light",
+  "observed": true,
+  "releases": {},
+  "assets": {
+    "848252010": {
+      "downloads": 1
+    },
+    "910361143": {
+      "downloads": 21
+    },
+    "910361319": {
+      "downloads": 10
+    },
+    "910361320": {
+      "downloads": 1
+    },
+    "910361398": {
+      "downloads": 1
+    },
+    "939716182": {
+      "downloads": 6
+    },
+    "939716186": {
+      "downloads": 2
+    },
+    "939716187": {
+      "downloads": 2
+    },
+    "939716188": {
+      "downloads": 2
+    },
+    "939716190": {
+      "downloads": 1
+    },
+    "940777915": {
+      "downloads": 5
+    },
+    "940777918": {
+      "downloads": 3
+    },
+    "940777919": {
+      "downloads": 21
+    },
+    "940777920": {
+      "downloads": 2
+    },
+    "940777926": {
+      "downloads": 4
+    },
+    "940778127": {
+      "downloads": 3
+    },
+    "940778151": {
+      "downloads": 5
+    },
+    "940778176": {
+      "downloads": 20
+    },
+    "940778199": {
+      "downloads": 8
+    },
+    "940778336": {
+      "downloads": 2
+    },
+    "940778358": {
+      "downloads": 2
+    },
+    "940778400": {
+      "downloads": 4
+    },
+    "940778496": {
+      "downloads": 5
+    },
+    "940778551": {
+      "downloads": 2
+    },
+    "940778569": {
+      "downloads": 3
+    }
+  },
+  "removed_assets": [],
+  "removed_releases": [],
+  "total": 32079
+}
