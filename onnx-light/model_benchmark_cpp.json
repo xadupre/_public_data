@@ -2846,6 +2846,3982 @@
           "max": 2.808224758
         }
       ]
+    },
+    {
+      "run_id": "52368565547",
+      "date": "2026-12-28T19:52:46.485748+00:00",
+      "machine": "Linux X64 / AMD EPYC 7763 64-Core Processor",
+      "versions": {
+        "onnx": "v1.23.2",
+        "onnx-light": "0.3.0"
+      },
+      "protocol": {
+        "unit": "seconds",
+        "warmup": 1,
+        "repeats": 5,
+        "fixtures": "dense-matmul-branches-v1",
+        "read_cache": "warm",
+        "write_sync": "fsync each output file"
+      },
+      "models": {
+        "weights-4-mib": {
+          "weight_mib": 4,
+          "inputs": {
+            "inline.onnx": {
+              "bytes": 4205421,
+              "sha256": "7e8be317b706b2667104f09b2e7fd2e8de9a4fd424c370904a408d8ed477930c"
+            },
+            "external.onnx": {
+              "bytes": 13182,
+              "sha256": "7ef3fe043926c67b21a9eaa0fc8dc723c0b3a127c6b35010c349e255e0e896b7"
+            },
+            "external.onnx.data": {
+              "bytes": 4194304,
+              "sha256": "358af9a849b47a9b3e802f4659fb48ce15fa948cc7ac023303dfc4e150fd9138"
+            }
+          }
+        },
+        "weights-16-mib": {
+          "weight_mib": 16,
+          "inputs": {
+            "inline.onnx": {
+              "bytes": 16788333,
+              "sha256": "3faa38b42025e5d67267c718e2cf5da4dcf528dca35e82499ed74a4a8367c298"
+            },
+            "external.onnx": {
+              "bytes": 13200,
+              "sha256": "f3cf4c43f7ce00dd73509788ce9133c3fc1c489524009b3702cc7b34ffb0357d"
+            },
+            "external.onnx.data": {
+              "bytes": 16777216,
+              "sha256": "a4ce6bff817e2b124dad9d6dac0a66449a273a1025ed0fbb03a67fdab06b6754"
+            }
+          }
+        },
+        "weights-64-mib": {
+          "weight_mib": 64,
+          "inputs": {
+            "inline.onnx": {
+              "bytes": 67120045,
+              "sha256": "19ce1febab3c3b164359669a55c6b4432a2bb0507c1b7c5f40cdcf36713ed58f"
+            },
+            "external.onnx": {
+              "bytes": 13248,
+              "sha256": "1b712e6d0975c0380c90557e0bcefbfde67805008d2ce208c02b83b2051cb727"
+            },
+            "external.onnx.data": {
+              "bytes": 67108864,
+              "sha256": "149c134662ce76dc96466e46038cec8b3357a5aaaae33693bed29afb8d1ff25d"
+            }
+          }
+        },
+        "weights-256-mib": {
+          "weight_mib": 256,
+          "inputs": {
+            "inline.onnx": {
+              "bytes": 268446702,
+              "sha256": "8da11694ae8d0f9141fcfeb3108cea4c2c628eabd94331ad5ca05a220c7d19cb"
+            },
+            "external.onnx": {
+              "bytes": 13335,
+              "sha256": "63663bd7436fbeac263e1cec77c0c98339b3cab534134cc70ceae136b3e93933"
+            },
+            "external.onnx.data": {
+              "bytes": 268435456,
+              "sha256": "24c94897270c24c430211edcd1f3a5b133e87d1ae27302c1da10571bdc007a45"
+            }
+          }
+        },
+        "weights-640-mib": {
+          "weight_mib": 640,
+          "inputs": {
+            "inline.onnx": {
+              "bytes": 671099886,
+              "sha256": "65db338cc71ff79631b7f78819b7edfb5121d77a0ed4f2f4c88c70d0106b2fb7"
+            },
+            "external.onnx": {
+              "bytes": 13375,
+              "sha256": "355c0b389fe9f62c1f9ab09ec7fd93f561d5d93adf4e1a1201dd8dc6ff6e2109"
+            },
+            "external.onnx.data": {
+              "bytes": 671088640,
+              "sha256": "665d8cf213a2fd9255e636c7790a69b407a5add72b4b68f807752bf47fb8c99f"
+            }
+          }
+        },
+        "weights-1024-mib": {
+          "weight_mib": 1024,
+          "inputs": {
+            "inline.onnx": {
+              "bytes": 1073753070,
+              "sha256": "64b7720f2a7ae64bbef87cb6b1ebb7c5eb4de9a79de1e22392dad92f0bb4eed6"
+            },
+            "external.onnx": {
+              "bytes": 13379,
+              "sha256": "362db85eac3e9a16cc2c35de728cbd79fcb579ff23fd76f9aa5db14b9fb0b566"
+            },
+            "external.onnx.data": {
+              "bytes": 1073741824,
+              "sha256": "59d4c491eaab7d0ab460c11287acb0eccc7b90d0083867a2a8ee122b99100a2a"
+            }
+          }
+        },
+        "weights-2000-mib": {
+          "weight_mib": 2000,
+          "inputs": {
+            "inline.onnx": {
+              "bytes": 2097163246,
+              "sha256": "9ce3de60eb90f9cd089b3b8a7d90af66fa52ab67fd1804ef8c69207d065d1e5a"
+            },
+            "external.onnx": {
+              "bytes": 13394,
+              "sha256": "28d4b29cb9ab065dd6315cb0de8c153d01c81f29976861072ca4d41182eebbba"
+            },
+            "external.onnx.data": {
+              "bytes": 2097152000,
+              "sha256": "85cbeb581db7fc619bf3961ac0aed124bce9b37c870833aeb4be85f34c8e965f"
+            }
+          }
+        }
+      },
+      "results": [
+        {
+          "scenario": "weights-4-mib",
+          "operation": "build-model",
+          "files": 0,
+          "threads": 1,
+          "backend": "onnx",
+          "status": "ok",
+          "samples": [
+            0.000217235,
+            0.000215943,
+            0.000225882,
+            0.000216955,
+            0.000215782
+          ],
+          "median": 0.000216955,
+          "avg": 0.0002183594,
+          "min": 0.000215782,
+          "max": 0.000225882
+        },
+        {
+          "scenario": "weights-4-mib",
+          "operation": "deserialize",
+          "files": 0,
+          "threads": 1,
+          "backend": "onnx",
+          "status": "ok",
+          "samples": [
+            0.000240609,
+            0.000228306,
+            0.000226532,
+            0.000241691,
+            0.000235399
+          ],
+          "median": 0.000235399,
+          "avg": 0.00023450739999999998,
+          "min": 0.000226532,
+          "max": 0.000241691
+        },
+        {
+          "scenario": "weights-4-mib",
+          "operation": "graph-annotations",
+          "files": 0,
+          "threads": 1,
+          "backend": "onnx",
+          "status": "unsupported",
+          "reason": "No equivalent native ONNX API"
+        },
+        {
+          "scenario": "weights-4-mib",
+          "operation": "metadata-read",
+          "files": 0,
+          "threads": 1,
+          "backend": "onnx",
+          "status": "ok",
+          "samples": [
+            2.174e-06,
+            2.775e-06,
+            3.486e-06,
+            2.305e-06,
+            2.154e-06
+          ],
+          "median": 2.305e-06,
+          "avg": 2.5788e-06,
+          "min": 2.154e-06,
+          "max": 3.486e-06
+        },
+        {
+          "scenario": "weights-4-mib",
+          "operation": "metadata-write",
+          "files": 0,
+          "threads": 1,
+          "backend": "onnx",
+          "status": "ok",
+          "samples": [
+            6.762e-06,
+            6.341e-06,
+            6.061e-06,
+            6.151e-06,
+            6.191e-06
+          ],
+          "median": 6.191e-06,
+          "avg": 6.3012e-06,
+          "min": 6.061e-06,
+          "max": 6.762e-06
+        },
+        {
+          "scenario": "weights-4-mib",
+          "operation": "optimize",
+          "files": 0,
+          "threads": 1,
+          "backend": "onnx",
+          "status": "unsupported",
+          "reason": "No equivalent native ONNX API"
+        },
+        {
+          "scenario": "weights-4-mib",
+          "operation": "read-model",
+          "files": 1,
+          "threads": 1,
+          "backend": "onnx",
+          "status": "ok",
+          "samples": [
+            0.000517646,
+            0.000513047,
+            0.000513578,
+            0.000486988,
+            0.000463946
+          ],
+          "median": 0.000513047,
+          "avg": 0.000499041,
+          "min": 0.000463946,
+          "max": 0.000517646
+        },
+        {
+          "scenario": "weights-4-mib",
+          "operation": "read-model",
+          "files": 1,
+          "threads": 4,
+          "backend": "onnx",
+          "status": "unsupported",
+          "reason": "ONNX reference adapter is sequential"
+        },
+        {
+          "scenario": "weights-4-mib",
+          "operation": "read-model",
+          "files": 2,
+          "threads": 1,
+          "backend": "onnx",
+          "status": "ok",
+          "samples": [
+            0.000386581,
+            0.00036959,
+            0.000344572,
+            0.000356535,
+            0.000345705
+          ],
+          "median": 0.000356535,
+          "avg": 0.0003605966,
+          "min": 0.000344572,
+          "max": 0.000386581
+        },
+        {
+          "scenario": "weights-4-mib",
+          "operation": "read-model",
+          "files": 2,
+          "threads": 4,
+          "backend": "onnx",
+          "status": "unsupported",
+          "reason": "ONNX reference adapter is sequential"
+        },
+        {
+          "scenario": "weights-4-mib",
+          "operation": "serialize",
+          "files": 0,
+          "threads": 1,
+          "backend": "onnx",
+          "status": "ok",
+          "samples": [
+            0.000257731,
+            0.000257079,
+            0.000246629,
+            0.00024672,
+            0.000238105
+          ],
+          "median": 0.00024672,
+          "avg": 0.0002492528,
+          "min": 0.000238105,
+          "max": 0.000257731
+        },
+        {
+          "scenario": "weights-4-mib",
+          "operation": "shape-inference",
+          "files": 0,
+          "threads": 1,
+          "backend": "onnx",
+          "status": "ok",
+          "samples": [
+            0.000251088,
+            0.000244967,
+            0.000247432,
+            0.000252902,
+            0.000242553
+          ],
+          "median": 0.000247432,
+          "avg": 0.0002477884,
+          "min": 0.000242553,
+          "max": 0.000252902
+        },
+        {
+          "scenario": "weights-4-mib",
+          "operation": "write-model",
+          "files": 1,
+          "threads": 1,
+          "backend": "onnx",
+          "status": "ok",
+          "samples": [
+            0.004599711,
+            0.004831643,
+            0.004570145,
+            0.004611933,
+            0.004617884
+          ],
+          "median": 0.004611933,
+          "avg": 0.0046462632,
+          "min": 0.004570145,
+          "max": 0.004831643
+        },
+        {
+          "scenario": "weights-4-mib",
+          "operation": "write-model",
+          "files": 1,
+          "threads": 4,
+          "backend": "onnx",
+          "status": "unsupported",
+          "reason": "ONNX reference adapter is sequential"
+        },
+        {
+          "scenario": "weights-4-mib",
+          "operation": "write-model",
+          "files": 2,
+          "threads": 1,
+          "backend": "onnx",
+          "status": "ok",
+          "samples": [
+            0.002980266,
+            0.002879491,
+            0.002891294,
+            0.002740593,
+            0.002736966
+          ],
+          "median": 0.002879491,
+          "avg": 0.002845722,
+          "min": 0.002736966,
+          "max": 0.002980266
+        },
+        {
+          "scenario": "weights-4-mib",
+          "operation": "write-model",
+          "files": 2,
+          "threads": 4,
+          "backend": "onnx",
+          "status": "unsupported",
+          "reason": "ONNX reference adapter is sequential"
+        },
+        {
+          "scenario": "weights-4-mib",
+          "operation": "build-model",
+          "files": 0,
+          "threads": 1,
+          "backend": "onnx-light",
+          "status": "ok",
+          "samples": [
+            0.00429967,
+            0.004292728,
+            0.004187642,
+            0.004192811,
+            0.004200115
+          ],
+          "median": 0.004200115,
+          "avg": 0.0042345932,
+          "min": 0.004187642,
+          "max": 0.00429967
+        },
+        {
+          "scenario": "weights-4-mib",
+          "operation": "deserialize",
+          "files": 0,
+          "threads": 1,
+          "backend": "onnx-light",
+          "status": "ok",
+          "samples": [
+            0.000231231,
+            0.000229348,
+            0.000256608,
+            0.000206866,
+            0.00020394
+          ],
+          "median": 0.000229348,
+          "avg": 0.0002255986,
+          "min": 0.00020394,
+          "max": 0.000256608
+        },
+        {
+          "scenario": "weights-4-mib",
+          "operation": "graph-annotations",
+          "files": 0,
+          "threads": 1,
+          "backend": "onnx-light",
+          "status": "ok",
+          "samples": [
+            0.003338918,
+            0.003348947,
+            0.003359136,
+            0.003652263,
+            0.003352904
+          ],
+          "median": 0.003352904,
+          "avg": 0.0034104336000000002,
+          "min": 0.003338918,
+          "max": 0.003652263
+        },
+        {
+          "scenario": "weights-4-mib",
+          "operation": "metadata-read",
+          "files": 0,
+          "threads": 1,
+          "backend": "onnx-light",
+          "status": "ok",
+          "samples": [
+            2.575e-06,
+            2.585e-06,
+            2.395e-06,
+            2.194e-06,
+            2.135e-06
+          ],
+          "median": 2.395e-06,
+          "avg": 2.3768e-06,
+          "min": 2.135e-06,
+          "max": 2.585e-06
+        },
+        {
+          "scenario": "weights-4-mib",
+          "operation": "metadata-write",
+          "files": 0,
+          "threads": 1,
+          "backend": "onnx-light",
+          "status": "ok",
+          "samples": [
+            6.763e-06,
+            6.001e-06,
+            6.602e-06,
+            6.502e-06,
+            9.278e-06
+          ],
+          "median": 6.602e-06,
+          "avg": 7.0291999999999995e-06,
+          "min": 6.001e-06,
+          "max": 9.278e-06
+        },
+        {
+          "scenario": "weights-4-mib",
+          "operation": "optimize",
+          "files": 0,
+          "threads": 1,
+          "backend": "onnx-light",
+          "status": "ok",
+          "samples": [
+            0.00893661,
+            0.008991132,
+            0.008945807,
+            0.008954924,
+            0.008977026
+          ],
+          "median": 0.008954924,
+          "avg": 0.0089610998,
+          "min": 0.00893661,
+          "max": 0.008991132
+        },
+        {
+          "scenario": "weights-4-mib",
+          "operation": "read-model",
+          "files": 1,
+          "threads": 1,
+          "backend": "onnx-light",
+          "status": "ok",
+          "samples": [
+            0.000486117,
+            0.000517806,
+            0.000506364,
+            0.000527594,
+            0.000518427
+          ],
+          "median": 0.000517806,
+          "avg": 0.0005112616,
+          "min": 0.000486117,
+          "max": 0.000527594
+        },
+        {
+          "scenario": "weights-4-mib",
+          "operation": "read-model",
+          "files": 1,
+          "threads": 4,
+          "backend": "onnx-light",
+          "status": "ok",
+          "samples": [
+            0.000727647,
+            0.000671302,
+            0.000696279,
+            0.000703199,
+            0.000672474
+          ],
+          "median": 0.000696279,
+          "avg": 0.0006941802,
+          "min": 0.000671302,
+          "max": 0.000727647
+        },
+        {
+          "scenario": "weights-4-mib",
+          "operation": "read-model",
+          "files": 2,
+          "threads": 1,
+          "backend": "onnx-light",
+          "status": "ok",
+          "samples": [
+            0.002440833,
+            0.002412279,
+            0.002407361,
+            0.002410245,
+            0.002422259
+          ],
+          "median": 0.002412279,
+          "avg": 0.0024185954,
+          "min": 0.002407361,
+          "max": 0.002440833
+        },
+        {
+          "scenario": "weights-4-mib",
+          "operation": "read-model",
+          "files": 2,
+          "threads": 4,
+          "backend": "onnx-light",
+          "status": "ok",
+          "samples": [
+            0.002793611,
+            0.002809982,
+            0.002772301,
+            0.002725234,
+            0.002760419
+          ],
+          "median": 0.002772301,
+          "avg": 0.0027723094,
+          "min": 0.002725234,
+          "max": 0.002809982
+        },
+        {
+          "scenario": "weights-4-mib",
+          "operation": "serialize",
+          "files": 0,
+          "threads": 1,
+          "backend": "onnx-light",
+          "status": "ok",
+          "samples": [
+            0.001825085,
+            0.000358779,
+            0.000358118,
+            0.000356866,
+            0.000387042
+          ],
+          "median": 0.000358779,
+          "avg": 0.000657178,
+          "min": 0.000356866,
+          "max": 0.001825085
+        },
+        {
+          "scenario": "weights-4-mib",
+          "operation": "shape-inference",
+          "files": 0,
+          "threads": 1,
+          "backend": "onnx-light",
+          "status": "ok",
+          "samples": [
+            0.002109635,
+            0.001899132,
+            0.001888073,
+            0.001888513,
+            0.001912106
+          ],
+          "median": 0.001899132,
+          "avg": 0.0019394918,
+          "min": 0.001888073,
+          "max": 0.002109635
+        },
+        {
+          "scenario": "weights-4-mib",
+          "operation": "write-model",
+          "files": 1,
+          "threads": 1,
+          "backend": "onnx-light",
+          "status": "ok",
+          "samples": [
+            0.00318978,
+            0.004045897,
+            0.003139206,
+            0.003374565,
+            0.003032287
+          ],
+          "median": 0.00318978,
+          "avg": 0.003356347,
+          "min": 0.003032287,
+          "max": 0.004045897
+        },
+        {
+          "scenario": "weights-4-mib",
+          "operation": "write-model",
+          "files": 1,
+          "threads": 4,
+          "backend": "onnx-light",
+          "status": "ok",
+          "samples": [
+            0.003845783,
+            0.003904714,
+            0.004286285,
+            0.004191218,
+            0.004015731
+          ],
+          "median": 0.004015731,
+          "avg": 0.0040487462,
+          "min": 0.003845783,
+          "max": 0.004286285
+        },
+        {
+          "scenario": "weights-4-mib",
+          "operation": "write-model",
+          "files": 2,
+          "threads": 1,
+          "backend": "onnx-light",
+          "status": "ok",
+          "samples": [
+            0.003074034,
+            0.00311474,
+            0.002764467,
+            0.002784394,
+            0.002831642
+          ],
+          "median": 0.002831642,
+          "avg": 0.0029138554,
+          "min": 0.002764467,
+          "max": 0.00311474
+        },
+        {
+          "scenario": "weights-4-mib",
+          "operation": "write-model",
+          "files": 2,
+          "threads": 4,
+          "backend": "onnx-light",
+          "status": "ok",
+          "samples": [
+            0.00366122,
+            0.003803174,
+            0.003786283,
+            0.004370122,
+            0.004021992
+          ],
+          "median": 0.003803174,
+          "avg": 0.0039285582,
+          "min": 0.00366122,
+          "max": 0.004370122
+        },
+        {
+          "scenario": "weights-16-mib",
+          "operation": "build-model",
+          "files": 0,
+          "threads": 1,
+          "backend": "onnx-light",
+          "status": "ok",
+          "samples": [
+            0.009964007,
+            0.010005364,
+            0.009990516,
+            0.009791876,
+            0.009918873
+          ],
+          "median": 0.009964007,
+          "avg": 0.0099341272,
+          "min": 0.009791876,
+          "max": 0.010005364
+        },
+        {
+          "scenario": "weights-16-mib",
+          "operation": "deserialize",
+          "files": 0,
+          "threads": 1,
+          "backend": "onnx-light",
+          "status": "ok",
+          "samples": [
+            0.000856577,
+            0.000845327,
+            0.000822725,
+            0.000806715,
+            0.000810191
+          ],
+          "median": 0.000822725,
+          "avg": 0.000828307,
+          "min": 0.000806715,
+          "max": 0.000856577
+        },
+        {
+          "scenario": "weights-16-mib",
+          "operation": "graph-annotations",
+          "files": 0,
+          "threads": 1,
+          "backend": "onnx-light",
+          "status": "ok",
+          "samples": [
+            0.008234149,
+            0.008259807,
+            0.008285887,
+            0.008252604,
+            0.008234821
+          ],
+          "median": 0.008252604,
+          "avg": 0.0082534536,
+          "min": 0.008234149,
+          "max": 0.008285887
+        },
+        {
+          "scenario": "weights-16-mib",
+          "operation": "metadata-read",
+          "files": 0,
+          "threads": 1,
+          "backend": "onnx-light",
+          "status": "ok",
+          "samples": [
+            3.006e-06,
+            3.126e-06,
+            2.515e-06,
+            2.504e-06,
+            3.046e-06
+          ],
+          "median": 3.006e-06,
+          "avg": 2.8394e-06,
+          "min": 2.504e-06,
+          "max": 3.126e-06
+        },
+        {
+          "scenario": "weights-16-mib",
+          "operation": "metadata-write",
+          "files": 0,
+          "threads": 1,
+          "backend": "onnx-light",
+          "status": "ok",
+          "samples": [
+            6.542e-06,
+            7.003e-06,
+            7.444e-06,
+            7.414e-06,
+            1.6881e-05
+          ],
+          "median": 7.414e-06,
+          "avg": 9.0568e-06,
+          "min": 6.542e-06,
+          "max": 1.6881e-05
+        },
+        {
+          "scenario": "weights-16-mib",
+          "operation": "optimize",
+          "files": 0,
+          "threads": 1,
+          "backend": "onnx-light",
+          "status": "ok",
+          "samples": [
+            0.014026415,
+            0.013895871,
+            0.013855767,
+            0.013807766,
+            0.01384676
+          ],
+          "median": 0.013855767,
+          "avg": 0.0138865158,
+          "min": 0.013807766,
+          "max": 0.014026415
+        },
+        {
+          "scenario": "weights-16-mib",
+          "operation": "read-model",
+          "files": 1,
+          "threads": 1,
+          "backend": "onnx-light",
+          "status": "ok",
+          "samples": [
+            0.002173795,
+            0.002119564,
+            0.002016401,
+            0.001985914,
+            0.001977339
+          ],
+          "median": 0.002016401,
+          "avg": 0.0020546026,
+          "min": 0.001977339,
+          "max": 0.002173795
+        },
+        {
+          "scenario": "weights-16-mib",
+          "operation": "read-model",
+          "files": 1,
+          "threads": 4,
+          "backend": "onnx-light",
+          "status": "ok",
+          "samples": [
+            0.001527029,
+            0.001437681,
+            0.001403806,
+            0.001455966,
+            0.001505601
+          ],
+          "median": 0.001455966,
+          "avg": 0.0014660166,
+          "min": 0.001403806,
+          "max": 0.001527029
+        },
+        {
+          "scenario": "weights-16-mib",
+          "operation": "read-model",
+          "files": 2,
+          "threads": 1,
+          "backend": "onnx-light",
+          "status": "ok",
+          "samples": [
+            0.003451789,
+            0.00344704,
+            0.003450797,
+            0.003370358,
+            0.003303883
+          ],
+          "median": 0.00344704,
+          "avg": 0.0034047734,
+          "min": 0.003303883,
+          "max": 0.003451789
+        },
+        {
+          "scenario": "weights-16-mib",
+          "operation": "read-model",
+          "files": 2,
+          "threads": 4,
+          "backend": "onnx-light",
+          "status": "ok",
+          "samples": [
+            0.002949793,
+            0.002967756,
+            0.002897825,
+            0.002952658,
+            0.002970421
+          ],
+          "median": 0.002952658,
+          "avg": 0.0029476906,
+          "min": 0.002897825,
+          "max": 0.002970421
+        },
+        {
+          "scenario": "weights-16-mib",
+          "operation": "serialize",
+          "files": 0,
+          "threads": 1,
+          "backend": "onnx-light",
+          "status": "ok",
+          "samples": [
+            0.009168352,
+            0.002169357,
+            0.001910615,
+            0.001893231,
+            0.001782365
+          ],
+          "median": 0.001910615,
+          "avg": 0.003384784,
+          "min": 0.001782365,
+          "max": 0.009168352
+        },
+        {
+          "scenario": "weights-16-mib",
+          "operation": "shape-inference",
+          "files": 0,
+          "threads": 1,
+          "backend": "onnx-light",
+          "status": "ok",
+          "samples": [
+            0.006843876,
+            0.006811616,
+            0.00681384,
+            0.006801768,
+            0.006819882
+          ],
+          "median": 0.00681384,
+          "avg": 0.0068181964,
+          "min": 0.006801768,
+          "max": 0.006843876
+        },
+        {
+          "scenario": "weights-16-mib",
+          "operation": "write-model",
+          "files": 1,
+          "threads": 1,
+          "backend": "onnx-light",
+          "status": "ok",
+          "samples": [
+            0.009336675,
+            0.009052326,
+            0.009161961,
+            0.009138096,
+            0.009166138
+          ],
+          "median": 0.009161961,
+          "avg": 0.0091710392,
+          "min": 0.009052326,
+          "max": 0.009336675
+        },
+        {
+          "scenario": "weights-16-mib",
+          "operation": "write-model",
+          "files": 1,
+          "threads": 4,
+          "backend": "onnx-light",
+          "status": "ok",
+          "samples": [
+            0.010221798,
+            0.010118574,
+            0.031053665,
+            0.010695411,
+            0.031247789
+          ],
+          "median": 0.010695411,
+          "avg": 0.018667447400000002,
+          "min": 0.010118574,
+          "max": 0.031247789
+        },
+        {
+          "scenario": "weights-16-mib",
+          "operation": "write-model",
+          "files": 2,
+          "threads": 1,
+          "backend": "onnx-light",
+          "status": "ok",
+          "samples": [
+            0.040052836,
+            0.043912273,
+            0.043030787,
+            0.008897346,
+            0.047553387
+          ],
+          "median": 0.043030787,
+          "avg": 0.0366893258,
+          "min": 0.008897346,
+          "max": 0.047553387
+        },
+        {
+          "scenario": "weights-16-mib",
+          "operation": "write-model",
+          "files": 2,
+          "threads": 4,
+          "backend": "onnx-light",
+          "status": "ok",
+          "samples": [
+            0.040169329,
+            0.044266727,
+            0.009325072,
+            0.029877984,
+            0.04403934
+          ],
+          "median": 0.040169329,
+          "avg": 0.0335356904,
+          "min": 0.009325072,
+          "max": 0.044266727
+        },
+        {
+          "scenario": "weights-16-mib",
+          "operation": "build-model",
+          "files": 0,
+          "threads": 1,
+          "backend": "onnx",
+          "status": "ok",
+          "samples": [
+            0.000887526,
+            0.000859935,
+            0.000822203,
+            0.000821613,
+            0.000811754
+          ],
+          "median": 0.000822203,
+          "avg": 0.0008406062,
+          "min": 0.000811754,
+          "max": 0.000887526
+        },
+        {
+          "scenario": "weights-16-mib",
+          "operation": "deserialize",
+          "files": 0,
+          "threads": 1,
+          "backend": "onnx",
+          "status": "ok",
+          "samples": [
+            0.001297209,
+            0.001173449,
+            0.001162869,
+            0.001336153,
+            0.001389121
+          ],
+          "median": 0.001297209,
+          "avg": 0.0012717602,
+          "min": 0.001162869,
+          "max": 0.001389121
+        },
+        {
+          "scenario": "weights-16-mib",
+          "operation": "graph-annotations",
+          "files": 0,
+          "threads": 1,
+          "backend": "onnx",
+          "status": "unsupported",
+          "reason": "No equivalent native ONNX API"
+        },
+        {
+          "scenario": "weights-16-mib",
+          "operation": "metadata-read",
+          "files": 0,
+          "threads": 1,
+          "backend": "onnx",
+          "status": "ok",
+          "samples": [
+            6.522e-06,
+            6.312e-06,
+            5.56e-06,
+            5.911e-06,
+            5.991e-06
+          ],
+          "median": 5.991e-06,
+          "avg": 6.0592e-06,
+          "min": 5.56e-06,
+          "max": 6.522e-06
+        },
+        {
+          "scenario": "weights-16-mib",
+          "operation": "metadata-write",
+          "files": 0,
+          "threads": 1,
+          "backend": "onnx",
+          "status": "ok",
+          "samples": [
+            1.5338e-05,
+            1.5028e-05,
+            1.5479e-05,
+            1.5339e-05,
+            1.4717e-05
+          ],
+          "median": 1.5338e-05,
+          "avg": 1.51802e-05,
+          "min": 1.4717e-05,
+          "max": 1.5479e-05
+        },
+        {
+          "scenario": "weights-16-mib",
+          "operation": "optimize",
+          "files": 0,
+          "threads": 1,
+          "backend": "onnx",
+          "status": "unsupported",
+          "reason": "No equivalent native ONNX API"
+        },
+        {
+          "scenario": "weights-16-mib",
+          "operation": "read-model",
+          "files": 1,
+          "threads": 1,
+          "backend": "onnx",
+          "status": "ok",
+          "samples": [
+            0.015438048,
+            0.015205173,
+            0.015242172,
+            0.015197189,
+            0.015118381
+          ],
+          "median": 0.015205173,
+          "avg": 0.0152401926,
+          "min": 0.015118381,
+          "max": 0.015438048
+        },
+        {
+          "scenario": "weights-16-mib",
+          "operation": "read-model",
+          "files": 1,
+          "threads": 4,
+          "backend": "onnx",
+          "status": "unsupported",
+          "reason": "ONNX reference adapter is sequential"
+        },
+        {
+          "scenario": "weights-16-mib",
+          "operation": "read-model",
+          "files": 2,
+          "threads": 1,
+          "backend": "onnx",
+          "status": "ok",
+          "samples": [
+            0.001545162,
+            0.001476885,
+            0.001481153,
+            0.001486873,
+            0.001386246
+          ],
+          "median": 0.001481153,
+          "avg": 0.0014752638000000002,
+          "min": 0.001386246,
+          "max": 0.001545162
+        },
+        {
+          "scenario": "weights-16-mib",
+          "operation": "read-model",
+          "files": 2,
+          "threads": 4,
+          "backend": "onnx",
+          "status": "unsupported",
+          "reason": "ONNX reference adapter is sequential"
+        },
+        {
+          "scenario": "weights-16-mib",
+          "operation": "serialize",
+          "files": 0,
+          "threads": 1,
+          "backend": "onnx",
+          "status": "ok",
+          "samples": [
+            0.001454313,
+            0.00141518,
+            0.001453972,
+            0.001351652,
+            0.001455746
+          ],
+          "median": 0.001453972,
+          "avg": 0.0014261726,
+          "min": 0.001351652,
+          "max": 0.001455746
+        },
+        {
+          "scenario": "weights-16-mib",
+          "operation": "shape-inference",
+          "files": 0,
+          "threads": 1,
+          "backend": "onnx",
+          "status": "ok",
+          "samples": [
+            0.000269984,
+            0.000279631,
+            0.000279962,
+            0.000269502,
+            0.00026791
+          ],
+          "median": 0.000269984,
+          "avg": 0.0002733978,
+          "min": 0.00026791,
+          "max": 0.000279962
+        },
+        {
+          "scenario": "weights-16-mib",
+          "operation": "write-model",
+          "files": 1,
+          "threads": 1,
+          "backend": "onnx",
+          "status": "ok",
+          "samples": [
+            0.016352323,
+            0.01614173,
+            0.016239813,
+            0.016252106,
+            0.016236317
+          ],
+          "median": 0.016239813,
+          "avg": 0.0162444578,
+          "min": 0.01614173,
+          "max": 0.016352323
+        },
+        {
+          "scenario": "weights-16-mib",
+          "operation": "write-model",
+          "files": 1,
+          "threads": 4,
+          "backend": "onnx",
+          "status": "unsupported",
+          "reason": "ONNX reference adapter is sequential"
+        },
+        {
+          "scenario": "weights-16-mib",
+          "operation": "write-model",
+          "files": 2,
+          "threads": 1,
+          "backend": "onnx",
+          "status": "ok",
+          "samples": [
+            0.008821385,
+            0.00880786,
+            0.008970564,
+            0.009877355,
+            0.008936049
+          ],
+          "median": 0.008936049,
+          "avg": 0.0090826426,
+          "min": 0.00880786,
+          "max": 0.009877355
+        },
+        {
+          "scenario": "weights-16-mib",
+          "operation": "write-model",
+          "files": 2,
+          "threads": 4,
+          "backend": "onnx",
+          "status": "unsupported",
+          "reason": "ONNX reference adapter is sequential"
+        },
+        {
+          "scenario": "weights-64-mib",
+          "operation": "build-model",
+          "files": 0,
+          "threads": 1,
+          "backend": "onnx",
+          "status": "ok",
+          "samples": [
+            0.030189576,
+            0.030473837,
+            0.030242305,
+            0.030185848,
+            0.03001518
+          ],
+          "median": 0.030189576,
+          "avg": 0.0302213492,
+          "min": 0.03001518,
+          "max": 0.030473837
+        },
+        {
+          "scenario": "weights-64-mib",
+          "operation": "deserialize",
+          "files": 0,
+          "threads": 1,
+          "backend": "onnx",
+          "status": "ok",
+          "samples": [
+            0.031300796,
+            0.030366602,
+            0.030919284,
+            0.007972669,
+            0.007933846
+          ],
+          "median": 0.030366602,
+          "avg": 0.0216986394,
+          "min": 0.007933846,
+          "max": 0.031300796
+        },
+        {
+          "scenario": "weights-64-mib",
+          "operation": "graph-annotations",
+          "files": 0,
+          "threads": 1,
+          "backend": "onnx",
+          "status": "unsupported",
+          "reason": "No equivalent native ONNX API"
+        },
+        {
+          "scenario": "weights-64-mib",
+          "operation": "metadata-read",
+          "files": 0,
+          "threads": 1,
+          "backend": "onnx",
+          "status": "ok",
+          "samples": [
+            8.245e-06,
+            8.536e-06,
+            8.667e-06,
+            7.935e-06,
+            1.2974e-05
+          ],
+          "median": 8.536e-06,
+          "avg": 9.271399999999999e-06,
+          "min": 7.935e-06,
+          "max": 1.2974e-05
+        },
+        {
+          "scenario": "weights-64-mib",
+          "operation": "metadata-write",
+          "files": 0,
+          "threads": 1,
+          "backend": "onnx",
+          "status": "ok",
+          "samples": [
+            2.3785e-05,
+            2.6269e-05,
+            2.5818e-05,
+            2.4305e-05,
+            2.3885e-05
+          ],
+          "median": 2.4305e-05,
+          "avg": 2.48124e-05,
+          "min": 2.3785e-05,
+          "max": 2.6269e-05
+        },
+        {
+          "scenario": "weights-64-mib",
+          "operation": "optimize",
+          "files": 0,
+          "threads": 1,
+          "backend": "onnx",
+          "status": "unsupported",
+          "reason": "No equivalent native ONNX API"
+        },
+        {
+          "scenario": "weights-64-mib",
+          "operation": "read-model",
+          "files": 1,
+          "threads": 1,
+          "backend": "onnx",
+          "status": "ok",
+          "samples": [
+            0.021786809,
+            0.02148166,
+            0.021038493,
+            0.021202029,
+            0.021263253
+          ],
+          "median": 0.021263253,
+          "avg": 0.0213544488,
+          "min": 0.021038493,
+          "max": 0.021786809
+        },
+        {
+          "scenario": "weights-64-mib",
+          "operation": "read-model",
+          "files": 1,
+          "threads": 4,
+          "backend": "onnx",
+          "status": "unsupported",
+          "reason": "ONNX reference adapter is sequential"
+        },
+        {
+          "scenario": "weights-64-mib",
+          "operation": "read-model",
+          "files": 2,
+          "threads": 1,
+          "backend": "onnx",
+          "status": "ok",
+          "samples": [
+            0.008435182,
+            0.008483653,
+            0.00854131,
+            0.008682895,
+            0.008634534
+          ],
+          "median": 0.00854131,
+          "avg": 0.0085555148,
+          "min": 0.008435182,
+          "max": 0.008682895
+        },
+        {
+          "scenario": "weights-64-mib",
+          "operation": "read-model",
+          "files": 2,
+          "threads": 4,
+          "backend": "onnx",
+          "status": "unsupported",
+          "reason": "ONNX reference adapter is sequential"
+        },
+        {
+          "scenario": "weights-64-mib",
+          "operation": "serialize",
+          "files": 0,
+          "threads": 1,
+          "backend": "onnx",
+          "status": "ok",
+          "samples": [
+            0.009971778,
+            0.00996198,
+            0.009989423,
+            0.009918621,
+            0.010077126
+          ],
+          "median": 0.009971778,
+          "avg": 0.009983785600000001,
+          "min": 0.009918621,
+          "max": 0.010077126
+        },
+        {
+          "scenario": "weights-64-mib",
+          "operation": "shape-inference",
+          "files": 0,
+          "threads": 1,
+          "backend": "onnx",
+          "status": "ok",
+          "samples": [
+            0.000316951,
+            0.000297235,
+            0.000292937,
+            0.000291143,
+            0.000291013
+          ],
+          "median": 0.000292937,
+          "avg": 0.00029785580000000003,
+          "min": 0.000291013,
+          "max": 0.000316951
+        },
+        {
+          "scenario": "weights-64-mib",
+          "operation": "write-model",
+          "files": 1,
+          "threads": 1,
+          "backend": "onnx",
+          "status": "ok",
+          "samples": [
+            0.062506964,
+            0.066653973,
+            0.101626669,
+            0.131799903,
+            0.114403246
+          ],
+          "median": 0.101626669,
+          "avg": 0.095398151,
+          "min": 0.062506964,
+          "max": 0.131799903
+        },
+        {
+          "scenario": "weights-64-mib",
+          "operation": "write-model",
+          "files": 1,
+          "threads": 4,
+          "backend": "onnx",
+          "status": "unsupported",
+          "reason": "ONNX reference adapter is sequential"
+        },
+        {
+          "scenario": "weights-64-mib",
+          "operation": "write-model",
+          "files": 2,
+          "threads": 1,
+          "backend": "onnx",
+          "status": "ok",
+          "samples": [
+            0.172140928,
+            0.118597434,
+            0.119051972,
+            0.135369687,
+            0.180823283
+          ],
+          "median": 0.135369687,
+          "avg": 0.1451966608,
+          "min": 0.118597434,
+          "max": 0.180823283
+        },
+        {
+          "scenario": "weights-64-mib",
+          "operation": "write-model",
+          "files": 2,
+          "threads": 4,
+          "backend": "onnx",
+          "status": "unsupported",
+          "reason": "ONNX reference adapter is sequential"
+        },
+        {
+          "scenario": "weights-64-mib",
+          "operation": "build-model",
+          "files": 0,
+          "threads": 1,
+          "backend": "onnx-light",
+          "status": "ok",
+          "samples": [
+            0.035046676,
+            0.035303916,
+            0.035171138,
+            0.035180006,
+            0.035243584
+          ],
+          "median": 0.035180006,
+          "avg": 0.035189064,
+          "min": 0.035046676,
+          "max": 0.035303916
+        },
+        {
+          "scenario": "weights-64-mib",
+          "operation": "deserialize",
+          "files": 0,
+          "threads": 1,
+          "backend": "onnx-light",
+          "status": "ok",
+          "samples": [
+            0.005939234,
+            0.005919427,
+            0.005922302,
+            0.00597995,
+            0.005893929
+          ],
+          "median": 0.005922302,
+          "avg": 0.0059309684,
+          "min": 0.005893929,
+          "max": 0.00597995
+        },
+        {
+          "scenario": "weights-64-mib",
+          "operation": "graph-annotations",
+          "files": 0,
+          "threads": 1,
+          "backend": "onnx-light",
+          "status": "ok",
+          "samples": [
+            0.028062091,
+            0.028000045,
+            0.027996839,
+            0.027968527,
+            0.028062131
+          ],
+          "median": 0.028000045,
+          "avg": 0.0280179266,
+          "min": 0.027968527,
+          "max": 0.028062131
+        },
+        {
+          "scenario": "weights-64-mib",
+          "operation": "metadata-read",
+          "files": 0,
+          "threads": 1,
+          "backend": "onnx-light",
+          "status": "ok",
+          "samples": [
+            7.795e-06,
+            4.929e-06,
+            5.07e-06,
+            5.009e-06,
+            4.529e-06
+          ],
+          "median": 5.009e-06,
+          "avg": 5.4664e-06,
+          "min": 4.529e-06,
+          "max": 7.795e-06
+        },
+        {
+          "scenario": "weights-64-mib",
+          "operation": "metadata-write",
+          "files": 0,
+          "threads": 1,
+          "backend": "onnx-light",
+          "status": "ok",
+          "samples": [
+            1.0961e-05,
+            1.1712e-05,
+            1.069e-05,
+            1.1712e-05,
+            1.8534e-05
+          ],
+          "median": 1.1712e-05,
+          "avg": 1.27218e-05,
+          "min": 1.069e-05,
+          "max": 1.8534e-05
+        },
+        {
+          "scenario": "weights-64-mib",
+          "operation": "optimize",
+          "files": 0,
+          "threads": 1,
+          "backend": "onnx-light",
+          "status": "ok",
+          "samples": [
+            0.033930493,
+            0.034075063,
+            0.034029297,
+            0.03385373,
+            0.034017345
+          ],
+          "median": 0.034017345,
+          "avg": 0.0339811856,
+          "min": 0.03385373,
+          "max": 0.034075063
+        },
+        {
+          "scenario": "weights-64-mib",
+          "operation": "read-model",
+          "files": 1,
+          "threads": 1,
+          "backend": "onnx-light",
+          "status": "ok",
+          "samples": [
+            0.010907336,
+            0.010546192,
+            0.010340368,
+            0.010235412,
+            0.010174048
+          ],
+          "median": 0.010340368,
+          "avg": 0.0104406712,
+          "min": 0.010174048,
+          "max": 0.010907336
+        },
+        {
+          "scenario": "weights-64-mib",
+          "operation": "read-model",
+          "files": 1,
+          "threads": 4,
+          "backend": "onnx-light",
+          "status": "ok",
+          "samples": [
+            0.006488486,
+            0.006298448,
+            0.005940887,
+            0.006280361,
+            0.006147844
+          ],
+          "median": 0.006280361,
+          "avg": 0.0062312052,
+          "min": 0.005940887,
+          "max": 0.006488486
+        },
+        {
+          "scenario": "weights-64-mib",
+          "operation": "read-model",
+          "files": 2,
+          "threads": 1,
+          "backend": "onnx-light",
+          "status": "ok",
+          "samples": [
+            0.008804381,
+            0.007182614,
+            0.007137029,
+            0.007077028,
+            0.007906606
+          ],
+          "median": 0.007182614,
+          "avg": 0.0076215316,
+          "min": 0.007077028,
+          "max": 0.008804381
+        },
+        {
+          "scenario": "weights-64-mib",
+          "operation": "read-model",
+          "files": 2,
+          "threads": 4,
+          "backend": "onnx-light",
+          "status": "ok",
+          "samples": [
+            0.005745683,
+            0.0055835,
+            0.005299549,
+            0.004923749,
+            0.004901267
+          ],
+          "median": 0.005299549,
+          "avg": 0.0052907496,
+          "min": 0.004901267,
+          "max": 0.005745683
+        },
+        {
+          "scenario": "weights-64-mib",
+          "operation": "serialize",
+          "files": 0,
+          "threads": 1,
+          "backend": "onnx-light",
+          "status": "ok",
+          "samples": [
+            0.032586586,
+            0.031986765,
+            0.032387824,
+            0.032098915,
+            0.032677845
+          ],
+          "median": 0.032387824,
+          "avg": 0.032347587,
+          "min": 0.031986765,
+          "max": 0.032677845
+        },
+        {
+          "scenario": "weights-64-mib",
+          "operation": "shape-inference",
+          "files": 0,
+          "threads": 1,
+          "backend": "onnx-light",
+          "status": "ok",
+          "samples": [
+            0.026576489,
+            0.026649435,
+            0.026637893,
+            0.026606815,
+            0.026512239
+          ],
+          "median": 0.026606815,
+          "avg": 0.0265965742,
+          "min": 0.026512239,
+          "max": 0.026649435
+        },
+        {
+          "scenario": "weights-64-mib",
+          "operation": "write-model",
+          "files": 1,
+          "threads": 1,
+          "backend": "onnx-light",
+          "status": "ok",
+          "samples": [
+            0.032888608,
+            0.093279955,
+            0.190804521,
+            0.127560381,
+            0.143432131
+          ],
+          "median": 0.127560381,
+          "avg": 0.1175931192,
+          "min": 0.032888608,
+          "max": 0.190804521
+        },
+        {
+          "scenario": "weights-64-mib",
+          "operation": "write-model",
+          "files": 1,
+          "threads": 4,
+          "backend": "onnx-light",
+          "status": "ok",
+          "samples": [
+            0.183543809,
+            0.142278939,
+            0.124926091,
+            0.142814622,
+            0.19002199
+          ],
+          "median": 0.142814622,
+          "avg": 0.1567170902,
+          "min": 0.124926091,
+          "max": 0.19002199
+        },
+        {
+          "scenario": "weights-64-mib",
+          "operation": "write-model",
+          "files": 2,
+          "threads": 1,
+          "backend": "onnx-light",
+          "status": "ok",
+          "samples": [
+            0.134754604,
+            0.127799867,
+            0.189933515,
+            0.127861813,
+            0.145037587
+          ],
+          "median": 0.134754604,
+          "avg": 0.1450774772,
+          "min": 0.127799867,
+          "max": 0.189933515
+        },
+        {
+          "scenario": "weights-64-mib",
+          "operation": "write-model",
+          "files": 2,
+          "threads": 4,
+          "backend": "onnx-light",
+          "status": "ok",
+          "samples": [
+            0.181667578,
+            0.127126931,
+            0.143787124,
+            0.128892207,
+            0.191424467
+          ],
+          "median": 0.143787124,
+          "avg": 0.15457966139999998,
+          "min": 0.127126931,
+          "max": 0.191424467
+        },
+        {
+          "scenario": "weights-256-mib",
+          "operation": "build-model",
+          "files": 0,
+          "threads": 1,
+          "backend": "onnx-light",
+          "status": "ok",
+          "samples": [
+            0.133416325,
+            0.132133051,
+            0.139659929,
+            0.143223089,
+            0.133801765
+          ],
+          "median": 0.133801765,
+          "avg": 0.1364468318,
+          "min": 0.132133051,
+          "max": 0.143223089
+        },
+        {
+          "scenario": "weights-256-mib",
+          "operation": "deserialize",
+          "files": 0,
+          "threads": 1,
+          "backend": "onnx-light",
+          "status": "ok",
+          "samples": [
+            0.026107136,
+            0.025990798,
+            0.025883789,
+            0.02600262,
+            0.025842872
+          ],
+          "median": 0.025990798,
+          "avg": 0.025965443,
+          "min": 0.025842872,
+          "max": 0.026107136
+        },
+        {
+          "scenario": "weights-256-mib",
+          "operation": "graph-annotations",
+          "files": 0,
+          "threads": 1,
+          "backend": "onnx-light",
+          "status": "ok",
+          "samples": [
+            0.106690194,
+            0.106768751,
+            0.106758051,
+            0.107114186,
+            0.106991086
+          ],
+          "median": 0.106768751,
+          "avg": 0.1068644536,
+          "min": 0.106690194,
+          "max": 0.107114186
+        },
+        {
+          "scenario": "weights-256-mib",
+          "operation": "metadata-read",
+          "files": 0,
+          "threads": 1,
+          "backend": "onnx-light",
+          "status": "ok",
+          "samples": [
+            7.524e-06,
+            5.43e-06,
+            5.32e-06,
+            5.239e-06,
+            4.659e-06
+          ],
+          "median": 5.32e-06,
+          "avg": 5.6344e-06,
+          "min": 4.659e-06,
+          "max": 7.524e-06
+        },
+        {
+          "scenario": "weights-256-mib",
+          "operation": "metadata-write",
+          "files": 0,
+          "threads": 1,
+          "backend": "onnx-light",
+          "status": "ok",
+          "samples": [
+            1.2914e-05,
+            1.2624e-05,
+            1.4397e-05,
+            1.6201e-05,
+            2.5388e-05
+          ],
+          "median": 1.4397e-05,
+          "avg": 1.63048e-05,
+          "min": 1.2624e-05,
+          "max": 2.5388e-05
+        },
+        {
+          "scenario": "weights-256-mib",
+          "operation": "optimize",
+          "files": 0,
+          "threads": 1,
+          "backend": "onnx-light",
+          "status": "ok",
+          "samples": [
+            0.112602099,
+            0.113707161,
+            0.112820636,
+            0.112601346,
+            0.113003657
+          ],
+          "median": 0.112820636,
+          "avg": 0.1129469798,
+          "min": 0.112601346,
+          "max": 0.113707161
+        },
+        {
+          "scenario": "weights-256-mib",
+          "operation": "read-model",
+          "files": 1,
+          "threads": 1,
+          "backend": "onnx-light",
+          "status": "ok",
+          "samples": [
+            0.041753628,
+            0.041845961,
+            0.041714445,
+            0.041477352,
+            0.041576167
+          ],
+          "median": 0.041714445,
+          "avg": 0.0416735106,
+          "min": 0.041477352,
+          "max": 0.041845961
+        },
+        {
+          "scenario": "weights-256-mib",
+          "operation": "read-model",
+          "files": 1,
+          "threads": 4,
+          "backend": "onnx-light",
+          "status": "ok",
+          "samples": [
+            0.025610381,
+            0.03855371,
+            0.024735056,
+            0.024753381,
+            0.02455449
+          ],
+          "median": 0.024753381,
+          "avg": 0.0276414036,
+          "min": 0.02455449,
+          "max": 0.03855371
+        },
+        {
+          "scenario": "weights-256-mib",
+          "operation": "read-model",
+          "files": 2,
+          "threads": 1,
+          "backend": "onnx-light",
+          "status": "ok",
+          "samples": [
+            0.029494661,
+            0.02943544,
+            0.029390175,
+            0.02936012,
+            0.029165346
+          ],
+          "median": 0.029390175,
+          "avg": 0.0293691484,
+          "min": 0.029165346,
+          "max": 0.029494661
+        },
+        {
+          "scenario": "weights-256-mib",
+          "operation": "read-model",
+          "files": 2,
+          "threads": 4,
+          "backend": "onnx-light",
+          "status": "ok",
+          "samples": [
+            0.017549556,
+            0.017735984,
+            0.017585362,
+            0.017564894,
+            0.017209532
+          ],
+          "median": 0.017564894,
+          "avg": 0.0175290656,
+          "min": 0.017209532,
+          "max": 0.017735984
+        },
+        {
+          "scenario": "weights-256-mib",
+          "operation": "serialize",
+          "files": 0,
+          "threads": 1,
+          "backend": "onnx-light",
+          "status": "ok",
+          "samples": [
+            0.130835489,
+            0.129280036,
+            0.131502193,
+            0.128557407,
+            0.130712479
+          ],
+          "median": 0.130712479,
+          "avg": 0.1301775208,
+          "min": 0.128557407,
+          "max": 0.131502193
+        },
+        {
+          "scenario": "weights-256-mib",
+          "operation": "shape-inference",
+          "files": 0,
+          "threads": 1,
+          "backend": "onnx-light",
+          "status": "ok",
+          "samples": [
+            0.105297054,
+            0.105193812,
+            0.105584981,
+            0.105213959,
+            0.105355233
+          ],
+          "median": 0.105297054,
+          "avg": 0.1053290078,
+          "min": 0.105193812,
+          "max": 0.105584981
+        },
+        {
+          "scenario": "weights-256-mib",
+          "operation": "write-model",
+          "files": 1,
+          "threads": 1,
+          "backend": "onnx-light",
+          "status": "ok",
+          "samples": [
+            0.563723144,
+            0.596580453,
+            0.602325392,
+            0.594385085,
+            0.596068302
+          ],
+          "median": 0.596068302,
+          "avg": 0.5906164752,
+          "min": 0.563723144,
+          "max": 0.602325392
+        },
+        {
+          "scenario": "weights-256-mib",
+          "operation": "write-model",
+          "files": 1,
+          "threads": 4,
+          "backend": "onnx-light",
+          "status": "ok",
+          "samples": [
+            0.571469796,
+            0.593496078,
+            0.593895344,
+            0.610484544,
+            0.59544653
+          ],
+          "median": 0.593895344,
+          "avg": 0.5929584584,
+          "min": 0.571469796,
+          "max": 0.610484544
+        },
+        {
+          "scenario": "weights-256-mib",
+          "operation": "write-model",
+          "files": 2,
+          "threads": 1,
+          "backend": "onnx-light",
+          "status": "ok",
+          "samples": [
+            0.571448046,
+            0.596097716,
+            0.595333366,
+            0.596519613,
+            0.596950987
+          ],
+          "median": 0.596097716,
+          "avg": 0.5912699456,
+          "min": 0.571448046,
+          "max": 0.596950987
+        },
+        {
+          "scenario": "weights-256-mib",
+          "operation": "write-model",
+          "files": 2,
+          "threads": 4,
+          "backend": "onnx-light",
+          "status": "ok",
+          "samples": [
+            0.571071334,
+            0.597999555,
+            0.598701465,
+            0.593588541,
+            0.595530616
+          ],
+          "median": 0.595530616,
+          "avg": 0.5913783022,
+          "min": 0.571071334,
+          "max": 0.598701465
+        },
+        {
+          "scenario": "weights-256-mib",
+          "operation": "build-model",
+          "files": 0,
+          "threads": 1,
+          "backend": "onnx",
+          "status": "ok",
+          "samples": [
+            0.121108214,
+            0.126794722,
+            0.125343675,
+            0.124003765,
+            0.120511301
+          ],
+          "median": 0.124003765,
+          "avg": 0.1235523354,
+          "min": 0.120511301,
+          "max": 0.126794722
+        },
+        {
+          "scenario": "weights-256-mib",
+          "operation": "deserialize",
+          "files": 0,
+          "threads": 1,
+          "backend": "onnx",
+          "status": "ok",
+          "samples": [
+            0.11971916,
+            0.121676473,
+            0.119976811,
+            0.031415101,
+            0.031304726
+          ],
+          "median": 0.11971916,
+          "avg": 0.0848184542,
+          "min": 0.031304726,
+          "max": 0.121676473
+        },
+        {
+          "scenario": "weights-256-mib",
+          "operation": "graph-annotations",
+          "files": 0,
+          "threads": 1,
+          "backend": "onnx",
+          "status": "unsupported",
+          "reason": "No equivalent native ONNX API"
+        },
+        {
+          "scenario": "weights-256-mib",
+          "operation": "metadata-read",
+          "files": 0,
+          "threads": 1,
+          "backend": "onnx",
+          "status": "ok",
+          "samples": [
+            8.085e-06,
+            8.957e-06,
+            8.466e-06,
+            8.506e-06,
+            8.235e-06
+          ],
+          "median": 8.466e-06,
+          "avg": 8.4498e-06,
+          "min": 8.085e-06,
+          "max": 8.957e-06
+        },
+        {
+          "scenario": "weights-256-mib",
+          "operation": "metadata-write",
+          "files": 0,
+          "threads": 1,
+          "backend": "onnx",
+          "status": "ok",
+          "samples": [
+            2.3524e-05,
+            2.4375e-05,
+            2.5207e-05,
+            2.3854e-05,
+            2.2773e-05
+          ],
+          "median": 2.3854e-05,
+          "avg": 2.39466e-05,
+          "min": 2.2773e-05,
+          "max": 2.5207e-05
+        },
+        {
+          "scenario": "weights-256-mib",
+          "operation": "optimize",
+          "files": 0,
+          "threads": 1,
+          "backend": "onnx",
+          "status": "unsupported",
+          "reason": "No equivalent native ONNX API"
+        },
+        {
+          "scenario": "weights-256-mib",
+          "operation": "read-model",
+          "files": 1,
+          "threads": 1,
+          "backend": "onnx",
+          "status": "ok",
+          "samples": [
+            0.075188251,
+            0.075359381,
+            0.074585376,
+            0.074777814,
+            0.075310348
+          ],
+          "median": 0.075188251,
+          "avg": 0.075044234,
+          "min": 0.074585376,
+          "max": 0.075359381
+        },
+        {
+          "scenario": "weights-256-mib",
+          "operation": "read-model",
+          "files": 1,
+          "threads": 4,
+          "backend": "onnx",
+          "status": "unsupported",
+          "reason": "ONNX reference adapter is sequential"
+        },
+        {
+          "scenario": "weights-256-mib",
+          "operation": "read-model",
+          "files": 2,
+          "threads": 1,
+          "backend": "onnx",
+          "status": "ok",
+          "samples": [
+            0.033578552,
+            0.033212489,
+            0.030858235,
+            0.033726638,
+            0.033323776
+          ],
+          "median": 0.033323776,
+          "avg": 0.032939938,
+          "min": 0.030858235,
+          "max": 0.033726638
+        },
+        {
+          "scenario": "weights-256-mib",
+          "operation": "read-model",
+          "files": 2,
+          "threads": 4,
+          "backend": "onnx",
+          "status": "unsupported",
+          "reason": "ONNX reference adapter is sequential"
+        },
+        {
+          "scenario": "weights-256-mib",
+          "operation": "serialize",
+          "files": 0,
+          "threads": 1,
+          "backend": "onnx",
+          "status": "ok",
+          "samples": [
+            0.039169035,
+            0.039367576,
+            0.038896525,
+            0.039592694,
+            0.039399183
+          ],
+          "median": 0.039367576,
+          "avg": 0.0392850026,
+          "min": 0.038896525,
+          "max": 0.039592694
+        },
+        {
+          "scenario": "weights-256-mib",
+          "operation": "shape-inference",
+          "files": 0,
+          "threads": 1,
+          "backend": "onnx",
+          "status": "ok",
+          "samples": [
+            0.0003,
+            0.000291974,
+            0.000304719,
+            0.000290923,
+            0.000293989
+          ],
+          "median": 0.000293989,
+          "avg": 0.000296321,
+          "min": 0.000290923,
+          "max": 0.000304719
+        },
+        {
+          "scenario": "weights-256-mib",
+          "operation": "write-model",
+          "files": 1,
+          "threads": 1,
+          "backend": "onnx",
+          "status": "ok",
+          "samples": [
+            0.527257451,
+            0.54482079,
+            0.545504669,
+            0.550485344,
+            0.54368236
+          ],
+          "median": 0.54482079,
+          "avg": 0.5423501228000001,
+          "min": 0.527257451,
+          "max": 0.550485344
+        },
+        {
+          "scenario": "weights-256-mib",
+          "operation": "write-model",
+          "files": 1,
+          "threads": 4,
+          "backend": "onnx",
+          "status": "unsupported",
+          "reason": "ONNX reference adapter is sequential"
+        },
+        {
+          "scenario": "weights-256-mib",
+          "operation": "write-model",
+          "files": 2,
+          "threads": 1,
+          "backend": "onnx",
+          "status": "ok",
+          "samples": [
+            0.531273402,
+            0.561296903,
+            0.559834632,
+            0.561066731,
+            0.580115498
+          ],
+          "median": 0.561066731,
+          "avg": 0.5587174332,
+          "min": 0.531273402,
+          "max": 0.580115498
+        },
+        {
+          "scenario": "weights-256-mib",
+          "operation": "write-model",
+          "files": 2,
+          "threads": 4,
+          "backend": "onnx",
+          "status": "unsupported",
+          "reason": "ONNX reference adapter is sequential"
+        },
+        {
+          "scenario": "weights-640-mib",
+          "operation": "build-model",
+          "files": 0,
+          "threads": 1,
+          "backend": "onnx",
+          "status": "ok",
+          "samples": [
+            0.302289237,
+            0.313023226,
+            0.304676251,
+            0.308859247,
+            0.30757499
+          ],
+          "median": 0.30757499,
+          "avg": 0.3072845902,
+          "min": 0.302289237,
+          "max": 0.313023226
+        },
+        {
+          "scenario": "weights-640-mib",
+          "operation": "deserialize",
+          "files": 0,
+          "threads": 1,
+          "backend": "onnx",
+          "status": "ok",
+          "samples": [
+            0.313910188,
+            0.3167559,
+            0.309784892,
+            0.092254664,
+            0.092285441
+          ],
+          "median": 0.309784892,
+          "avg": 0.224998217,
+          "min": 0.092254664,
+          "max": 0.3167559
+        },
+        {
+          "scenario": "weights-640-mib",
+          "operation": "graph-annotations",
+          "files": 0,
+          "threads": 1,
+          "backend": "onnx",
+          "status": "unsupported",
+          "reason": "No equivalent native ONNX API"
+        },
+        {
+          "scenario": "weights-640-mib",
+          "operation": "metadata-read",
+          "files": 0,
+          "threads": 1,
+          "backend": "onnx",
+          "status": "ok",
+          "samples": [
+            8.516e-06,
+            9.317e-06,
+            9.528e-06,
+            8.917e-06,
+            8.786e-06
+          ],
+          "median": 8.917e-06,
+          "avg": 9.0128e-06,
+          "min": 8.516e-06,
+          "max": 9.528e-06
+        },
+        {
+          "scenario": "weights-640-mib",
+          "operation": "metadata-write",
+          "files": 0,
+          "threads": 1,
+          "backend": "onnx",
+          "status": "ok",
+          "samples": [
+            2.4085e-05,
+            2.4326e-05,
+            2.4656e-05,
+            2.2803e-05,
+            2.4495e-05
+          ],
+          "median": 2.4326e-05,
+          "avg": 2.4072999999999998e-05,
+          "min": 2.2803e-05,
+          "max": 2.4656e-05
+        },
+        {
+          "scenario": "weights-640-mib",
+          "operation": "optimize",
+          "files": 0,
+          "threads": 1,
+          "backend": "onnx",
+          "status": "unsupported",
+          "reason": "No equivalent native ONNX API"
+        },
+        {
+          "scenario": "weights-640-mib",
+          "operation": "read-model",
+          "files": 1,
+          "threads": 1,
+          "backend": "onnx",
+          "status": "ok",
+          "samples": [
+            0.21234757,
+            0.212138381,
+            0.212685862,
+            0.212714345,
+            0.211679534
+          ],
+          "median": 0.21234757,
+          "avg": 0.2123131384,
+          "min": 0.211679534,
+          "max": 0.212714345
+        },
+        {
+          "scenario": "weights-640-mib",
+          "operation": "read-model",
+          "files": 1,
+          "threads": 4,
+          "backend": "onnx",
+          "status": "unsupported",
+          "reason": "ONNX reference adapter is sequential"
+        },
+        {
+          "scenario": "weights-640-mib",
+          "operation": "read-model",
+          "files": 2,
+          "threads": 1,
+          "backend": "onnx",
+          "status": "ok",
+          "samples": [
+            0.088327941,
+            0.087947852,
+            0.087858716,
+            0.087975593,
+            0.088289449
+          ],
+          "median": 0.087975593,
+          "avg": 0.0880799102,
+          "min": 0.087858716,
+          "max": 0.088327941
+        },
+        {
+          "scenario": "weights-640-mib",
+          "operation": "read-model",
+          "files": 2,
+          "threads": 4,
+          "backend": "onnx",
+          "status": "unsupported",
+          "reason": "ONNX reference adapter is sequential"
+        },
+        {
+          "scenario": "weights-640-mib",
+          "operation": "serialize",
+          "files": 0,
+          "threads": 1,
+          "backend": "onnx",
+          "status": "ok",
+          "samples": [
+            0.105701118,
+            0.098478024,
+            0.103357066,
+            0.104623448,
+            0.104466164
+          ],
+          "median": 0.104466164,
+          "avg": 0.103325164,
+          "min": 0.098478024,
+          "max": 0.105701118
+        },
+        {
+          "scenario": "weights-640-mib",
+          "operation": "shape-inference",
+          "files": 0,
+          "threads": 1,
+          "backend": "onnx",
+          "status": "ok",
+          "samples": [
+            0.000299028,
+            0.000310449,
+            0.000328874,
+            0.000296073,
+            0.000299037
+          ],
+          "median": 0.000299037,
+          "avg": 0.0003066922,
+          "min": 0.000296073,
+          "max": 0.000328874
+        },
+        {
+          "scenario": "weights-640-mib",
+          "operation": "write-model",
+          "files": 1,
+          "threads": 1,
+          "backend": "onnx",
+          "status": "ok",
+          "samples": [
+            1.769399203,
+            1.760020813,
+            1.759404849,
+            1.78158271,
+            1.754883629
+          ],
+          "median": 1.760020813,
+          "avg": 1.7650582408,
+          "min": 1.754883629,
+          "max": 1.78158271
+        },
+        {
+          "scenario": "weights-640-mib",
+          "operation": "write-model",
+          "files": 1,
+          "threads": 4,
+          "backend": "onnx",
+          "status": "unsupported",
+          "reason": "ONNX reference adapter is sequential"
+        },
+        {
+          "scenario": "weights-640-mib",
+          "operation": "write-model",
+          "files": 2,
+          "threads": 1,
+          "backend": "onnx",
+          "status": "ok",
+          "samples": [
+            1.476286788,
+            1.508498962,
+            1.520441085,
+            1.499426661,
+            1.519466069
+          ],
+          "median": 1.508498962,
+          "avg": 1.504823913,
+          "min": 1.476286788,
+          "max": 1.520441085
+        },
+        {
+          "scenario": "weights-640-mib",
+          "operation": "write-model",
+          "files": 2,
+          "threads": 4,
+          "backend": "onnx",
+          "status": "unsupported",
+          "reason": "ONNX reference adapter is sequential"
+        },
+        {
+          "scenario": "weights-640-mib",
+          "operation": "build-model",
+          "files": 0,
+          "threads": 1,
+          "backend": "onnx-light",
+          "status": "ok",
+          "samples": [
+            0.324118936,
+            0.320220451,
+            0.323034572,
+            0.32571851,
+            0.323390396
+          ],
+          "median": 0.323390396,
+          "avg": 0.32329657300000003,
+          "min": 0.320220451,
+          "max": 0.32571851
+        },
+        {
+          "scenario": "weights-640-mib",
+          "operation": "deserialize",
+          "files": 0,
+          "threads": 1,
+          "backend": "onnx-light",
+          "status": "ok",
+          "samples": [
+            0.054671081,
+            0.054508218,
+            0.054342267,
+            0.054323582,
+            0.054379426
+          ],
+          "median": 0.054379426,
+          "avg": 0.0544449148,
+          "min": 0.054323582,
+          "max": 0.054671081
+        },
+        {
+          "scenario": "weights-640-mib",
+          "operation": "graph-annotations",
+          "files": 0,
+          "threads": 1,
+          "backend": "onnx-light",
+          "status": "ok",
+          "samples": [
+            0.264906679,
+            0.264096949,
+            0.264160376,
+            0.265466123,
+            0.265800698
+          ],
+          "median": 0.264906679,
+          "avg": 0.264886165,
+          "min": 0.264096949,
+          "max": 0.265800698
+        },
+        {
+          "scenario": "weights-640-mib",
+          "operation": "metadata-read",
+          "files": 0,
+          "threads": 1,
+          "backend": "onnx-light",
+          "status": "ok",
+          "samples": [
+            8.135e-06,
+            8.436e-06,
+            8.607e-06,
+            8.175e-06,
+            8.196e-06
+          ],
+          "median": 8.196e-06,
+          "avg": 8.3098e-06,
+          "min": 8.135e-06,
+          "max": 8.607e-06
+        },
+        {
+          "scenario": "weights-640-mib",
+          "operation": "metadata-write",
+          "files": 0,
+          "threads": 1,
+          "backend": "onnx-light",
+          "status": "ok",
+          "samples": [
+            2.5137e-05,
+            2.3133e-05,
+            2.4726e-05,
+            2.5648e-05,
+            3.3162e-05
+          ],
+          "median": 2.5137e-05,
+          "avg": 2.63612e-05,
+          "min": 2.3133e-05,
+          "max": 3.3162e-05
+        },
+        {
+          "scenario": "weights-640-mib",
+          "operation": "optimize",
+          "files": 0,
+          "threads": 1,
+          "backend": "onnx-light",
+          "status": "ok",
+          "samples": [
+            0.270067279,
+            0.270294934,
+            0.272028398,
+            0.274385899,
+            0.270555298
+          ],
+          "median": 0.270555298,
+          "avg": 0.2714663616,
+          "min": 0.270067279,
+          "max": 0.274385899
+        },
+        {
+          "scenario": "weights-640-mib",
+          "operation": "read-model",
+          "files": 1,
+          "threads": 1,
+          "backend": "onnx-light",
+          "status": "ok",
+          "samples": [
+            0.10409965,
+            0.104283623,
+            0.103346655,
+            0.103839414,
+            0.106448934
+          ],
+          "median": 0.10409965,
+          "avg": 0.1044036552,
+          "min": 0.103346655,
+          "max": 0.106448934
+        },
+        {
+          "scenario": "weights-640-mib",
+          "operation": "read-model",
+          "files": 1,
+          "threads": 4,
+          "backend": "onnx-light",
+          "status": "ok",
+          "samples": [
+            0.062408938,
+            0.061607002,
+            0.060805628,
+            0.088675284,
+            0.062261203
+          ],
+          "median": 0.062261203,
+          "avg": 0.067151611,
+          "min": 0.060805628,
+          "max": 0.088675284
+        },
+        {
+          "scenario": "weights-640-mib",
+          "operation": "read-model",
+          "files": 2,
+          "threads": 1,
+          "backend": "onnx-light",
+          "status": "ok",
+          "samples": [
+            0.060853974,
+            0.06199375,
+            0.061632256,
+            0.06119488,
+            0.06179013
+          ],
+          "median": 0.061632256,
+          "avg": 0.061492998,
+          "min": 0.060853974,
+          "max": 0.06199375
+        },
+        {
+          "scenario": "weights-640-mib",
+          "operation": "read-model",
+          "files": 2,
+          "threads": 4,
+          "backend": "onnx-light",
+          "status": "ok",
+          "samples": [
+            0.040740265,
+            0.039757512,
+            0.040088817,
+            0.039674727,
+            0.053893129
+          ],
+          "median": 0.040088817,
+          "avg": 0.042830889999999996,
+          "min": 0.039674727,
+          "max": 0.053893129
+        },
+        {
+          "scenario": "weights-640-mib",
+          "operation": "serialize",
+          "files": 0,
+          "threads": 1,
+          "backend": "onnx-light",
+          "status": "ok",
+          "samples": [
+            0.32196955,
+            0.324155678,
+            0.324026477,
+            0.321573905,
+            0.320099126
+          ],
+          "median": 0.32196955,
+          "avg": 0.3223649472,
+          "min": 0.320099126,
+          "max": 0.324155678
+        },
+        {
+          "scenario": "weights-640-mib",
+          "operation": "shape-inference",
+          "files": 0,
+          "threads": 1,
+          "backend": "onnx-light",
+          "status": "ok",
+          "samples": [
+            0.264390927,
+            0.263146455,
+            0.262507793,
+            0.262726882,
+            0.263636269
+          ],
+          "median": 0.263146455,
+          "avg": 0.2632816652,
+          "min": 0.262507793,
+          "max": 0.264390927
+        },
+        {
+          "scenario": "weights-640-mib",
+          "operation": "write-model",
+          "files": 1,
+          "threads": 1,
+          "backend": "onnx-light",
+          "status": "ok",
+          "samples": [
+            1.515041089,
+            1.502571053,
+            1.481651039,
+            1.522824973,
+            1.512780985
+          ],
+          "median": 1.512780985,
+          "avg": 1.5069738278,
+          "min": 1.481651039,
+          "max": 1.522824973
+        },
+        {
+          "scenario": "weights-640-mib",
+          "operation": "write-model",
+          "files": 1,
+          "threads": 4,
+          "backend": "onnx-light",
+          "status": "ok",
+          "samples": [
+            1.506878437,
+            1.513623835,
+            1.517307471,
+            1.522341437,
+            1.512916439
+          ],
+          "median": 1.513623835,
+          "avg": 1.5146135238,
+          "min": 1.506878437,
+          "max": 1.522341437
+        },
+        {
+          "scenario": "weights-640-mib",
+          "operation": "write-model",
+          "files": 2,
+          "threads": 1,
+          "backend": "onnx-light",
+          "status": "ok",
+          "samples": [
+            1.501292851,
+            1.512324447,
+            1.508028241,
+            1.514387229,
+            1.469716375
+          ],
+          "median": 1.508028241,
+          "avg": 1.5011498286,
+          "min": 1.469716375,
+          "max": 1.514387229
+        },
+        {
+          "scenario": "weights-640-mib",
+          "operation": "write-model",
+          "files": 2,
+          "threads": 4,
+          "backend": "onnx-light",
+          "status": "ok",
+          "samples": [
+            1.509774562,
+            1.510969296,
+            1.526546996,
+            1.510803276,
+            1.513860492
+          ],
+          "median": 1.510969296,
+          "avg": 1.5143909244,
+          "min": 1.509774562,
+          "max": 1.526546996
+        },
+        {
+          "scenario": "weights-1024-mib",
+          "operation": "build-model",
+          "files": 0,
+          "threads": 1,
+          "backend": "onnx-light",
+          "status": "ok",
+          "samples": [
+            0.975506094,
+            0.981202348,
+            0.969189808,
+            0.963012775,
+            0.978182775
+          ],
+          "median": 0.975506094,
+          "avg": 0.9734187599999999,
+          "min": 0.963012775,
+          "max": 0.981202348
+        },
+        {
+          "scenario": "weights-1024-mib",
+          "operation": "deserialize",
+          "files": 0,
+          "threads": 1,
+          "backend": "onnx-light",
+          "status": "ok",
+          "samples": [
+            0.539873781,
+            0.558121584,
+            0.539275025,
+            0.552749504,
+            0.558748853
+          ],
+          "median": 0.552749504,
+          "avg": 0.5497537494,
+          "min": 0.539275025,
+          "max": 0.558748853
+        },
+        {
+          "scenario": "weights-1024-mib",
+          "operation": "graph-annotations",
+          "files": 0,
+          "threads": 1,
+          "backend": "onnx-light",
+          "status": "ok",
+          "samples": [
+            0.430434188,
+            0.429321322,
+            0.422105285,
+            0.421986233,
+            0.422170166
+          ],
+          "median": 0.422170166,
+          "avg": 0.4252034388,
+          "min": 0.421986233,
+          "max": 0.430434188
+        },
+        {
+          "scenario": "weights-1024-mib",
+          "operation": "metadata-read",
+          "files": 0,
+          "threads": 1,
+          "backend": "onnx-light",
+          "status": "ok",
+          "samples": [
+            8.055e-06,
+            8.185e-06,
+            8.676e-06,
+            8.135e-06,
+            8.636e-06
+          ],
+          "median": 8.185e-06,
+          "avg": 8.337399999999999e-06,
+          "min": 8.055e-06,
+          "max": 8.676e-06
+        },
+        {
+          "scenario": "weights-1024-mib",
+          "operation": "metadata-write",
+          "files": 0,
+          "threads": 1,
+          "backend": "onnx-light",
+          "status": "ok",
+          "samples": [
+            2.3774e-05,
+            2.4636e-05,
+            2.67e-05,
+            2.5437e-05,
+            2.3364e-05
+          ],
+          "median": 2.4636e-05,
+          "avg": 2.4782199999999998e-05,
+          "min": 2.3364e-05,
+          "max": 2.67e-05
+        },
+        {
+          "scenario": "weights-1024-mib",
+          "operation": "optimize",
+          "files": 0,
+          "threads": 1,
+          "backend": "onnx-light",
+          "status": "ok",
+          "samples": [
+            0.427809777,
+            0.427662252,
+            0.427535635,
+            0.436371823,
+            0.427775089
+          ],
+          "median": 0.427775089,
+          "avg": 0.4294309152,
+          "min": 0.427535635,
+          "max": 0.436371823
+        },
+        {
+          "scenario": "weights-1024-mib",
+          "operation": "read-model",
+          "files": 1,
+          "threads": 1,
+          "backend": "onnx-light",
+          "status": "ok",
+          "samples": [
+            0.634583179,
+            0.645723071,
+            0.627506681,
+            0.626808772,
+            0.630147767
+          ],
+          "median": 0.630147767,
+          "avg": 0.632953894,
+          "min": 0.626808772,
+          "max": 0.645723071
+        },
+        {
+          "scenario": "weights-1024-mib",
+          "operation": "read-model",
+          "files": 1,
+          "threads": 4,
+          "backend": "onnx-light",
+          "status": "ok",
+          "samples": [
+            0.226022043,
+            0.233645037,
+            0.269759042,
+            0.279927736,
+            0.268849691
+          ],
+          "median": 0.268849691,
+          "avg": 0.2556407098,
+          "min": 0.226022043,
+          "max": 0.279927736
+        },
+        {
+          "scenario": "weights-1024-mib",
+          "operation": "read-model",
+          "files": 2,
+          "threads": 1,
+          "backend": "onnx-light",
+          "status": "ok",
+          "samples": [
+            0.82711974,
+            0.828293807,
+            0.830674164,
+            0.826248613,
+            0.830771134
+          ],
+          "median": 0.828293807,
+          "avg": 0.8286214916,
+          "min": 0.826248613,
+          "max": 0.830771134
+        },
+        {
+          "scenario": "weights-1024-mib",
+          "operation": "read-model",
+          "files": 2,
+          "threads": 4,
+          "backend": "onnx-light",
+          "status": "ok",
+          "samples": [
+            0.348690847,
+            0.347164811,
+            0.340897513,
+            0.355859885,
+            0.342648512
+          ],
+          "median": 0.347164811,
+          "avg": 0.3470523136,
+          "min": 0.340897513,
+          "max": 0.355859885
+        },
+        {
+          "scenario": "weights-1024-mib",
+          "operation": "serialize",
+          "files": 0,
+          "threads": 1,
+          "backend": "onnx-light",
+          "status": "ok",
+          "samples": [
+            0.474247044,
+            0.473068806,
+            0.476870077,
+            0.476664322,
+            0.476246526
+          ],
+          "median": 0.476246526,
+          "avg": 0.475419355,
+          "min": 0.473068806,
+          "max": 0.476870077
+        },
+        {
+          "scenario": "weights-1024-mib",
+          "operation": "shape-inference",
+          "files": 0,
+          "threads": 1,
+          "backend": "onnx-light",
+          "status": "ok",
+          "samples": [
+            0.420052335,
+            0.420136722,
+            0.420420432,
+            0.434650184,
+            0.423664405
+          ],
+          "median": 0.420420432,
+          "avg": 0.42378481560000003,
+          "min": 0.420052335,
+          "max": 0.434650184
+        },
+        {
+          "scenario": "weights-1024-mib",
+          "operation": "write-model",
+          "files": 1,
+          "threads": 1,
+          "backend": "onnx-light",
+          "status": "ok",
+          "samples": [
+            2.582533211,
+            2.592679945,
+            2.580573425,
+            2.608376723,
+            2.604660561
+          ],
+          "median": 2.592679945,
+          "avg": 2.593764773,
+          "min": 2.580573425,
+          "max": 2.608376723
+        },
+        {
+          "scenario": "weights-1024-mib",
+          "operation": "write-model",
+          "files": 1,
+          "threads": 4,
+          "backend": "onnx-light",
+          "status": "ok",
+          "samples": [
+            2.636362841,
+            2.600930329,
+            2.602922321,
+            2.627637069,
+            2.63849372
+          ],
+          "median": 2.627637069,
+          "avg": 2.621269256,
+          "min": 2.600930329,
+          "max": 2.63849372
+        },
+        {
+          "scenario": "weights-1024-mib",
+          "operation": "write-model",
+          "files": 2,
+          "threads": 1,
+          "backend": "onnx-light",
+          "status": "ok",
+          "samples": [
+            2.579958516,
+            2.593084938,
+            2.609025447,
+            2.586392246,
+            2.596674945
+          ],
+          "median": 2.593084938,
+          "avg": 2.5930272184,
+          "min": 2.579958516,
+          "max": 2.609025447
+        },
+        {
+          "scenario": "weights-1024-mib",
+          "operation": "write-model",
+          "files": 2,
+          "threads": 4,
+          "backend": "onnx-light",
+          "status": "ok",
+          "samples": [
+            2.613135086,
+            2.585098095,
+            2.602200544,
+            2.63831936,
+            2.635321631
+          ],
+          "median": 2.613135086,
+          "avg": 2.6148149432000003,
+          "min": 2.585098095,
+          "max": 2.63831936
+        },
+        {
+          "scenario": "weights-1024-mib",
+          "operation": "build-model",
+          "files": 0,
+          "threads": 1,
+          "backend": "onnx",
+          "status": "ok",
+          "samples": [
+            0.556971674,
+            0.535095132,
+            0.54462133,
+            0.541000958,
+            0.538145552
+          ],
+          "median": 0.541000958,
+          "avg": 0.5431669292,
+          "min": 0.535095132,
+          "max": 0.556971674
+        },
+        {
+          "scenario": "weights-1024-mib",
+          "operation": "deserialize",
+          "files": 0,
+          "threads": 1,
+          "backend": "onnx",
+          "status": "ok",
+          "samples": [
+            0.492787098,
+            0.479182811,
+            0.47610989,
+            0.501670838,
+            0.479956033
+          ],
+          "median": 0.479956033,
+          "avg": 0.485941334,
+          "min": 0.47610989,
+          "max": 0.501670838
+        },
+        {
+          "scenario": "weights-1024-mib",
+          "operation": "graph-annotations",
+          "files": 0,
+          "threads": 1,
+          "backend": "onnx",
+          "status": "unsupported",
+          "reason": "No equivalent native ONNX API"
+        },
+        {
+          "scenario": "weights-1024-mib",
+          "operation": "metadata-read",
+          "files": 0,
+          "threads": 1,
+          "backend": "onnx",
+          "status": "ok",
+          "samples": [
+            8.445e-06,
+            9.367e-06,
+            3.0236e-05,
+            8.616e-06,
+            8.436e-06
+          ],
+          "median": 8.616e-06,
+          "avg": 1.302e-05,
+          "min": 8.436e-06,
+          "max": 3.0236e-05
+        },
+        {
+          "scenario": "weights-1024-mib",
+          "operation": "metadata-write",
+          "files": 0,
+          "threads": 1,
+          "backend": "onnx",
+          "status": "ok",
+          "samples": [
+            2.5979e-05,
+            2.679e-05,
+            2.8113e-05,
+            2.6359e-05,
+            2.7582e-05
+          ],
+          "median": 2.679e-05,
+          "avg": 2.69646e-05,
+          "min": 2.5979e-05,
+          "max": 2.8113e-05
+        },
+        {
+          "scenario": "weights-1024-mib",
+          "operation": "optimize",
+          "files": 0,
+          "threads": 1,
+          "backend": "onnx",
+          "status": "unsupported",
+          "reason": "No equivalent native ONNX API"
+        },
+        {
+          "scenario": "weights-1024-mib",
+          "operation": "read-model",
+          "files": 1,
+          "threads": 1,
+          "backend": "onnx",
+          "status": "ok",
+          "samples": [
+            1.444966781,
+            1.424774906,
+            1.394765799,
+            1.388972102,
+            1.42544739
+          ],
+          "median": 1.424774906,
+          "avg": 1.4157853956,
+          "min": 1.388972102,
+          "max": 1.444966781
+        },
+        {
+          "scenario": "weights-1024-mib",
+          "operation": "read-model",
+          "files": 1,
+          "threads": 4,
+          "backend": "onnx",
+          "status": "unsupported",
+          "reason": "ONNX reference adapter is sequential"
+        },
+        {
+          "scenario": "weights-1024-mib",
+          "operation": "read-model",
+          "files": 2,
+          "threads": 1,
+          "backend": "onnx",
+          "status": "ok",
+          "samples": [
+            0.816788242,
+            0.818844357,
+            0.818454414,
+            0.820544621,
+            0.819972955
+          ],
+          "median": 0.818844357,
+          "avg": 0.8189209178,
+          "min": 0.816788242,
+          "max": 0.820544621
+        },
+        {
+          "scenario": "weights-1024-mib",
+          "operation": "read-model",
+          "files": 2,
+          "threads": 4,
+          "backend": "onnx",
+          "status": "unsupported",
+          "reason": "ONNX reference adapter is sequential"
+        },
+        {
+          "scenario": "weights-1024-mib",
+          "operation": "serialize",
+          "files": 0,
+          "threads": 1,
+          "backend": "onnx",
+          "status": "ok",
+          "samples": [
+            0.482238151,
+            0.479409235,
+            0.479405918,
+            0.486016207,
+            0.481975951
+          ],
+          "median": 0.481975951,
+          "avg": 0.48180909239999997,
+          "min": 0.479405918,
+          "max": 0.486016207
+        },
+        {
+          "scenario": "weights-1024-mib",
+          "operation": "shape-inference",
+          "files": 0,
+          "threads": 1,
+          "backend": "onnx",
+          "status": "ok",
+          "samples": [
+            0.000293648,
+            0.000300491,
+            0.000312022,
+            0.000319065,
+            0.000291123
+          ],
+          "median": 0.000300491,
+          "avg": 0.0003032698,
+          "min": 0.000291123,
+          "max": 0.000319065
+        },
+        {
+          "scenario": "weights-1024-mib",
+          "operation": "write-model",
+          "files": 1,
+          "threads": 1,
+          "backend": "onnx",
+          "status": "ok",
+          "samples": [
+            3.003220603,
+            3.002120827,
+            3.037702276,
+            3.027144679,
+            3.025707315
+          ],
+          "median": 3.025707315,
+          "avg": 3.01917914,
+          "min": 3.002120827,
+          "max": 3.037702276
+        },
+        {
+          "scenario": "weights-1024-mib",
+          "operation": "write-model",
+          "files": 1,
+          "threads": 4,
+          "backend": "onnx",
+          "status": "unsupported",
+          "reason": "ONNX reference adapter is sequential"
+        },
+        {
+          "scenario": "weights-1024-mib",
+          "operation": "write-model",
+          "files": 2,
+          "threads": 1,
+          "backend": "onnx",
+          "status": "ok",
+          "samples": [
+            2.565099751,
+            2.576712896,
+            2.589571136,
+            2.604957471,
+            2.578297361
+          ],
+          "median": 2.578297361,
+          "avg": 2.582927723,
+          "min": 2.565099751,
+          "max": 2.604957471
+        },
+        {
+          "scenario": "weights-1024-mib",
+          "operation": "write-model",
+          "files": 2,
+          "threads": 4,
+          "backend": "onnx",
+          "status": "unsupported",
+          "reason": "ONNX reference adapter is sequential"
+        },
+        {
+          "scenario": "weights-2000-mib",
+          "operation": "build-model",
+          "files": 0,
+          "threads": 1,
+          "backend": "onnx",
+          "status": "ok",
+          "samples": [
+            1.066939851,
+            1.062755557,
+            1.049670008,
+            1.072561975,
+            1.074762287
+          ],
+          "median": 1.066939851,
+          "avg": 1.0653379356000001,
+          "min": 1.049670008,
+          "max": 1.074762287
+        },
+        {
+          "scenario": "weights-2000-mib",
+          "operation": "deserialize",
+          "files": 0,
+          "threads": 1,
+          "backend": "onnx",
+          "status": "ok",
+          "samples": [
+            0.941926945,
+            0.992673017,
+            0.99621023,
+            0.97243054,
+            0.992894026
+          ],
+          "median": 0.992673017,
+          "avg": 0.9792269516,
+          "min": 0.941926945,
+          "max": 0.99621023
+        },
+        {
+          "scenario": "weights-2000-mib",
+          "operation": "graph-annotations",
+          "files": 0,
+          "threads": 1,
+          "backend": "onnx",
+          "status": "unsupported",
+          "reason": "No equivalent native ONNX API"
+        },
+        {
+          "scenario": "weights-2000-mib",
+          "operation": "metadata-read",
+          "files": 0,
+          "threads": 1,
+          "backend": "onnx",
+          "status": "ok",
+          "samples": [
+            8.886e-06,
+            9.077e-06,
+            9.388e-06,
+            9.407e-06,
+            9.198e-06
+          ],
+          "median": 9.198e-06,
+          "avg": 9.1912e-06,
+          "min": 8.886e-06,
+          "max": 9.407e-06
+        },
+        {
+          "scenario": "weights-2000-mib",
+          "operation": "metadata-write",
+          "files": 0,
+          "threads": 1,
+          "backend": "onnx",
+          "status": "ok",
+          "samples": [
+            2.8493e-05,
+            2.7431e-05,
+            2.8654e-05,
+            2.5758e-05,
+            2.5718e-05
+          ],
+          "median": 2.7431e-05,
+          "avg": 2.72108e-05,
+          "min": 2.5718e-05,
+          "max": 2.8654e-05
+        },
+        {
+          "scenario": "weights-2000-mib",
+          "operation": "optimize",
+          "files": 0,
+          "threads": 1,
+          "backend": "onnx",
+          "status": "unsupported",
+          "reason": "No equivalent native ONNX API"
+        },
+        {
+          "scenario": "weights-2000-mib",
+          "operation": "read-model",
+          "files": 1,
+          "threads": 1,
+          "backend": "onnx",
+          "status": "ok",
+          "samples": [
+            2.705042533,
+            2.691200081,
+            2.739554127,
+            2.717368338,
+            2.739103744
+          ],
+          "median": 2.717368338,
+          "avg": 2.7184537646,
+          "min": 2.691200081,
+          "max": 2.739554127
+        },
+        {
+          "scenario": "weights-2000-mib",
+          "operation": "read-model",
+          "files": 1,
+          "threads": 4,
+          "backend": "onnx",
+          "status": "unsupported",
+          "reason": "ONNX reference adapter is sequential"
+        },
+        {
+          "scenario": "weights-2000-mib",
+          "operation": "read-model",
+          "files": 2,
+          "threads": 1,
+          "backend": "onnx",
+          "status": "ok",
+          "samples": [
+            1.600365119,
+            1.589563198,
+            1.593535164,
+            1.61001502,
+            1.593917032
+          ],
+          "median": 1.593917032,
+          "avg": 1.5974791066,
+          "min": 1.589563198,
+          "max": 1.61001502
+        },
+        {
+          "scenario": "weights-2000-mib",
+          "operation": "read-model",
+          "files": 2,
+          "threads": 4,
+          "backend": "onnx",
+          "status": "unsupported",
+          "reason": "ONNX reference adapter is sequential"
+        },
+        {
+          "scenario": "weights-2000-mib",
+          "operation": "serialize",
+          "files": 0,
+          "threads": 1,
+          "backend": "onnx",
+          "status": "ok",
+          "samples": [
+            0.936796273,
+            0.938762679,
+            0.930225027,
+            0.941057868,
+            0.935794001
+          ],
+          "median": 0.936796273,
+          "avg": 0.9365271696,
+          "min": 0.930225027,
+          "max": 0.941057868
+        },
+        {
+          "scenario": "weights-2000-mib",
+          "operation": "shape-inference",
+          "files": 0,
+          "threads": 1,
+          "backend": "onnx",
+          "status": "ok",
+          "samples": [
+            0.000295931,
+            0.000301923,
+            0.000297184,
+            0.000319585,
+            0.000296313
+          ],
+          "median": 0.000297184,
+          "avg": 0.0003021872,
+          "min": 0.000295931,
+          "max": 0.000319585
+        },
+        {
+          "scenario": "weights-2000-mib",
+          "operation": "write-model",
+          "files": 1,
+          "threads": 1,
+          "backend": "onnx",
+          "status": "ok",
+          "samples": [
+            5.538218837,
+            5.587377456,
+            5.605665353,
+            5.591002885,
+            5.593090983
+          ],
+          "median": 5.591002885,
+          "avg": 5.5830711028,
+          "min": 5.538218837,
+          "max": 5.605665353
+        },
+        {
+          "scenario": "weights-2000-mib",
+          "operation": "write-model",
+          "files": 1,
+          "threads": 4,
+          "backend": "onnx",
+          "status": "unsupported",
+          "reason": "ONNX reference adapter is sequential"
+        },
+        {
+          "scenario": "weights-2000-mib",
+          "operation": "write-model",
+          "files": 2,
+          "threads": 1,
+          "backend": "onnx",
+          "status": "ok",
+          "samples": [
+            5.088920967,
+            5.075751169,
+            5.08716129,
+            5.113012715,
+            5.111387008
+          ],
+          "median": 5.088920967,
+          "avg": 5.0952466298,
+          "min": 5.075751169,
+          "max": 5.113012715
+        },
+        {
+          "scenario": "weights-2000-mib",
+          "operation": "write-model",
+          "files": 2,
+          "threads": 4,
+          "backend": "onnx",
+          "status": "unsupported",
+          "reason": "ONNX reference adapter is sequential"
+        },
+        {
+          "scenario": "weights-2000-mib",
+          "operation": "build-model",
+          "files": 0,
+          "threads": 1,
+          "backend": "onnx-light",
+          "status": "ok",
+          "samples": [
+            1.901056844,
+            1.888161617,
+            1.906391764,
+            1.905213226,
+            1.904686198
+          ],
+          "median": 1.904686198,
+          "avg": 1.9011019298,
+          "min": 1.888161617,
+          "max": 1.906391764
+        },
+        {
+          "scenario": "weights-2000-mib",
+          "operation": "deserialize",
+          "files": 0,
+          "threads": 1,
+          "backend": "onnx-light",
+          "status": "ok",
+          "samples": [
+            1.111839372,
+            1.10315663,
+            1.104097448,
+            1.085922533,
+            1.093926992
+          ],
+          "median": 1.10315663,
+          "avg": 1.099788595,
+          "min": 1.085922533,
+          "max": 1.111839372
+        },
+        {
+          "scenario": "weights-2000-mib",
+          "operation": "graph-annotations",
+          "files": 0,
+          "threads": 1,
+          "backend": "onnx-light",
+          "status": "ok",
+          "samples": [
+            0.828836164,
+            0.839534146,
+            0.831799322,
+            0.822637012,
+            0.822652331
+          ],
+          "median": 0.828836164,
+          "avg": 0.829091795,
+          "min": 0.822637012,
+          "max": 0.839534146
+        },
+        {
+          "scenario": "weights-2000-mib",
+          "operation": "metadata-read",
+          "files": 0,
+          "threads": 1,
+          "backend": "onnx-light",
+          "status": "ok",
+          "samples": [
+            8.727e-06,
+            8.586e-06,
+            8.866e-06,
+            8.185e-06,
+            8.216e-06
+          ],
+          "median": 8.586e-06,
+          "avg": 8.516e-06,
+          "min": 8.185e-06,
+          "max": 8.866e-06
+        },
+        {
+          "scenario": "weights-2000-mib",
+          "operation": "metadata-write",
+          "files": 0,
+          "threads": 1,
+          "backend": "onnx-light",
+          "status": "ok",
+          "samples": [
+            2.658e-05,
+            2.5958e-05,
+            2.5538e-05,
+            2.658e-05,
+            2.7692e-05
+          ],
+          "median": 2.658e-05,
+          "avg": 2.6469599999999998e-05,
+          "min": 2.5538e-05,
+          "max": 2.7692e-05
+        },
+        {
+          "scenario": "weights-2000-mib",
+          "operation": "optimize",
+          "files": 0,
+          "threads": 1,
+          "backend": "onnx-light",
+          "status": "ok",
+          "samples": [
+            0.830540007,
+            0.834113082,
+            0.834048792,
+            0.831278915,
+            0.829274305
+          ],
+          "median": 0.831278915,
+          "avg": 0.8318510202,
+          "min": 0.829274305,
+          "max": 0.834113082
+        },
+        {
+          "scenario": "weights-2000-mib",
+          "operation": "read-model",
+          "files": 1,
+          "threads": 1,
+          "backend": "onnx-light",
+          "status": "ok",
+          "samples": [
+            1.2348791,
+            1.267779861,
+            1.211348427,
+            1.208263274,
+            1.252061248
+          ],
+          "median": 1.2348791,
+          "avg": 1.2348663819999999,
+          "min": 1.208263274,
+          "max": 1.267779861
+        },
+        {
+          "scenario": "weights-2000-mib",
+          "operation": "read-model",
+          "files": 1,
+          "threads": 4,
+          "backend": "onnx-light",
+          "status": "ok",
+          "samples": [
+            0.431152734,
+            0.457639654,
+            0.427642536,
+            0.453781897,
+            0.431801481
+          ],
+          "median": 0.431801481,
+          "avg": 0.4404036604,
+          "min": 0.427642536,
+          "max": 0.457639654
+        },
+        {
+          "scenario": "weights-2000-mib",
+          "operation": "read-model",
+          "files": 2,
+          "threads": 1,
+          "backend": "onnx-light",
+          "status": "ok",
+          "samples": [
+            1.603059895,
+            1.61260161,
+            1.611074547,
+            1.614924703,
+            1.607788062
+          ],
+          "median": 1.611074547,
+          "avg": 1.6098897634,
+          "min": 1.603059895,
+          "max": 1.614924703
+        },
+        {
+          "scenario": "weights-2000-mib",
+          "operation": "read-model",
+          "files": 2,
+          "threads": 4,
+          "backend": "onnx-light",
+          "status": "ok",
+          "samples": [
+            0.671983339,
+            0.672228852,
+            0.670221784,
+            0.664472399,
+            0.667661625
+          ],
+          "median": 0.670221784,
+          "avg": 0.6693135998,
+          "min": 0.664472399,
+          "max": 0.672228852
+        },
+        {
+          "scenario": "weights-2000-mib",
+          "operation": "serialize",
+          "files": 0,
+          "threads": 1,
+          "backend": "onnx-light",
+          "status": "ok",
+          "samples": [
+            0.940589085,
+            0.929091161,
+            0.935945174,
+            0.944012092,
+            0.940166346
+          ],
+          "median": 0.940166346,
+          "avg": 0.9379607716,
+          "min": 0.929091161,
+          "max": 0.944012092
+        },
+        {
+          "scenario": "weights-2000-mib",
+          "operation": "shape-inference",
+          "files": 0,
+          "threads": 1,
+          "backend": "onnx-light",
+          "status": "ok",
+          "samples": [
+            0.829864738,
+            0.821019827,
+            0.821516653,
+            0.821966139,
+            0.829595155
+          ],
+          "median": 0.821966139,
+          "avg": 0.8247925024,
+          "min": 0.821019827,
+          "max": 0.829864738
+        },
+        {
+          "scenario": "weights-2000-mib",
+          "operation": "write-model",
+          "files": 1,
+          "threads": 1,
+          "backend": "onnx-light",
+          "status": "ok",
+          "samples": [
+            5.133395458,
+            5.085824336,
+            5.135222198,
+            5.098194341,
+            5.077821416
+          ],
+          "median": 5.098194341,
+          "avg": 5.1060915498,
+          "min": 5.077821416,
+          "max": 5.135222198
+        },
+        {
+          "scenario": "weights-2000-mib",
+          "operation": "write-model",
+          "files": 1,
+          "threads": 4,
+          "backend": "onnx-light",
+          "status": "ok",
+          "samples": [
+            5.146444352,
+            5.112281239,
+            5.141522896,
+            5.13573317,
+            5.161054193
+          ],
+          "median": 5.141522896,
+          "avg": 5.13940717,
+          "min": 5.112281239,
+          "max": 5.161054193
+        },
+        {
+          "scenario": "weights-2000-mib",
+          "operation": "write-model",
+          "files": 2,
+          "threads": 1,
+          "backend": "onnx-light",
+          "status": "ok",
+          "samples": [
+            5.089404228,
+            5.126475229,
+            5.094215303,
+            5.133394004,
+            5.127647418
+          ],
+          "median": 5.126475229,
+          "avg": 5.1142272364000005,
+          "min": 5.089404228,
+          "max": 5.133394004
+        },
+        {
+          "scenario": "weights-2000-mib",
+          "operation": "write-model",
+          "files": 2,
+          "threads": 4,
+          "backend": "onnx-light",
+          "status": "ok",
+          "samples": [
+            5.143441684,
+            5.11290987,
+            5.162114731,
+            5.132816655,
+            5.12695659
+          ],
+          "median": 5.132816655,
+          "avg": 5.135647906,
+          "min": 5.11290987,
+          "max": 5.162114731
+        }
+      ]
     }
   ]
 }
