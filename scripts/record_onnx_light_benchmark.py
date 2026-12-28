@@ -285,8 +285,13 @@ def _cc_data_sets_to_python(test_case) -> List[Tuple[List[Any], List[Any]]]:
     graph_inputs = list(test_case.model.graph.input)
     data_sets: List[Tuple[List[Any], List[Any]]] = []
     for ds in test_case.data_sets:
-        by_name = {_tensor.name: _cc_tensor_to_numpy(_tensor) for _tensor in ds.inputs}
-        maps_by_name = {m.name: m for m in ds.maps} if getattr(ds, "maps", None) else {}
+        by_name = {
+            name: _cc_tensor_to_numpy(tensor)
+            for name, tensor in zip(ds.input_names, ds.inputs, strict=True)
+        }
+        maps_by_name = {
+            name: value for name, value in zip(ds.map_names, ds.maps, strict=True)
+        }
         inputs: List[Any] = []
         for gi in graph_inputs:
             if gi.type.has_map_type():
