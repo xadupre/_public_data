@@ -78,8 +78,8 @@
     "Vmap",
     "VmapPython"
   ],
-  "commit": "406fec0d0aaf992964c4fce105b20761e4a04207",
-  "date": "2026-12-21T17:08:11Z",
+  "commit": "262c3664b8df65f1356922a557b7065df96a169c",
+  "date": "2026-12-28T17:57:58Z",
   "dynamic": [
     false,
     true
@@ -172,33 +172,33 @@
       "success": 1
     },
     {
-      "abs": 2.9802322387695312e-08,
+      "abs": 5.960464477539063e-08,
       "dynamic": 0,
       "error": "",
       "error_step": "",
       "exporter": "yobx",
       "name": "AtenCumprod",
-      "rel": 3.6743751337805864e-07,
+      "rel": 2.177763351808746e-07,
       "success": 1
     },
     {
-      "abs": 2.9802322387695312e-08,
+      "abs": 5.960464477539063e-08,
       "dynamic": 0,
       "error": "",
       "error_step": "",
       "exporter": "yobx-tracing",
       "name": "AtenCumprod",
-      "rel": 3.6743751337805864e-07,
+      "rel": 2.177763351808746e-07,
       "success": 1
     },
     {
-      "abs": 2.9802322387695312e-08,
+      "abs": 5.960464477539063e-08,
       "dynamic": 0,
       "error": "",
       "error_step": "",
       "exporter": "yobx-new-tracing",
       "name": "AtenCumprod",
-      "rel": 3.6743751337805864e-07,
+      "rel": 2.177763351808746e-07,
       "success": 1
     },
     {
@@ -212,33 +212,33 @@
       "success": 0
     },
     {
-      "abs": 2.9802322387695312e-08,
+      "abs": 5.960464477539063e-08,
       "dynamic": 1,
       "error": "",
       "error_step": "",
       "exporter": "yobx",
       "name": "AtenCumprod",
-      "rel": 3.6743751337805864e-07,
+      "rel": 2.177763351808746e-07,
       "success": 1
     },
     {
-      "abs": 2.9802322387695312e-08,
+      "abs": 5.960464477539063e-08,
       "dynamic": 1,
       "error": "",
       "error_step": "",
       "exporter": "yobx-tracing",
       "name": "AtenCumprod",
-      "rel": 3.6743751337805864e-07,
+      "rel": 2.177763351808746e-07,
       "success": 1
     },
     {
-      "abs": 2.9802322387695312e-08,
+      "abs": 5.960464477539063e-08,
       "dynamic": 1,
       "error": "",
       "error_step": "",
       "exporter": "yobx-new-tracing",
       "name": "AtenCumprod",
-      "rel": 3.6743751337805864e-07,
+      "rel": 2.177763351808746e-07,
       "success": 1
     },
     {
@@ -258,7 +258,7 @@
       "error_step": "",
       "exporter": "yobx",
       "name": "AtenInterpolate",
-      "rel": 6.933704636729708e-07,
+      "rel": 1.760898267170099e-06,
       "success": 1
     },
     {
@@ -268,7 +268,7 @@
       "error_step": "",
       "exporter": "yobx-tracing",
       "name": "AtenInterpolate",
-      "rel": 6.933704636729708e-07,
+      "rel": 1.760898267170099e-06,
       "success": 1
     },
     {
@@ -278,7 +278,7 @@
       "error_step": "",
       "exporter": "yobx-new-tracing",
       "name": "AtenInterpolate",
-      "rel": 6.933704636729708e-07,
+      "rel": 1.760898267170099e-06,
       "success": 1
     },
     {
@@ -288,7 +288,7 @@
       "error_step": "",
       "exporter": "dynamo",
       "name": "AtenInterpolate",
-      "rel": 6.933704636729708e-07,
+      "rel": 1.760898267170099e-06,
       "success": 1
     },
     {
@@ -298,7 +298,7 @@
       "error_step": "",
       "exporter": "yobx",
       "name": "AtenInterpolate",
-      "rel": 6.933704636729708e-07,
+      "rel": 1.760898267170099e-06,
       "success": 1
     },
     {
@@ -308,7 +308,7 @@
       "error_step": "",
       "exporter": "yobx-tracing",
       "name": "AtenInterpolate",
-      "rel": 6.933704636729708e-07,
+      "rel": 1.760898267170099e-06,
       "success": 1
     },
     {
@@ -318,7 +318,7 @@
       "error_step": "",
       "exporter": "yobx-new-tracing",
       "name": "AtenInterpolate",
-      "rel": 6.933704636729708e-07,
+      "rel": 1.760898267170099e-06,
       "success": 1
     },
     {
@@ -328,7 +328,7 @@
       "error_step": "",
       "exporter": "dynamo",
       "name": "AtenInterpolate",
-      "rel": 6.933704636729708e-07,
+      "rel": 1.760898267170099e-06,
       "success": 1
     },
     {
@@ -338,7 +338,7 @@
       "error_step": "",
       "exporter": "yobx",
       "name": "AtenNnFunctionalBilinear",
-      "rel": 1.246690359365343e-07,
+      "rel": 2.1336536412869888e-07,
       "success": 1
     },
     {
@@ -348,7 +348,87 @@
       "error_step": "",
       "exporter": "yobx-tracing",
       "name": "AtenNnFunctionalBilinear",
-      "rel": 1.0219427124423094e-06,
+      "rel": 2.9084610180828254e-07,
+      "success": 1
+    },
+    {
+      "abs": 4.76837158203125e-07,
+      "dynamic": 0,
+      "error": "",
+      "error_step": "",
+      "exporter": "yobx-new-tracing",
+      "name": "AtenNnFunctionalBilinear",
+      "rel": 5.577422758657058e-07,
+      "success": 1
+    },
+    {
+      "abs": 2.384185791015625e-07,
+      "dynamic": 0,
+      "error": "",
+      "error_step": "",
+      "exporter": "dynamo",
+      "name": "AtenNnFunctionalBilinear",
+      "rel": 4.968961283960515e-06,
+      "success": 1
+    },
+    {
+      "abs": 2.384185791015625e-07,
+      "dynamic": 1,
+      "error": "",
+      "error_step": "",
+      "exporter": "yobx",
+      "name": "AtenNnFunctionalBilinear",
+      "rel": 1.5387807251432645e-07,
+      "success": 1
+    },
+    {
+      "abs": 2.384185791015625e-07,
+      "dynamic": 1,
+      "error": "",
+      "error_step": "",
+      "exporter": "yobx-tracing",
+      "name": "AtenNnFunctionalBilinear",
+      "rel": 1.1145064793719923e-07,
+      "success": 1
+    },
+    {
+      "abs": 2.384185791015625e-07,
+      "dynamic": 1,
+      "error": "",
+      "error_step": "",
+      "exporter": "yobx-new-tracing",
+      "name": "AtenNnFunctionalBilinear",
+      "rel": 5.87792856211088e-07,
+      "success": 1
+    },
+    {
+      "abs": 4.76837158203125e-07,
+      "dynamic": 1,
+      "error": "",
+      "error_step": "",
+      "exporter": "dynamo",
+      "name": "AtenNnFunctionalBilinear",
+      "rel": 1.0805706989194603e-06,
+      "success": 1
+    },
+    {
+      "abs": 2.9802322387695312e-08,
+      "dynamic": 0,
+      "error": "",
+      "error_step": "",
+      "exporter": "yobx",
+      "name": "AtenNnFunctionalSoftMarginLoss",
+      "rel": 1.1509969363647513e-07,
+      "success": 1
+    },
+    {
+      "abs": 2.9802322387695312e-08,
+      "dynamic": 0,
+      "error": "",
+      "error_step": "",
+      "exporter": "yobx-tracing",
+      "name": "AtenNnFunctionalSoftMarginLoss",
+      "rel": 1.1509969363647513e-07,
       "success": 1
     },
     {
@@ -357,138 +437,58 @@
       "error": "",
       "error_step": "",
       "exporter": "yobx-new-tracing",
-      "name": "AtenNnFunctionalBilinear",
-      "rel": 2.6913195614951654e-07,
-      "success": 1
-    },
-    {
-      "abs": 1.1920928955078125e-07,
-      "dynamic": 0,
-      "error": "",
-      "error_step": "",
-      "exporter": "dynamo",
-      "name": "AtenNnFunctionalBilinear",
-      "rel": 1.5426202984919432e-07,
-      "success": 1
-    },
-    {
-      "abs": 2.384185791015625e-07,
-      "dynamic": 1,
-      "error": "",
-      "error_step": "",
-      "exporter": "yobx",
-      "name": "AtenNnFunctionalBilinear",
-      "rel": 1.0637372638194898e-07,
-      "success": 1
-    },
-    {
-      "abs": 2.384185791015625e-07,
-      "dynamic": 1,
-      "error": "",
-      "error_step": "",
-      "exporter": "yobx-tracing",
-      "name": "AtenNnFunctionalBilinear",
-      "rel": 2.142494476083622e-07,
-      "success": 1
-    },
-    {
-      "abs": 2.384185791015625e-07,
-      "dynamic": 1,
-      "error": "",
-      "error_step": "",
-      "exporter": "yobx-new-tracing",
-      "name": "AtenNnFunctionalBilinear",
-      "rel": 4.186156574445972e-06,
-      "success": 1
-    },
-    {
-      "abs": 2.384185791015625e-07,
-      "dynamic": 1,
-      "error": "",
-      "error_step": "",
-      "exporter": "dynamo",
-      "name": "AtenNnFunctionalBilinear",
-      "rel": 1.8223044327411e-07,
-      "success": 1
-    },
-    {
-      "abs": 1.1920928955078125e-07,
-      "dynamic": 0,
-      "error": "",
-      "error_step": "",
-      "exporter": "yobx",
       "name": "AtenNnFunctionalSoftMarginLoss",
-      "rel": 1.1067162660537795e-07,
+      "rel": 1.1509969363647513e-07,
       "success": 1
     },
     {
-      "abs": 1.1920928955078125e-07,
-      "dynamic": 0,
-      "error": "",
-      "error_step": "",
-      "exporter": "yobx-tracing",
-      "name": "AtenNnFunctionalSoftMarginLoss",
-      "rel": 1.1067162660537795e-07,
-      "success": 1
-    },
-    {
-      "abs": 1.1920928955078125e-07,
-      "dynamic": 0,
-      "error": "",
-      "error_step": "",
-      "exporter": "yobx-new-tracing",
-      "name": "AtenNnFunctionalSoftMarginLoss",
-      "rel": 1.1067162660537795e-07,
-      "success": 1
-    },
-    {
-      "abs": 1.1920928955078125e-07,
+      "abs": 2.9802322387695312e-08,
       "dynamic": 0,
       "error": "",
       "error_step": "",
       "exporter": "dynamo",
       "name": "AtenNnFunctionalSoftMarginLoss",
-      "rel": 1.1067162660537795e-07,
+      "rel": 1.1509969363647513e-07,
       "success": 1
     },
     {
-      "abs": 1.1920928955078125e-07,
+      "abs": 2.9802322387695312e-08,
       "dynamic": 1,
       "error": "",
       "error_step": "",
       "exporter": "yobx",
       "name": "AtenNnFunctionalSoftMarginLoss",
-      "rel": 1.1067162660537795e-07,
+      "rel": 1.1509969363647513e-07,
       "success": 1
     },
     {
-      "abs": 1.1920928955078125e-07,
+      "abs": 2.9802322387695312e-08,
       "dynamic": 1,
       "error": "",
       "error_step": "",
       "exporter": "yobx-tracing",
       "name": "AtenNnFunctionalSoftMarginLoss",
-      "rel": 1.1067162660537795e-07,
+      "rel": 1.1509969363647513e-07,
       "success": 1
     },
     {
-      "abs": 1.1920928955078125e-07,
+      "abs": 2.9802322387695312e-08,
       "dynamic": 1,
       "error": "",
       "error_step": "",
       "exporter": "yobx-new-tracing",
       "name": "AtenNnFunctionalSoftMarginLoss",
-      "rel": 1.1067162660537795e-07,
+      "rel": 1.1509969363647513e-07,
       "success": 1
     },
     {
-      "abs": 1.1920928955078125e-07,
+      "abs": 2.9802322387695312e-08,
       "dynamic": 1,
       "error": "",
       "error_step": "",
       "exporter": "dynamo",
       "name": "AtenNnFunctionalSoftMarginLoss",
-      "rel": 1.1067162660537795e-07,
+      "rel": 1.1509969363647513e-07,
       "success": 1
     },
     {
@@ -812,13 +812,13 @@
       "success": 1
     },
     {
-      "abs": 0.0,
+      "abs": 3.0517578125e-05,
       "dynamic": 0,
       "error": "",
       "error_step": "",
       "exporter": "yobx",
       "name": "BuildInIsInstance",
-      "rel": 0.0,
+      "rel": 8.75681757916922e-08,
       "success": 1
     },
     {
@@ -938,7 +938,7 @@
       "error_step": "diff.1",
       "exporter": "yobx",
       "name": "BuildInLen",
-      "rel": 0.13608055162046837,
+      "rel": 0.13552356694851875,
       "success": 0
     },
     {
@@ -948,7 +948,7 @@
       "error_step": "diff.1",
       "exporter": "yobx-tracing",
       "name": "BuildInLen",
-      "rel": 0.13591916972810641,
+      "rel": 0.13568284400620628,
       "success": 0
     },
     {
@@ -958,7 +958,7 @@
       "error_step": "diff.1",
       "exporter": "yobx-new-tracing",
       "name": "BuildInLen",
-      "rel": 0.13608039749647083,
+      "rel": 0.13552313383218226,
       "success": 0
     },
     {
@@ -968,7 +968,7 @@
       "error_step": "diff.1",
       "exporter": "dynamo",
       "name": "BuildInLen",
-      "rel": 0.1360818702511628,
+      "rel": 0.1356253070387234,
       "success": 0
     },
     {
@@ -1052,173 +1052,13 @@
       "success": 0
     },
     {
-      "abs": 2.9802322387695312e-08,
-      "dynamic": 0,
-      "error": "",
-      "error_step": "",
-      "exporter": "yobx",
-      "name": "ControlFlowCond",
-      "rel": 5.986036218155849e-08,
-      "success": 1
-    },
-    {
-      "abs": 2.9802322387695312e-08,
-      "dynamic": 0,
-      "error": "",
-      "error_step": "",
-      "exporter": "yobx-tracing",
-      "name": "ControlFlowCond",
-      "rel": 5.986036218155849e-08,
-      "success": 1
-    },
-    {
-      "abs": 2.9802322387695312e-08,
-      "dynamic": 0,
-      "error": "",
-      "error_step": "",
-      "exporter": "yobx-new-tracing",
-      "name": "ControlFlowCond",
-      "rel": 5.986036218155849e-08,
-      "success": 1
-    },
-    {
-      "abs": 2.9802322387695312e-08,
-      "dynamic": 0,
-      "error": "",
-      "error_step": "",
-      "exporter": "dynamo",
-      "name": "ControlFlowCond",
-      "rel": 5.986036218155849e-08,
-      "success": 1
-    },
-    {
-      "abs": 2.9802322387695312e-08,
-      "dynamic": 1,
-      "error": "",
-      "error_step": "",
-      "exporter": "yobx",
-      "name": "ControlFlowCond",
-      "rel": 5.986036218155849e-08,
-      "success": 1
-    },
-    {
-      "abs": 2.9802322387695312e-08,
-      "dynamic": 1,
-      "error": "",
-      "error_step": "",
-      "exporter": "yobx-tracing",
-      "name": "ControlFlowCond",
-      "rel": 5.986036218155849e-08,
-      "success": 1
-    },
-    {
-      "abs": 2.9802322387695312e-08,
-      "dynamic": 1,
-      "error": "",
-      "error_step": "",
-      "exporter": "yobx-new-tracing",
-      "name": "ControlFlowCond",
-      "rel": 5.986036218155849e-08,
-      "success": 1
-    },
-    {
-      "abs": 2.9802322387695312e-08,
-      "dynamic": 1,
-      "error": "",
-      "error_step": "",
-      "exporter": "dynamo",
-      "name": "ControlFlowCond",
-      "rel": 5.986036218155849e-08,
-      "success": 1
-    },
-    {
-      "abs": 0.0,
-      "dynamic": 0,
-      "error": "",
-      "error_step": "",
-      "exporter": "yobx",
-      "name": "ControlFlowCond2Inputs",
-      "rel": 0.0,
-      "success": 1
-    },
-    {
-      "abs": 0.0,
-      "dynamic": 0,
-      "error": "",
-      "error_step": "",
-      "exporter": "yobx-tracing",
-      "name": "ControlFlowCond2Inputs",
-      "rel": 0.0,
-      "success": 1
-    },
-    {
-      "abs": 0.0,
-      "dynamic": 0,
-      "error": "",
-      "error_step": "",
-      "exporter": "yobx-new-tracing",
-      "name": "ControlFlowCond2Inputs",
-      "rel": 0.0,
-      "success": 1
-    },
-    {
-      "abs": 0.0,
-      "dynamic": 0,
-      "error": "",
-      "error_step": "",
-      "exporter": "dynamo",
-      "name": "ControlFlowCond2Inputs",
-      "rel": 0.0,
-      "success": 1
-    },
-    {
-      "abs": 0.0,
-      "dynamic": 1,
-      "error": "",
-      "error_step": "",
-      "exporter": "yobx",
-      "name": "ControlFlowCond2Inputs",
-      "rel": 0.0,
-      "success": 1
-    },
-    {
-      "abs": 0.0,
-      "dynamic": 1,
-      "error": "",
-      "error_step": "",
-      "exporter": "yobx-tracing",
-      "name": "ControlFlowCond2Inputs",
-      "rel": 0.0,
-      "success": 1
-    },
-    {
-      "abs": 0.0,
-      "dynamic": 1,
-      "error": "",
-      "error_step": "",
-      "exporter": "yobx-new-tracing",
-      "name": "ControlFlowCond2Inputs",
-      "rel": 0.0,
-      "success": 1
-    },
-    {
-      "abs": 0.0,
-      "dynamic": 1,
-      "error": "",
-      "error_step": "",
-      "exporter": "dynamo",
-      "name": "ControlFlowCond2Inputs",
-      "rel": 0.0,
-      "success": 1
-    },
-    {
       "abs": 5.960464477539063e-08,
       "dynamic": 0,
       "error": "",
       "error_step": "",
       "exporter": "yobx",
-      "name": "ControlFlowCond2Outputs",
-      "rel": 1.1006276067418326e-07,
+      "name": "ControlFlowCond",
+      "rel": 1.0947391393704051e-07,
       "success": 1
     },
     {
@@ -1227,8 +1067,168 @@
       "error": "",
       "error_step": "",
       "exporter": "yobx-tracing",
+      "name": "ControlFlowCond",
+      "rel": 1.0947391393704051e-07,
+      "success": 1
+    },
+    {
+      "abs": 5.960464477539063e-08,
+      "dynamic": 0,
+      "error": "",
+      "error_step": "",
+      "exporter": "yobx-new-tracing",
+      "name": "ControlFlowCond",
+      "rel": 1.0947391393704051e-07,
+      "success": 1
+    },
+    {
+      "abs": 5.960464477539063e-08,
+      "dynamic": 0,
+      "error": "",
+      "error_step": "",
+      "exporter": "dynamo",
+      "name": "ControlFlowCond",
+      "rel": 1.0947391393704051e-07,
+      "success": 1
+    },
+    {
+      "abs": 5.960464477539063e-08,
+      "dynamic": 1,
+      "error": "",
+      "error_step": "",
+      "exporter": "yobx",
+      "name": "ControlFlowCond",
+      "rel": 1.0947391393704051e-07,
+      "success": 1
+    },
+    {
+      "abs": 5.960464477539063e-08,
+      "dynamic": 1,
+      "error": "",
+      "error_step": "",
+      "exporter": "yobx-tracing",
+      "name": "ControlFlowCond",
+      "rel": 1.0947391393704051e-07,
+      "success": 1
+    },
+    {
+      "abs": 5.960464477539063e-08,
+      "dynamic": 1,
+      "error": "",
+      "error_step": "",
+      "exporter": "yobx-new-tracing",
+      "name": "ControlFlowCond",
+      "rel": 1.0947391393704051e-07,
+      "success": 1
+    },
+    {
+      "abs": 5.960464477539063e-08,
+      "dynamic": 1,
+      "error": "",
+      "error_step": "",
+      "exporter": "dynamo",
+      "name": "ControlFlowCond",
+      "rel": 1.0947391393704051e-07,
+      "success": 1
+    },
+    {
+      "abs": 5.960464477539063e-08,
+      "dynamic": 0,
+      "error": "",
+      "error_step": "",
+      "exporter": "yobx",
+      "name": "ControlFlowCond2Inputs",
+      "rel": 1.163092666825233e-07,
+      "success": 1
+    },
+    {
+      "abs": 5.960464477539063e-08,
+      "dynamic": 0,
+      "error": "",
+      "error_step": "",
+      "exporter": "yobx-tracing",
+      "name": "ControlFlowCond2Inputs",
+      "rel": 1.163092666825233e-07,
+      "success": 1
+    },
+    {
+      "abs": 5.960464477539063e-08,
+      "dynamic": 0,
+      "error": "",
+      "error_step": "",
+      "exporter": "yobx-new-tracing",
+      "name": "ControlFlowCond2Inputs",
+      "rel": 1.163092666825233e-07,
+      "success": 1
+    },
+    {
+      "abs": 5.960464477539063e-08,
+      "dynamic": 0,
+      "error": "",
+      "error_step": "",
+      "exporter": "dynamo",
+      "name": "ControlFlowCond2Inputs",
+      "rel": 1.163092666825233e-07,
+      "success": 1
+    },
+    {
+      "abs": 5.960464477539063e-08,
+      "dynamic": 1,
+      "error": "",
+      "error_step": "",
+      "exporter": "yobx",
+      "name": "ControlFlowCond2Inputs",
+      "rel": 1.163092666825233e-07,
+      "success": 1
+    },
+    {
+      "abs": 5.960464477539063e-08,
+      "dynamic": 1,
+      "error": "",
+      "error_step": "",
+      "exporter": "yobx-tracing",
+      "name": "ControlFlowCond2Inputs",
+      "rel": 1.163092666825233e-07,
+      "success": 1
+    },
+    {
+      "abs": 5.960464477539063e-08,
+      "dynamic": 1,
+      "error": "",
+      "error_step": "",
+      "exporter": "yobx-new-tracing",
+      "name": "ControlFlowCond2Inputs",
+      "rel": 1.163092666825233e-07,
+      "success": 1
+    },
+    {
+      "abs": 5.960464477539063e-08,
+      "dynamic": 1,
+      "error": "",
+      "error_step": "",
+      "exporter": "dynamo",
+      "name": "ControlFlowCond2Inputs",
+      "rel": 1.163092666825233e-07,
+      "success": 1
+    },
+    {
+      "abs": 5.960464477539063e-08,
+      "dynamic": 0,
+      "error": "",
+      "error_step": "",
+      "exporter": "yobx",
       "name": "ControlFlowCond2Outputs",
-      "rel": 1.1006276067418326e-07,
+      "rel": 9.420974458990594e-08,
+      "success": 1
+    },
+    {
+      "abs": 5.960464477539063e-08,
+      "dynamic": 0,
+      "error": "",
+      "error_step": "",
+      "exporter": "yobx-tracing",
+      "name": "ControlFlowCond2Outputs",
+      "rel": 9.420974458990594e-08,
       "success": 1
     },
     {
@@ -1238,7 +1238,7 @@
       "error_step": "",
       "exporter": "yobx-new-tracing",
       "name": "ControlFlowCond2Outputs",
-      "rel": 1.1006276067418326e-07,
+      "rel": 9.420974458990594e-08,
       "success": 1
     },
     {
@@ -1248,7 +1248,7 @@
       "error_step": "",
       "exporter": "dynamo",
       "name": "ControlFlowCond2Outputs",
-      "rel": 1.1006276067418326e-07,
+      "rel": 9.420974458990594e-08,
       "success": 1
     },
     {
@@ -1258,7 +1258,7 @@
       "error_step": "",
       "exporter": "yobx",
       "name": "ControlFlowCond2Outputs",
-      "rel": 1.1006276067418326e-07,
+      "rel": 9.420974458990594e-08,
       "success": 1
     },
     {
@@ -1268,7 +1268,7 @@
       "error_step": "",
       "exporter": "yobx-tracing",
       "name": "ControlFlowCond2Outputs",
-      "rel": 1.1006276067418326e-07,
+      "rel": 9.420974458990594e-08,
       "success": 1
     },
     {
@@ -1278,7 +1278,7 @@
       "error_step": "",
       "exporter": "yobx-new-tracing",
       "name": "ControlFlowCond2Outputs",
-      "rel": 1.1006276067418326e-07,
+      "rel": 9.420974458990594e-08,
       "success": 1
     },
     {
@@ -1288,7 +1288,7 @@
       "error_step": "",
       "exporter": "dynamo",
       "name": "ControlFlowCond2Outputs",
-      "rel": 1.1006276067418326e-07,
+      "rel": 9.420974458990594e-08,
       "success": 1
     },
     {
@@ -1778,7 +1778,7 @@
       "error_step": "",
       "exporter": "yobx",
       "name": "ControlFlowNestCond",
-      "rel": 7.210074496122055e-08,
+      "rel": 8.20757939004247e-08,
       "success": 1
     },
     {
@@ -1788,7 +1788,7 @@
       "error_step": "",
       "exporter": "yobx-tracing",
       "name": "ControlFlowNestCond",
-      "rel": 7.210074496122055e-08,
+      "rel": 8.20757939004247e-08,
       "success": 1
     },
     {
@@ -1798,7 +1798,7 @@
       "error_step": "",
       "exporter": "yobx-new-tracing",
       "name": "ControlFlowNestCond",
-      "rel": 7.210074496122055e-08,
+      "rel": 8.20757939004247e-08,
       "success": 1
     },
     {
@@ -1808,7 +1808,7 @@
       "error_step": "",
       "exporter": "dynamo",
       "name": "ControlFlowNestCond",
-      "rel": 7.210074496122055e-08,
+      "rel": 8.20757939004247e-08,
       "success": 1
     },
     {
@@ -1818,7 +1818,7 @@
       "error_step": "",
       "exporter": "yobx",
       "name": "ControlFlowNestCond",
-      "rel": 7.210074496122055e-08,
+      "rel": 8.20757939004247e-08,
       "success": 1
     },
     {
@@ -1828,7 +1828,7 @@
       "error_step": "",
       "exporter": "yobx-tracing",
       "name": "ControlFlowNestCond",
-      "rel": 7.210074496122055e-08,
+      "rel": 8.20757939004247e-08,
       "success": 1
     },
     {
@@ -1838,7 +1838,7 @@
       "error_step": "",
       "exporter": "yobx-new-tracing",
       "name": "ControlFlowNestCond",
-      "rel": 7.210074496122055e-08,
+      "rel": 8.20757939004247e-08,
       "success": 1
     },
     {
@@ -1848,7 +1848,7 @@
       "error_step": "",
       "exporter": "dynamo",
       "name": "ControlFlowNestCond",
-      "rel": 7.210074496122055e-08,
+      "rel": 8.20757939004247e-08,
       "success": 1
     },
     {
@@ -2738,7 +2738,7 @@
       "error_step": "",
       "exporter": "yobx",
       "name": "ControlFlowScanCDistXY",
-      "rel": 7.668452726195617e-08,
+      "rel": 1.1229260014906277e-07,
       "success": 1
     },
     {
@@ -2748,7 +2748,7 @@
       "error_step": "",
       "exporter": "yobx-tracing",
       "name": "ControlFlowScanCDistXY",
-      "rel": 7.668452726195617e-08,
+      "rel": 1.1229260014906277e-07,
       "success": 1
     },
     {
@@ -2758,7 +2758,7 @@
       "error_step": "",
       "exporter": "yobx-new-tracing",
       "name": "ControlFlowScanCDistXY",
-      "rel": 7.668452726195617e-08,
+      "rel": 1.1229260014906277e-07,
       "success": 1
     },
     {
@@ -2768,7 +2768,7 @@
       "error_step": "",
       "exporter": "dynamo",
       "name": "ControlFlowScanCDistXY",
-      "rel": 7.668452726195617e-08,
+      "rel": 1.1229260014906277e-07,
       "success": 1
     },
     {
@@ -2778,7 +2778,7 @@
       "error_step": "",
       "exporter": "yobx",
       "name": "ControlFlowScanCDistXY",
-      "rel": 7.668452726195617e-08,
+      "rel": 1.1229260014906277e-07,
       "success": 1
     },
     {
@@ -2788,7 +2788,7 @@
       "error_step": "",
       "exporter": "yobx-tracing",
       "name": "ControlFlowScanCDistXY",
-      "rel": 7.668452726195617e-08,
+      "rel": 1.1229260014906277e-07,
       "success": 1
     },
     {
@@ -2798,7 +2798,7 @@
       "error_step": "",
       "exporter": "yobx-new-tracing",
       "name": "ControlFlowScanCDistXY",
-      "rel": 7.668452726195617e-08,
+      "rel": 1.1229260014906277e-07,
       "success": 1
     },
     {
@@ -2808,7 +2808,7 @@
       "error_step": "",
       "exporter": "dynamo",
       "name": "ControlFlowScanCDistXY",
-      "rel": 7.668452726195617e-08,
+      "rel": 1.1229260014906277e-07,
       "success": 1
     },
     {
@@ -2908,7 +2908,7 @@
       "error_step": "",
       "exporter": "yobx-tracing",
       "name": "ControlFlowScanInplace_153705",
-      "rel": 9.85219480409654e-08,
+      "rel": 1.0857957107631362e-07,
       "success": 1
     },
     {
@@ -2944,7 +2944,7 @@
     {
       "abs": null,
       "dynamic": 1,
-      "error": "Unable to interpret function <class 'builtin_function_or_method'>: <built-in method empty of type object at 0x7f78a553bf60>, searched for ['transformers_empty', '_VariableFunctionsClass_empty', 'empty'] and attributes ['__qualname__', '__name__'], args=((getitem, getitem_2),), kwargs={}, dispatcher=None",
+      "error": "Unable to interpret function <class 'builtin_function_or_method'>: <built-in method empty of type object at 0x7f1ee953bf60>, searched for ['transformers_empty', '_VariableFunctionsClass_empty', 'empty'] and attributes ['__qualname__', '__name__'], args=((getitem, getitem_2),), kwargs={}, dispatcher=None",
       "error_step": "export",
       "exporter": "yobx-tracing",
       "name": "ControlFlowScanInplace_153705",
@@ -4972,83 +4972,83 @@
       "success": 1
     },
     {
-      "abs": 5.960464477539063e-08,
+      "abs": 1.1920928955078125e-07,
       "dynamic": 0,
       "error": "",
       "error_step": "",
       "exporter": "yobx",
       "name": "LayerNorm",
-      "rel": 1.0571286192271917e-07,
+      "rel": 9.189584158907195e-08,
       "success": 1
     },
     {
-      "abs": 5.960464477539063e-08,
+      "abs": 1.1920928955078125e-07,
       "dynamic": 0,
       "error": "",
       "error_step": "",
       "exporter": "yobx-tracing",
       "name": "LayerNorm",
-      "rel": 1.0571286192271917e-07,
+      "rel": 9.189584158907195e-08,
       "success": 1
     },
     {
-      "abs": 5.960464477539063e-08,
+      "abs": 1.1920928955078125e-07,
       "dynamic": 0,
       "error": "",
       "error_step": "",
       "exporter": "yobx-new-tracing",
       "name": "LayerNorm",
-      "rel": 1.0571286192271917e-07,
+      "rel": 9.189584158907195e-08,
       "success": 1
     },
     {
-      "abs": 5.960464477539063e-08,
+      "abs": 1.1920928955078125e-07,
       "dynamic": 0,
       "error": "",
       "error_step": "",
       "exporter": "dynamo",
       "name": "LayerNorm",
-      "rel": 1.0571286192271917e-07,
+      "rel": 9.189584158907195e-08,
       "success": 1
     },
     {
-      "abs": 5.960464477539063e-08,
+      "abs": 1.1920928955078125e-07,
       "dynamic": 1,
       "error": "",
       "error_step": "",
       "exporter": "yobx",
       "name": "LayerNorm",
-      "rel": 1.0571286192271917e-07,
+      "rel": 9.189584158907195e-08,
       "success": 1
     },
     {
-      "abs": 5.960464477539063e-08,
+      "abs": 1.1920928955078125e-07,
       "dynamic": 1,
       "error": "",
       "error_step": "",
       "exporter": "yobx-tracing",
       "name": "LayerNorm",
-      "rel": 1.0571286192271917e-07,
+      "rel": 9.189584158907195e-08,
       "success": 1
     },
     {
-      "abs": 5.960464477539063e-08,
+      "abs": 1.1920928955078125e-07,
       "dynamic": 1,
       "error": "",
       "error_step": "",
       "exporter": "yobx-new-tracing",
       "name": "LayerNorm",
-      "rel": 1.0571286192271917e-07,
+      "rel": 9.189584158907195e-08,
       "success": 1
     },
     {
-      "abs": 5.960464477539063e-08,
+      "abs": 1.1920928955078125e-07,
       "dynamic": 1,
       "error": "",
       "error_step": "",
       "exporter": "dynamo",
       "name": "LayerNorm",
-      "rel": 1.0571286192271917e-07,
+      "rel": 9.189584158907195e-08,
       "success": 1
     },
     {
@@ -5298,7 +5298,7 @@
       "error_step": "",
       "exporter": "yobx",
       "name": "SignatureFloat1",
-      "rel": 1.1653919316040015e-07,
+      "rel": 7.936710627499409e-08,
       "success": 1
     },
     {
@@ -5312,33 +5312,33 @@
       "success": 0
     },
     {
-      "abs": 1.1920928955078125e-07,
+      "abs": 5.960464477539063e-08,
       "dynamic": 0,
       "error": "",
       "error_step": "",
       "exporter": "yobx-new-tracing",
       "name": "SignatureFloat1",
-      "rel": 4.7493853639923815e-07,
+      "rel": 2.90550100643998e-07,
       "success": 1
     },
     {
-      "abs": 2.9802322387695312e-08,
+      "abs": 5.960464477539063e-08,
       "dynamic": 0,
       "error": "",
       "error_step": "",
       "exporter": "dynamo",
       "name": "SignatureFloat1",
-      "rel": 1.058576272297063e-07,
+      "rel": 7.936746532745925e-08,
       "success": 1
     },
     {
-      "abs": 0.5000001192092896,
+      "abs": 0.5,
       "dynamic": 1,
       "error": "diff.1",
       "error_step": "diff.1",
       "exporter": "yobx",
       "name": "SignatureFloat1",
-      "rel": 1.9920318725099602,
+      "rel": 0.39968802549257754,
       "success": 0
     },
     {
@@ -5358,17 +5358,17 @@
       "error_step": "diff.1",
       "exporter": "yobx-new-tracing",
       "name": "SignatureFloat1",
-      "rel": 0.9843238622349066,
+      "rel": 0.7820456894088142,
       "success": 0
     },
     {
-      "abs": 0.5000001192092896,
+      "abs": 0.5000000596046448,
       "dynamic": 1,
       "error": "diff.1",
       "error_step": "diff.1",
       "exporter": "dynamo",
       "name": "SignatureFloat1",
-      "rel": 1.991173667409027,
+      "rel": 0.8127729647622409,
       "success": 0
     },
     {
@@ -5418,7 +5418,7 @@
       "error_step": "diff.1",
       "exporter": "yobx",
       "name": "SignatureInt1",
-      "rel": 0.07999544352125226,
+      "rel": 0.07999764670008667,
       "success": 0
     },
     {
@@ -5438,7 +5438,7 @@
       "error_step": "diff.1",
       "exporter": "yobx-new-tracing",
       "name": "SignatureInt1",
-      "rel": 0.08690689716792116,
+      "rel": 0.07999459828440914,
       "success": 0
     },
     {
@@ -5448,7 +5448,7 @@
       "error_step": "diff.1",
       "exporter": "dynamo",
       "name": "SignatureInt1",
-      "rel": 0.08694837696242493,
+      "rel": 0.08085238483603086,
       "success": 0
     },
     {
@@ -5738,17 +5738,17 @@
       "error_step": "diff.1",
       "exporter": "yobx",
       "name": "SignatureListVariableLength",
-      "rel": 0.59442345161724,
+      "rel": 0.5907655952886444,
       "success": 0
     },
     {
-      "abs": 95.99999237060547,
+      "abs": 96.0,
       "dynamic": 1,
       "error": "diff.1",
       "error_step": "diff.1",
       "exporter": "yobx-tracing",
       "name": "SignatureListVariableLength",
-      "rel": 0.5907657147569169,
+      "rel": 0.5907659281249721,
       "success": 0
     },
     {
@@ -5758,7 +5758,7 @@
       "error_step": "diff.1",
       "exporter": "yobx-new-tracing",
       "name": "SignatureListVariableLength",
-      "rel": 0.5908841087247677,
+      "rel": 0.59349682528003,
       "success": 0
     },
     {
@@ -5768,7 +5768,7 @@
       "error_step": "diff.1",
       "exporter": "dynamo",
       "name": "SignatureListVariableLength",
-      "rel": 0.5944235639407806,
+      "rel": 0.5944228900001739,
       "success": 0
     },
     {
@@ -5782,13 +5782,13 @@
       "success": 1
     },
     {
-      "abs": 1.9073486328125e-06,
+      "abs": 0.0,
       "dynamic": 0,
       "error": "",
       "error_step": "",
       "exporter": "yobx-tracing",
       "name": "SignatureShapeAsIndex",
-      "rel": 1.1261779597349413e-07,
+      "rel": 0.0,
       "success": 1
     },
     {
@@ -5852,13 +5852,13 @@
       "success": 1
     },
     {
-      "abs": 7.748603820800781e-07,
+      "abs": 8.940696716308594e-07,
       "dynamic": 0,
       "error": "",
       "error_step": "",
       "exporter": "yobx",
       "name": "TinyLLM",
-      "rel": 0.0003134966612395945,
+      "rel": 0.0003287312626828118,
       "success": 1
     },
     {
@@ -5872,33 +5872,33 @@
       "success": 0
     },
     {
-      "abs": 8.344650268554688e-07,
+      "abs": 9.5367431640625e-07,
       "dynamic": 0,
       "error": "",
       "error_step": "",
       "exporter": "yobx-new-tracing",
       "name": "TinyLLM",
-      "rel": 0.00025875615297766245,
+      "rel": 0.00030288360101622815,
       "success": 1
     },
     {
-      "abs": 1.0132789611816406e-06,
+      "abs": 8.046627044677734e-07,
       "dynamic": 0,
       "error": "",
       "error_step": "",
       "exporter": "dynamo",
       "name": "TinyLLM",
-      "rel": 0.0004410700540559367,
+      "rel": 0.00040383650148146294,
       "success": 1
     },
     {
-      "abs": 8.344650268554688e-07,
+      "abs": 1.0728836059570312e-06,
       "dynamic": 1,
       "error": "",
       "error_step": "",
       "exporter": "yobx",
       "name": "TinyLLM",
-      "rel": 0.0003112263432072649,
+      "rel": 0.00033170216577409136,
       "success": 1
     },
     {
@@ -5922,13 +5922,13 @@
       "success": 0
     },
     {
-      "abs": 8.344650268554688e-07,
+      "abs": 8.940696716308594e-07,
       "dynamic": 1,
       "error": "",
       "error_step": "",
       "exporter": "dynamo",
       "name": "TinyLLM",
-      "rel": 0.0002950197885428231,
+      "rel": 0.0003156529786908987,
       "success": 1
     },
     {
@@ -5938,7 +5938,7 @@
       "error_step": "",
       "exporter": "yobx",
       "name": "TinyLLMfp16",
-      "rel": 0.3430040825246094,
+      "rel": 0.3384560465592831,
       "success": 1
     },
     {
@@ -5958,7 +5958,7 @@
       "error_step": "",
       "exporter": "yobx-new-tracing",
       "name": "TinyLLMfp16",
-      "rel": 0.44922010492911096,
+      "rel": 0.3685238105676841,
       "success": 1
     },
     {
@@ -5968,7 +5968,7 @@
       "error_step": "",
       "exporter": "dynamo",
       "name": "TinyLLMfp16",
-      "rel": 0.41714259584395935,
+      "rel": 0.4010398070098894,
       "success": 1
     },
     {
@@ -5978,7 +5978,7 @@
       "error_step": "",
       "exporter": "yobx",
       "name": "TinyLLMfp16",
-      "rel": 0.4602729505216664,
+      "rel": 0.5234672210046106,
       "success": 1
     },
     {
@@ -6008,7 +6008,7 @@
       "error_step": "",
       "exporter": "dynamo",
       "name": "TinyLLMfp16",
-      "rel": 0.6391322270055717,
+      "rel": 0.3832104181419368,
       "success": 1
     },
     {
@@ -6279,6 +6279,6 @@
     "onnxruntime": "1.32.0",
     "onnxscript": "0.7.2",
     "torch": "2.16.0+cu132",
-    "yobx": "0.2.16"
+    "yobx": "0.3.0"
   }
 }
