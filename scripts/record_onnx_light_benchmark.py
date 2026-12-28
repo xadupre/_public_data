@@ -290,8 +290,7 @@ def _cc_data_sets_to_python(test_case) -> List[Tuple[List[Any], List[Any]]]:
             for name, tensor in zip(ds.input_names, ds.inputs, strict=True)
         }
         maps_by_name = {
-            name: value
-            for name, value in zip(ds.map_names, ds.maps, strict=True)
+            name: value for name, value in zip(ds.map_names, ds.maps, strict=True)
         }
         inputs: List[Any] = []
         for gi in graph_inputs:
