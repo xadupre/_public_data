@@ -1,3 +1,5 @@
 date,commit,run_id,size,name
 2026-12-17T22:38:22Z,2a606d335eb8a11d2a8381cfb43c5a3904d1082f,release,404991933,onnx_light_cuda-0.2.15-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl
 2026-12-17T22:38:22Z,2a606d335eb8a11d2a8381cfb43c5a3904d1082f,release,516823210,onnx_light_cuda-0.2.15-cp312-cp312-manylinux_2_27_aarch64.manylinux_2_28_aarch64.whl
+2026-12-25T22:25:13Z,57dcedba29bb8fc765f61b7cc3f55a8b970f08b4,52345859677,389646670,onnx_light_cuda-0.3.0-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl
+2026-12-25T22:25:13Z,57dcedba29bb8fc765f61b7cc3f55a8b970f08b4,52345859677,500407234,onnx_light_cuda-0.3.0-cp312-cp312-manylinux_2_27_aarch64.manylinux_2_28_aarch64.whl
