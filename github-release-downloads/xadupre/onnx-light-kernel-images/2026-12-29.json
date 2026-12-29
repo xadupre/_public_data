@@ -1,0 +1,17 @@
+{
+  "date": "2026-12-29",
+  "repository": "xadupre/onnx-light-kernel-images",
+  "observed": true,
+  "releases": {},
+  "assets": {
+    "915306691": {
+      "downloads": 1
+    },
+    "945303199": {
+      "downloads": 2
+    }
+  },
+  "removed_assets": [],
+  "removed_releases": [],
+  "total": 21
+}

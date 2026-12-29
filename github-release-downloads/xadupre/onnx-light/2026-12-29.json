@@ -1,0 +1,47 @@
+{
+  "date": "2026-12-29",
+  "repository": "xadupre/onnx-light",
+  "observed": true,
+  "releases": {},
+  "assets": {
+    "847829842": {
+      "downloads": 1
+    },
+    "910361319": {
+      "downloads": 6
+    },
+    "939716182": {
+      "downloads": 3
+    },
+    "939716187": {
+      "downloads": 1
+    },
+    "939716190": {
+      "downloads": 1
+    },
+    "940777918": {
+      "downloads": 1
+    },
+    "940777919": {
+      "downloads": 89
+    },
+    "940777926": {
+      "downloads": 1
+    },
+    "940778127": {
+      "downloads": 6
+    },
+    "940778176": {
+      "downloads": 36
+    },
+    "940778199": {
+      "downloads": 8
+    },
+    "940778496": {
+      "downloads": 6
+    }
+  },
+  "removed_assets": [],
+  "removed_releases": [],
+  "total": 32509
+}
