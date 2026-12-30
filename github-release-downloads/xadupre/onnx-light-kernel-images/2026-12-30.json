@@ -1,0 +1,47 @@
+{
+  "date": "2026-12-30",
+  "repository": "xadupre/onnx-light-kernel-images",
+  "observed": true,
+  "releases": {},
+  "assets": {
+    "945204636": {
+      "downloads": 2
+    },
+    "945204637": {
+      "downloads": 2
+    },
+    "945204641": {
+      "downloads": 2
+    },
+    "945204644": {
+      "downloads": 2
+    },
+    "945303196": {
+      "downloads": 2
+    },
+    "945303197": {
+      "downloads": 2
+    },
+    "945303198": {
+      "downloads": 2
+    },
+    "945303199": {
+      "downloads": 2
+    },
+    "945303206": {
+      "downloads": 2
+    },
+    "945303245": {
+      "downloads": 2
+    },
+    "945303252": {
+      "downloads": 2
+    },
+    "945303256": {
+      "downloads": 2
+    }
+  },
+  "removed_assets": [],
+  "removed_releases": [],
+  "total": 45
+}
