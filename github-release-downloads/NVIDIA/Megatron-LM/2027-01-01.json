@@ -1,0 +1,17 @@
+{
+  "date": "2027-01-01",
+  "repository": "NVIDIA/Megatron-LM",
+  "observed": true,
+  "releases": {},
+  "assets": {
+    "341521487": {
+      "downloads": 1291
+    },
+    "367000133": {
+      "downloads": 1341
+    }
+  },
+  "removed_assets": [],
+  "removed_releases": [],
+  "total": 855660
+}
