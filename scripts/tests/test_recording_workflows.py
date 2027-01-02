@@ -50,6 +50,11 @@ MIGRATED_RECORDERS = {
         "python -u data/scripts/record_pr_activity.py --repo ollama/ollama",
         {"ollama/pr_activity.csv", "ollama/open_pulls.json"},
     ),
+    "record_llama_cpp_pr_activity": (
+        "45 5 * * *",
+        "python -u data/scripts/record_pr_activity.py --repo ggml-org/llama.cpp",
+        {"llama.cpp/pr_activity.csv", "llama.cpp/open_pulls.json"},
+    ),
     "record_data_cube_pr_activity": (
         "35 5 * * *",
         "python -u data/scripts/record_pr_activity.py --repo xadupre/data-cube",

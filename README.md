@@ -7,7 +7,7 @@ paths and formats are preserved.
 Most `record_*.yml` workflows in `.github/workflows` run weekly. The GitHub
 stars, GitHub release downloads, and VS Code downloads workflows run daily,
 as do the PR activity workflows for data-cube, Ollama, ONNX, ONNX Runtime, ONNX Runtime
-GenAI, ONNX Runtime Extensions, scikit-learn, SGLang, vLLM, and vllm.cpp. All can
+GenAI, ONNX Runtime Extensions, llama.cpp, scikit-learn, SGLang, vLLM, and vllm.cpp. All can
 also be started manually by the repository owner, on `main` only.
 
 The stars and release-download collectors check out `xadupre.github.io` read-only
